@@ -22,6 +22,8 @@ open FaithfulUnitDistance
 #print axioms not_unitDistance_mobiusLadder
 #print axioms unitDistance_cubeMinusEdge
 #print axioms not_faithful_cubeMinusEdge
+-- Section 8: Theorem 8.1.
+#print axioms thm_cubic
 -- Section 9: the Petersen graph and the Heawood graph.
 #print axioms PetersenDrawing.petersen_drawing
 #print axioms HeawoodDrawing.heawood_drawing
