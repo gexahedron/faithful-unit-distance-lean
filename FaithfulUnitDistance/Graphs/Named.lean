@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Combinatorics.SimpleGraph.Maps
 public import Mathlib.Combinatorics.SimpleGraph.Finite
-public import Counterexamples.HeawoodUnitDistance
+public import FaithfulUnitDistance.Graphs.HeawoodUnitDistance
 
 @[expose] public section
 

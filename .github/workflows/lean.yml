@@ -19,6 +19,8 @@ jobs:
         uses: leanprover/lean-action@v1
         with:
           use-mathlib-cache: true
+      - name: Verify the copy of Jeremy Tan's Heawood module
+        run: cmp FaithfulUnitDistance/Graphs/HeawoodUnitDistance.lean .lake/packages/mathlib/Counterexamples/HeawoodUnitDistance.lean
       - name: Build the proof adapter
         run: lake build Solution
       - name: Check proofs and axiom lists

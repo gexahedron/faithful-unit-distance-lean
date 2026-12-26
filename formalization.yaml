@@ -56,7 +56,9 @@ related_formalizations:
     relationship: builds-on
     note: >-
       Jeremy Tan, “A simple planar unit-distance embedding of the Heawood graph”
-      (Mathlib, 2025), cited as [Tan25] in the manuscript. The proof of Proposition 9.2
+      (Mathlib, 2025), cited as [Tan25] in the manuscript. The repository includes
+      an unchanged copy under the Apache 2.0 license at
+      FaithfulUnitDistance/Graphs/HeawoodUnitDistance.lean. The proof of Proposition 9.2
       uses Tan’s heawoodGraph, root, root_equation and root_bounds. It identifies the
       initial placement with Tan’s udMap and shows that a nearby regular placement
       removes the three unwanted unit distances while retaining all unit edge lengths.

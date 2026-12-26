@@ -48,6 +48,14 @@ lake env lean checks/Axioms.lean
 
 [checks/Axioms.lean](checks/Axioms.lean) prints the axioms of the main theorems, the remarks of the introduction, the drawings of the Petersen and Heawood graphs, and the examples of Section 10. The [CI workflow](.github/workflows/lean.yml) builds the project, rejects `sorry`, `admit`, `native_decide` and new axioms, and runs this check.
 
+### Heawood graph dependency
+
+[HeawoodUnitDistance.lean](FaithfulUnitDistance/Graphs/HeawoodUnitDistance.lean)
+is an unchanged copy of [Jeremy Tan’s Mathlib module](https://github.com/leanprover-community/mathlib4/blob/58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf/Counterexamples/HeawoodUnitDistance.lean)
+under the Apache 2.0 license. The default Mathlib cache omits this module from
+`Counterexamples`. Keeping it here lets Palomar build the proof with a read-only
+Mathlib checkout. CI compares the copy byte for byte with the pinned source.
+
 ## Check the paper statements
 
 [Challenge.lean](Challenge.lean) gives independent statements using only Mathlib imports.
