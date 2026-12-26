@@ -24,7 +24,7 @@ Theorem 7.1 for all path components at once is `twoLevel_paths_separated`
 What has to be checked for `SupportsDense`, field by field of `DenseSetting`:
 * `pos`, `Ao_zero`, `unit`, `T_phase`, `N_subset`: Definition 5.1 and the facts listed at the
   beginning of Section 5 (no corner is adjacent to a site of a path component);
-* `regular`, `extend`: (C1) (Proposition 5.6 (a) and Lemma 5.2);
+* `regular`, `extend`: (C1) (Proposition 5.5 (a) and Lemma 5.2);
 * `locality`: (C3) with `θ` the remaining parameters (directions `z_C` allowed, no shapes, no other
   phases), for loads `rot (x φ) · w`;
 * `extend_load`: the proof of (C5) (the rows of `T°` contain `U_x` only as `u_t · U_x` for `t`

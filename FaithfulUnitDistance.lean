@@ -10,3 +10,4 @@ public import FaithfulUnitDistance.DenseWalk.Paths
 public import FaithfulUnitDistance.TwoLevel.Supports
 public import FaithfulUnitDistance.Examples.MarkerExample
 public import FaithfulUnitDistance.Collapsed.Chart
+public import FaithfulUnitDistance.TwoLevel.Near
