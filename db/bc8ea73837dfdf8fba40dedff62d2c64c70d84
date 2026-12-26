@@ -1,0 +1,95 @@
+FaithfulUnitDistance.lean
+  s_919c2046fadd89::t_5e48abf1606fad 9-11
+FaithfulUnitDistance/Anchors/Basic.lean
+  s_919c2046fadd89::t_4609f78dd3451d 4,12-25,34,38-47,53-64,75-78,83-86,90-92,96-98,102-104,109-112,119-187,192-198,205-291
+FaithfulUnitDistance/Anchors/Exchange.lean
+  s_919c2046fadd89::t_e4b9ac3414c2d7 9-37,47-559,568-690,704-707,718-797,805-816,823-851,868-947,952-1080,1086-1091,1098-1124
+FaithfulUnitDistance/Anchors/Existence.lean
+  s_919c2046fadd89::t_e28620a8591116 4,14-32,37-38,41-319,322-353
+FaithfulUnitDistance/Anchors/Forest.lean
+  s_919c2046fadd89::t_0ac8b5a0abcea2 1-258
+FaithfulUnitDistance/Anchors/PacketStructure.lean
+  s_919c2046fadd89::t_ddaa007b56db29 9-18,28-92,96-98,102-167,177-255
+FaithfulUnitDistance/Basic/Chart.lean
+  s_919c2046fadd89::t_ed850f2edfe156 5-7,9-20,22-24,41-61,77-272,276-282,286-313,321-366,372-446,450-456,466-474,480-491,497-505,512-595,603-614,624-634,644-664
+FaithfulUnitDistance/Basic/Generic.lean
+  s_919c2046fadd89::t_52e74612fd07e0 7-10,22-31,45-57,72-79,83-87,90-91,96-106,118-139,150-198
+FaithfulUnitDistance/Basic/Plane.lean
+  s_919c2046fadd89::t_faa3d5091cf137 5,8-10,19-28,33-34,41-43,46-91,95-99,103-106,113-115,119-129,139-232
+FaithfulUnitDistance/Collapsed/Circuit.lean
+  s_919c2046fadd89::t_f229b2af8bda7b 5,16-23,71-221
+FaithfulUnitDistance/Collapsed/CoreAngle.lean
+  s_919c2046fadd89::t_fc0fdc4c9dc441 1-96
+FaithfulUnitDistance/Collapsed/CoreBasic.lean
+  s_919c2046fadd89::t_9086aca7b37da7 1-252
+FaithfulUnitDistance/Collapsed/CoreCircuit.lean
+  s_919c2046fadd89::t_752382b7b56261 1-398
+FaithfulUnitDistance/Collapsed/CoreCycle.lean
+  s_919c2046fadd89::t_b689b6f5a9ddc5 1-174
+FaithfulUnitDistance/Collapsed/CoreForest.lean
+  s_919c2046fadd89::t_1d82a87b73193b 1-69
+FaithfulUnitDistance/Collapsed/Dependence.lean
+  s_919c2046fadd89::t_1593dc66793ed9 5-8,18-25,30-31,36-153,159-230,234-496,503-511
+FaithfulUnitDistance/Collapsed/Flexes.lean
+  s_919c2046fadd89::t_d05782d915dbfc 5-7,9-10,16-21,35-78,81-121,134-156,162-222,235-501,508-515
+FaithfulUnitDistance/Collapsed/Regular.lean
+  s_919c2046fadd89::t_dc524ddd668c3d 5-7,13-23,28-29,33-324,328-356,361-362
+FaithfulUnitDistance/DenseWalk/Analytic.lean
+  s_919c2046fadd89::t_c37a7ea11f73d1 1-42
+FaithfulUnitDistance/DenseWalk/Basic.lean
+  s_919c2046fadd89::t_4b10d4784f8f26 1-177
+FaithfulUnitDistance/DenseWalk/Foreign.lean
+  s_919c2046fadd89::t_68f4f5df800331 1-55
+FaithfulUnitDistance/DenseWalk/Instance.lean
+  s_919c2046fadd89::t_bc3e6c053bc09c 1-112
+FaithfulUnitDistance/DenseWalk/Main.lean
+  s_919c2046fadd89::t_decfacd03b24af 1-48
+FaithfulUnitDistance/DenseWalk/OneAnchor.lean
+  s_919c2046fadd89::t_569ae3089e8ddb 1-102
+FaithfulUnitDistance/DenseWalk/Opposite.lean
+  s_919c2046fadd89::t_d1a64d0db9b31c 1-195
+FaithfulUnitDistance/DenseWalk/Own.lean
+  s_919c2046fadd89::t_b8f5c124322bb1 1-42
+FaithfulUnitDistance/DenseWalk/Pairs.lean
+  s_919c2046fadd89::t_8ebd9f8e30a6b6 1-251
+FaithfulUnitDistance/DenseWalk/Paths.lean
+  s_919c2046fadd89::t_da2511b49b1a71 1-31
+FaithfulUnitDistance/DenseWalk/SecondOrder.lean
+  s_919c2046fadd89::t_8201bc6e45b368 1-110
+FaithfulUnitDistance/DenseWalk/Setting.lean
+  s_919c2046fadd89::t_9e5fcfaa88f4f6 1-229
+FaithfulUnitDistance/DenseWalk/SitesAnchors.lean
+  s_919c2046fadd89::t_a60794985924a7 1-45
+FaithfulUnitDistance/DenseWalk/Six.lean
+  s_919c2046fadd89::t_ce4ebcce440f7a 1-97
+FaithfulUnitDistance/DenseWalk/SpanCriterion.lean
+  s_919c2046fadd89::t_91269963fe7e32 1-94
+FaithfulUnitDistance/DenseWalk/TwoAnchors.lean
+  s_919c2046fadd89::t_4ae21bd8895579 1-71
+FaithfulUnitDistance/Examples/Attach.lean
+  s_919c2046fadd89::t_d2a386167d8613 1-446
+FaithfulUnitDistance/Examples/KPrime.lean
+  s_919c2046fadd89::t_d36efb2d8d2e4b 1-288
+FaithfulUnitDistance/Examples/MarkerExample.lean
+  s_919c2046fadd89::t_18170a7229a171 1-483
+FaithfulUnitDistance/Examples/PacketExample.lean
+  s_919c2046fadd89::t_7b81016cf75560 1-519
+FaithfulUnitDistance/TwoLevel/Supports.lean
+  s_919c2046fadd89::t_af6389771c5984 1-31
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "dbbc8ea73837dfdf8fba40dedff62d2c64c70d84",
+  "prompts": {},
+  "sessions": {
+    "s_919c2046fadd89": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "19e4d5fc-dead-4dd4-ad4a-c0daa5c9d85f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "nikolay-ulyanov <nikolay.ulyanov@deliveryhero.com>"
+    }
+  }
+}
