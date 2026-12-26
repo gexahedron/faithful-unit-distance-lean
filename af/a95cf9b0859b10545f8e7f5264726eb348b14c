@@ -1,0 +1,55 @@
+FaithfulUnitDistance/Audit.lean
+  s_919c2046fadd89::t_2f711b6e7fa6ed 1-38
+FaithfulUnitDistance.lean
+  s_919c2046fadd89::t_4db76bdec7a877 14
+FaithfulUnitDistance/Anchors/Basic.lean
+  s_919c2046fadd89::t_e44e01abe60fd8 14,106
+FaithfulUnitDistance/Anchors/Defs.lean
+  s_919c2046fadd89::t_2d0561c6ecd5f0 23
+FaithfulUnitDistance/Anchors/PacketStructure.lean
+  s_919c2046fadd89::t_206da7d83c52f8 8,169
+FaithfulUnitDistance/Basic/Chart.lean
+  s_919c2046fadd89::t_696a0334c2fc57 40,597,638
+FaithfulUnitDistance/Collapsed/Circuit.lean
+  s_919c2046fadd89::t_a2726b65f738aa 17,20,160
+FaithfulUnitDistance/Collapsed/CoreAngle.lean
+  s_919c2046fadd89::t_1977eca6fe1139 14
+FaithfulUnitDistance/Collapsed/CoreCircuit.lean
+  s_919c2046fadd89::t_9d392d8bb8155b 13,22,47,263
+FaithfulUnitDistance/Collapsed/CoreForest.lean
+  s_919c2046fadd89::t_c0f28649d03740 14
+FaithfulUnitDistance/Collapsed/Defs.lean
+  s_919c2046fadd89::t_b730d25bff6985 23,30,63,121,140,156
+FaithfulUnitDistance/Collapsed/Dependence.lean
+  s_919c2046fadd89::t_058d594283f5e2 15-16,466
+FaithfulUnitDistance/Collapsed/Flexes.lean
+  s_919c2046fadd89::t_f160d20ad59470 17,123
+FaithfulUnitDistance/Collapsed/Regular.lean
+  s_919c2046fadd89::t_48ce4d8c0048f4 17,33,96
+FaithfulUnitDistance/DenseWalk/SecondAuxTwo.lean
+  s_919c2046fadd89::t_47a2990248cc4e 30-31
+FaithfulUnitDistance/Packets/Exchange.lean
+  s_919c2046fadd89::t_384b96769cfe0f 549
+FaithfulUnitDistance/Statement.lean
+  s_919c2046fadd89::t_4b137bd13a0d83 15
+FaithfulUnitDistance/TwoLevel/Onto.lean
+  s_919c2046fadd89::t_320324e2a5b512 179
+checks/Axioms.lean
+  s_919c2046fadd89::t_ef2c194cf310cb 33
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "afa95cf9b0859b10545f8e7f5264726eb348b14c",
+  "prompts": {},
+  "sessions": {
+    "s_919c2046fadd89": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "19e4d5fc-dead-4dd4-ad4a-c0daa5c9d85f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "nikolay-ulyanov <nikolay.ulyanov@deliveryhero.com>"
+    }
+  }
+}
