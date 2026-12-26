@@ -1,0 +1,3632 @@
+{
+  "meta": {
+    "title": "Faithful unit-distance drawings of subcubic graphs of girth at least five",
+    "paper": "Graph Puzzles V.5-preview: Faithful unit-distance drawings of subcubic graphs of girth at least five (61 pages).",
+    "paperFile": "../paper/faithful_unit_distance.pdf",
+    "leanLibrary": "FaithfulUnitDistance",
+    "sourceBase": "../",
+    "sections": [
+      {
+        "id": "s1",
+        "number": "1",
+        "title": "Introduction"
+      },
+      {
+        "id": "s2",
+        "number": "2",
+        "title": "Preliminaries"
+      },
+      {
+        "id": "s3",
+        "number": "3",
+        "title": "Anchors, the collapsed configuration and generic flexes"
+      },
+      {
+        "id": "s4",
+        "number": "4",
+        "title": "Packets"
+      },
+      {
+        "id": "s5",
+        "number": "5",
+        "title": "The two-level configuration"
+      },
+      {
+        "id": "s6",
+        "number": "6",
+        "title": "Path components: the dense walk"
+      },
+      {
+        "id": "s7",
+        "number": "7",
+        "title": "Path components: all pairs"
+      },
+      {
+        "id": "s8",
+        "number": "8",
+        "title": "The general case"
+      },
+      {
+        "id": "s9",
+        "number": "9",
+        "title": "The Petersen graph and the Heawood graph"
+      },
+      {
+        "id": "s10",
+        "number": "10",
+        "title": "Open problems"
+      },
+      {
+        "id": "lit",
+        "number": null,
+        "title": "Results taken from the literature"
+      }
+    ],
+    "leanNotes": [
+      "The Lean development works in the complex plane and transfers the final statements to the Euclidean plane; the transfer lemmas are supporting declarations.",
+      "“For generic parameters” is formalised as: outside the zero set of one real-analytic function on the space of lifted angles that is not identically zero. The paper's Fubini-type steps become a slicing lemma for this notion.",
+      "“Separated at $p_0$” is defined in Lean without a chart, through neighbourhoods of $p_0$ in the set of placements with unit edges, and for an arbitrary placement $p_0$.",
+      "Statement and proof are split for the results of the introduction: a definition of type Prop states the result and a theorem proves it. Theorem 1.1 is also restated with Mathlib's definitions only, as `FaithfulUnitDistance.Audit.faithful_unitDistEmbedding`.",
+      "Sections 6 and 7 are formalised for an abstract setting, the structure `DenseSetting`, which records the form in which these sections use Theorem 5.8; the two-level configuration of Section 5 is shown to be an instance. The setting covers the dense walk and its reflection, through a sign $ε = ±1$."
+    ]
+  },
+  "nodes": [
+    {
+      "id": "def:unit-distance-drawing",
+      "kind": "definition",
+      "number": null,
+      "title": "Unit-distance drawing; faithful drawing",
+      "section": "s1",
+      "statement": "All graphs are finite and simple. A *unit-distance drawing* of a graph $G$ is an injective map $p : V(G) → ℝ^2$ such that $|p(u) − p(v)| = 1$ for every edge $uv$. It is *faithful* if, conversely, two vertices at distance one are always adjacent. Edges are drawn as straight segments, and they may cross.",
+      "needs": [],
+      "lean": [
+        {
+          "decl": "FaithfulUnitDistance.Plane"
+        },
+        {
+          "decl": "FaithfulUnitDistance.IsUnitDistanceDrawing"
+        },
+        {
+          "decl": "FaithfulUnitDistance.IsFaithfulDrawing"
+        },
+        {
+          "decl": "FaithfulUnitDistance.IsFaithfulC",
+          "part": "internal form: the plane is ℂ, placements with unit edges"
+        }
+      ],
+      "latexLabel": null
+    },
+    {
+      "id": "def:regular-placement",
+      "kind": "definition",
+      "number": null,
+      "title": "Regular placement",
+      "section": "s1",
+      "statement": "For a graph $G$ with $n$ vertices and edge set $E$, consider the map from $(ℝ^2)^{V(G)}$ to $ℝ^E$ that sends a placement of the vertices to the vector of the squared lengths of the edges. A placement is *regular* if the differential of this map at the placement is surjective.",
+      "needs": [],
+      "lean": [
+        {
+          "decl": "FaithfulUnitDistance.squaredEdgeLength"
+        },
+        {
+          "decl": "FaithfulUnitDistance.squaredEdgeLengths"
+        },
+        {
+          "decl": "FaithfulUnitDistance.IsRegularPlacement"
+        }
+      ],
+      "latexLabel": null
+    },
+    {
+      "id": "thm:main",
+      "kind": "theorem",
+      "number": "1.1",
+      "title": "Main theorem",
+      "section": "s1",
+      "statement": "Every finite simple graph of maximum degree at most $3$ with no cycle of length $3$ or $4$ has a faithful unit-distance drawing in the plane.",
+      "needs": [
+        "def:unit-distance-drawing",
+        "thm:regular-drawing",
+        "lem:reduction",
+        "exc:petersen",
+        "exc:heawood",
+        "thm:cubic"
+      ],
+      "lean": [
+        {
+          "decl": "FaithfulUnitDistance.NoShortCycles",
+          "part": "the hypothesis on short cycles"
+        },
+        {
+          "decl": "FaithfulUnitDistance.MainTheorem",
+          "part": "statement"
+        },
+        {
+          "decl": "FaithfulUnitDistance.mainTheorem",
+          "part": "proof"
+        },
+        {
+          "decl": "FaithfulUnitDistance.Audit.faithful_unitDistEmbedding",
+          "part": "the theorem restated with Mathlib's definitions only (`SimpleGraph.maxDegree`, `SimpleGraph.egirth`, `SimpleGraph.UnitDistEmbedding`), derived from `mainTheorem`"
+        }
+      ],
+      "note": "The paper proves Theorems 1.1 and 1.2 in one proof: it constructs the regular faithful drawing of Theorem 1.2, and Theorem 1.1 is the weaker statement.",
+      "main": true,
+      "latexLabel": "thm:main"
+    },
+    {
+      "id": "thm:regular-drawing",
+      "kind": "theorem",
+      "number": "1.2",
+      "title": "Regular faithful drawing",
+      "section": "s1",
+      "statement": "Every graph as in Theorem 1.1 has a faithful unit-distance drawing that is a regular placement.",
+      "needs": [
+        "def:unit-distance-drawing",
+        "def:regular-placement",
+        "lem:reduction",
+        "exc:petersen",
+        "exc:heawood",
+        "thm:cubic"
+      ],
+      "lean": [
+        {
+          "decl": "FaithfulUnitDistance.RegularDrawingTheorem",
+          "part": "statement"
+        },
+        {
+          "decl": "FaithfulUnitDistance.regularDrawingTheorem",
+          "part": "proof"
+        },
+        {
+          "decl": "FaithfulUnitDistance.cubic_faithful_regular",
+          "part": "the connected cubic case: Theorem 8.1 with Propositions 9.1 and 9.2"
+        }
+      ],
+      "main": true,
+      "latexLabel": "thm:regular-drawing"
+    },
+    {
+      "id": "cor:lengths",
+      "kind": "corollary",
+      "number": "1.3",
+      "title": "Prescribed edge lengths",
+      "section": "s1",
+      "statement": "Let $G$ be a graph as in Theorem 1.1. There is $ε > 0$ such that for all real numbers $ℓ_e$, $e ∈ E(G)$, with $|ℓ_e − 1| < ε$ there is an injective placement of the vertices in the plane in which every edge $e$ has length $ℓ_e$ and no two non-adjacent vertices have a distance between $1 − ε$ and $1 + ε$.",
+      "needs": [
+        "thm:regular-drawing",
+        "def:regular-placement"
+      ],
+      "lean": [
+        {
+          "decl": "FaithfulUnitDistance.EdgeLengthsCorollary",
+          "part": "statement"
+        },
+        {
+          "decl": "FaithfulUnitDistance.edgeLengthsCorollary",
+          "part": "proof"
+        },
+        {
+          "decl": "FaithfulUnitDistance.edgeLengths_of_regular_faithful",
+          "part": "the step from a regular faithful drawing"
+        }
+      ],
+      "latexLabel": "cor:lengths"
+    },
+    {
+      "id": "def:snark",
+      "kind": "definition",
+      "number": null,
+      "title": "Snark; proper snark",
+      "section": "s1",
+      "statement": "A *snark* is a connected cubic graph with no $3$-edge-colouring, and a snark is *proper* if it has girth at least five and is cyclically $4$-edge-connected.",
+      "needs": [],
+      "lean": [
+        {
+          "decl": "FaithfulUnitDistance.IsThreeEdgeColourable"
+        },
+        {
+          "decl": "FaithfulUnitDistance.cutSize"
+        },
+        {
+          "decl": "FaithfulUnitDistance.IsCyclicallyFourEdgeConnected"
+        },
+        {
+          "decl": "FaithfulUnitDistance.IsSnark"
+        },
+        {
+          "decl": "FaithfulUnitDistance.IsProperSnark"
+        }
+      ],
+      "latexLabel": null
+    },
+    {
+      "id": "q:snarks",
+      "kind": "question",
+      "number": "1.4",
+      "title": "Proper snarks",
+      "section": "s1",
+      "statement": "Does every proper snark have a faithful unit-distance drawing in the plane?",
+      "needs": [
+        "def:snark",
+        "def:unit-distance-drawing"
+      ],
+      "note": "Answered positively by Corollary 1.5.",
+      "latexLabel": "q:snarks"
+    },
+    {
+      "id": "cor:snarks",
+      "kind": "corollary",
+      "number": "1.5",
+      "title": "Cubic graphs of girth at least five; proper snarks",
+      "section": "s1",
+      "statement": "Every cubic graph of girth at least five, and in particular every proper snark, has a faithful unit-distance drawing in the plane.",
+      "needs": [
+        "thm:main",
+        "def:snark"
+      ],
+      "lean": [
+        {
+          "decl": "FaithfulUnitDistance.CubicCorollary",
+          "part": "statement for cubic graphs"
+        },
+        {
+          "decl": "FaithfulUnitDistance.cubicCorollary",
+          "part": "proof for cubic graphs"
+        },
+        {
+          "decl": "FaithfulUnitDistance.ProperSnarkCorollary",
+          "part": "statement for proper snarks"
+        },
+        {
+          "decl": "FaithfulUnitDistance.properSnarkCorollary",
+          "part": "proof for proper snarks"
+        }
+      ],
+      "latexLabel": "cor:snarks"
+    },
+    {
+      "id": "rem:k4-k23",
+      "kind": "remark",
+      "number": null,
+      "title": "$K_4$ and $K_{2,3}$ have no unit-distance drawing",
+      "section": "s1",
+      "statement": "The graph $K_{2,3}$ has no unit-distance drawing, because two points of the plane have at most two common neighbours at distance one. Neither has $K_4$: the two vertices outside an edge $ab$ are drawn at the two points at distance one from both $a$ and $b$, and these two points are at distance $√3$.",
+      "needs": [
+        "def:unit-distance-drawing"
+      ],
+      "lean": [
+        {
+          "decl": "FaithfulUnitDistance.common_unit_neighbours",
+          "part": "two points have at most two common neighbours at distance one"
+        },
+        {
+          "decl": "FaithfulUnitDistance.not_unitDistance_complete",
+          "part": "$K_4$"
+        },
+        {
+          "decl": "FaithfulUnitDistance.not_unitDistance_completeBipartite",
+          "part": "$K_{2,3}$"
+        }
+      ],
+      "latexLabel": null
+    },
+    {
+      "id": "rem:moebius",
+      "kind": "remark",
+      "number": null,
+      "title": "No Möbius ladder has a unit-distance drawing",
+      "section": "s1",
+      "statement": "No Möbius ladder has a unit-distance drawing; in particular the Wagner graph, the Möbius ladder on eight vertices, which is cubic and triangle-free, has none. Here the rungs of the ladder are $a_i b_i$, $1 ≤ i ≤ k$, and its other edges are $a_i a_{i+1}$, $b_i b_{i+1}$ for $i < k$ and $a_k b_1$, $b_k a_1$. So cycles of length four cannot be admitted in Theorem 1.1 without a further condition.",
+      "needs": [
+        "def:unit-distance-drawing"
+      ],
+      "lean": [
+        {
+          "decl": "FaithfulUnitDistance.mobiusLadder",
+          "part": "the Möbius ladder with $k$ rungs"
+        },
+        {
+          "decl": "FaithfulUnitDistance.not_unitDistance_mobiusLadder"
+        }
+      ],
+      "latexLabel": null
+    },
+    {
+      "id": "rem:cube-minus-edge",
+      "kind": "remark",
+      "number": null,
+      "title": "The cube minus an edge has a drawing but no faithful one",
+      "section": "s1",
+      "statement": "Let $Q$ be the graph of the cube with one edge $xy$ removed. It has a unit-distance drawing, since the cube has one. In an injective drawing of $Q$ with unit edges the four faces of the cube that avoid $xy$ are rhombi, and $p(y) − p(x) = p(y') − p(x')$ for the edge $x'y'$ of the cube opposite to $xy$. So $x$ and $y$ are at distance one, and $Q$ has no faithful unit-distance drawing.",
+      "needs": [
+        "def:unit-distance-drawing"
+      ],
+      "lean": [
+        {
+          "decl": "FaithfulUnitDistance.cubeMinusEdge",
+          "part": "the graph $Q$"
+        },
+        {
+          "decl": "FaithfulUnitDistance.unitDistance_cubeMinusEdge",
+          "part": "$Q$ has a unit-distance drawing"
+        },
+        {
+          "decl": "FaithfulUnitDistance.not_faithful_cubeMinusEdge",
+          "part": "$Q$ has no faithful one"
+        }
+      ],
+      "latexLabel": null
+    },
+    {
+      "id": "def:notation",
+      "kind": "definition",
+      "number": null,
+      "title": "Notation: $J$, $R_θ$, scalar product",
+      "section": "s2",
+      "statement": "$J$ is the rotation of the plane by $90°$ and $R_θ$ the rotation by the angle $θ$, both counter-clockwise. The scalar product of $x, y ∈ ℝ^2$ is $x · y$.",
+      "needs": [],
+      "note": "Lean works in ℂ. $J$ is the multiplication by the imaginary unit `Complex.I` and the scalar product is the real inner product of ℂ; both come from Mathlib and have no declaration of their own here.",
+      "latexLabel": null,
+      "lean": [
+        {
+          "decl": "FaithfulUnitDistance.rot",
+          "part": "$R_θ$: the unit complex number $e^{iθ}$, which acts by multiplication"
+        },
+        {
+          "decl": "FaithfulUnitDistance.ω",
+          "part": "$R_{60°}$"
+        }
+      ]
+    },
+    {
+      "id": "lem:reduction",
+      "kind": "lemma",
+      "number": "2.1",
+      "title": "Reduction to connected cubic graphs",
+      "section": "s2",
+      "statement": "If every connected cubic graph of girth at least five has a faithful unit-distance drawing that is a regular placement, then Theorems 1.1 and 1.2 hold.",
+      "needs": [
+        "def:unit-distance-drawing",
+        "def:regular-placement"
+      ],
+      "lean": [
+        {
+          "decl": "FaithfulUnitDistance.CubicHypothesis",
+          "part": "the hypothesis"
+        },
+        {
+          "decl": "FaithfulUnitDistance.reduction"
+        }
+      ],
+      "latexLabel": "lem:reduction"
+    },
+    {
+      "id": "def:placement",
+      "kind": "definition",
+      "number": null,
+      "title": "Placements with unit edges, flexes, regular points",
+      "section": "s2",
+      "statement": "Let $G$ be a graph with vertex set $V$ and edge set $E$. A *placement* is a point $p = (p_v)_{v∈V}$ of $(ℝ^2)^V$. $M_G$ is the set of placements in which every edge has length one; it is the fibre over $(1, …, 1)$ of the map $p ↦ (|p_u − p_v|^2)_{uv∈E}$, whose differential at $p$ sends $q ∈ (ℝ^2)^V$ to $(2(p_u − p_v) · (q_u − q_v))_{uv∈E}$. An *infinitesimal flex* at $p$ is a vector $q$ with $(p_u − p_v) · (q_u − q_v) = 0$ for every edge $uv$, and $p$ is *regular* if these $|E|$ linear forms in $q$ are linearly independent, that is, if the differential is surjective.",
+      "needs": [
+        "def:regular-placement",
+        "def:notation",
+        "lit:asimow-roth"
+      ],
+      "lean": [
+        {
+          "decl": "FaithfulUnitDistance.unitSet",
+          "part": "$M_G$"
+        },
+        {
+          "decl": "FaithfulUnitDistance.edgeRow"
+        },
+        {
+          "decl": "FaithfulUnitDistance.flexSpace",
+          "part": "the space of infinitesimal flexes"
+        },
+        {
+          "decl": "FaithfulUnitDistance.rigidityMap",
+          "part": "half the differential"
+        },
+        {
+          "decl": "FaithfulUnitDistance.IsRegular"
+        }
+      ],
+      "latexLabel": null
+    },
+    {
+      "id": "lem:manifold",
+      "kind": "lemma",
+      "number": "2.2",
+      "title": "Charts at regular points",
+      "section": "s2",
+      "statement": "Let $p_0 ∈ M_G$ be regular. Then $p_0$ has an open neighbourhood $B$ in $M_G$ that is a connected real-analytic manifold of dimension $2|V| − |E|$. Every point of $B$ is regular, the tangent space of $B$ at $p_0$ is the space $F$ of infinitesimal flexes at $p_0$, and every $q ∈ F$ is the velocity at $p_0$ of an analytic curve in $B$.",
+      "needs": [
+        "def:placement",
+        "lit:implicit-function"
+      ],
+      "lean": [
+        {
+          "decl": "FaithfulUnitDistance.exists_chart",
+          "part": "analytic parametrisation of $M_G$ near $p_0$ by the flex space"
+        },
+        {
+          "decl": "FaithfulUnitDistance.finrank_flexSpace",
+          "part": "dimension of the flex space"
+        },
+        {
+          "decl": "FaithfulUnitDistance.eventually_isRegular",
+          "part": "nearby points are regular"
+        },
+        {
+          "decl": "FaithfulUnitDistance.exists_analytic_curve",
+          "part": "every flex is the velocity of an analytic curve"
+        }
+      ],
+      "coverage": "partial",
+      "coverageNote": "Lean does not introduce the chart $B$ as a connected real-analytic manifold. It states the consequences that are used: an analytic parametrisation of $M_G$ near $p_0$ by a neighbourhood of 0 in the flex space, the dimension of the flex space, openness of regularity, and analytic curves with prescribed velocity.",
+      "latexLabel": "lem:manifold"
+    },
+    {
+      "id": "def:chart-separated",
+      "kind": "definition",
+      "number": null,
+      "title": "Chart at $p_0$; separated pair",
+      "section": "s2",
+      "statement": "A set $B$ as in Lemma 2.2 is called a *chart at $p_0$*. An analytic function on $B$ that vanishes on a non-empty open subset vanishes identically, so the zero set of an analytic function that is not identically zero is closed and nowhere dense in $B$. For distinct vertices $x, y$ let $g_{xy}(p) = |p_x − p_y|^2$. A pair ${x, y}$ of non-adjacent vertices is *separated at $p_0$* if neither $g_{xy}$ nor $g_{xy} − 1$ vanishes identically on a chart $B$ at $p_0$. This does not depend on $B$.",
+      "needs": [
+        "lem:manifold"
+      ],
+      "lean": [
+        {
+          "decl": "FaithfulUnitDistance.Separated"
+        }
+      ],
+      "note": "Lean defines `Separated` without charts: neither $|p(x) − p(y)| = 0$ nor $|p(x) − p(y)| = 1$ holds on a neighbourhood of $p_0$ in $M_G$. At a regular point this is equivalent to the paper's definition by the identity theorem.",
+      "latexLabel": null
+    },
+    {
+      "id": "fact:separated-dist",
+      "kind": "fact",
+      "number": null,
+      "title": "Pairs at a distance other than 0 and 1",
+      "section": "s2",
+      "statement": "A pair whose distance in $p_0$ is different from $0$ and from $1$ is separated.",
+      "needs": [
+        "def:chart-separated"
+      ],
+      "lean": [
+        {
+          "decl": "FaithfulUnitDistance.separated_of_dist"
+        }
+      ],
+      "latexLabel": null
+    },
+    {
+      "id": "lem:principle",
+      "kind": "lemma",
+      "number": "2.3",
+      "title": "Faithful drawings are dense near a regular separated point",
+      "section": "s2",
+      "statement": "Let $p_0 ∈ M_G$ be regular, and suppose that every pair of non-adjacent vertices is separated at $p_0$. Then the faithful unit-distance drawings of $G$ are dense in every chart at $p_0$, and every point of each such chart is regular.",
+      "needs": [
+        "def:chart-separated",
+        "lem:manifold",
+        "def:unit-distance-drawing"
+      ],
+      "lean": [
+        {
+          "decl": "FaithfulUnitDistance.principle",
+          "part": "every neighbourhood of $p_0$ contains a faithful regular placement with unit edges"
+        },
+        {
+          "decl": "FaithfulUnitDistance.principle_nhds",
+          "part": "the faithful regular placements are dense in a neighbourhood of $p_0$ in $M_G$"
+        }
+      ],
+      "coverage": "partial",
+      "coverageNote": "Lean states the local form: the faithful regular placements with unit edges are dense in a neighbourhood of $p_0$ in $M_G$, and every placement near $p_0$ is regular (Lemma 2.2). Density in every chart at $p_0$ is not stated; the later results use the local form only.",
+      "latexLabel": "lem:principle"
+    },
+    {
+      "id": "lem:first-order",
+      "kind": "lemma",
+      "number": "2.4",
+      "title": "First-order test",
+      "section": "s2",
+      "statement": "Let $p_0$ be regular, $F$ the space of flexes at $p_0$, and let $x, y$ be non-adjacent vertices.\n\n(a) If $|p_0(x) − p_0(y)| = 1$ and $(p_0(x) − p_0(y)) · (q_x − q_y) ≠ 0$ for some $q ∈ F$, then ${x, y}$ is separated at $p_0$.\n\n(b) If $p_0(x) = p_0(y)$ and $q_x ≠ q_y$ for some $q ∈ F$, then ${x, y}$ is separated at $p_0$.",
+      "needs": [
+        "def:chart-separated",
+        "lem:manifold"
+      ],
+      "lean": [
+        {
+          "decl": "FaithfulUnitDistance.separated_of_first_order_unit",
+          "part": "(a)"
+        },
+        {
+          "decl": "FaithfulUnitDistance.separated_of_first_order_coincident",
+          "part": "(b)"
+        }
+      ],
+      "latexLabel": "lem:first-order"
+    },
+    {
+      "id": "lem:second-order",
+      "kind": "lemma",
+      "number": "2.5",
+      "title": "Second-order form",
+      "section": "s2",
+      "statement": "Let $x, y$ be distinct non-adjacent vertices with $|p_0(x) − p_0(y)| = 1$ such that $(p_0(x) − p_0(y)) · (q_x − q_y) = 0$ for all $q ∈ F$. Then there are unique reals $λ_e$, $e ∈ E$, such that\n\n(1) $(p_0(x) − p_0(y)) · (q_x − q_y) = Σ_{e=uv∈E} λ_e (p_0(u) − p_0(v)) · (q_u − q_v)$ for all $q ∈ (ℝ^2)^V$,\n\nand for every $C^2$ curve $γ$ in $M_G$ with $γ(0) = p_0$ and $γ'(0) = q$,\n\n(2) $d^2/dt^2 |_{t=0} g_{xy}(γ(t)) = H_{xy}(q) := 2|q_x − q_y|^2 − 2 Σ_{e=uv∈E} λ_e |q_u − q_v|^2$.\n\nIf the quadratic form $H_{xy}$ is not identically zero on $F$, then ${x, y}$ is separated at $p_0$.",
+      "needs": [
+        "def:chart-separated",
+        "lem:manifold",
+        "lit:connelly-whiteley"
+      ],
+      "lean": [
+        {
+          "decl": "FaithfulUnitDistance.edgeSqNorm",
+          "part": "$|q_u − q_v|^2$ on an edge"
+        },
+        {
+          "decl": "FaithfulUnitDistance.exists_multipliers",
+          "part": "existence and uniqueness of the multipliers, for any linear form vanishing on the flexes"
+        },
+        {
+          "decl": "FaithfulUnitDistance.separated_of_second_order",
+          "part": "the second-order test"
+        },
+        {
+          "decl": "FaithfulUnitDistance.separated_of_second_order_coincident",
+          "part": "a variant for coincident pairs, not stated in the paper; used for Proposition 6.7 (ii)"
+        }
+      ],
+      "aliases": [
+        "eq:multipliers",
+        "eq:H"
+      ],
+      "note": "Formula (2) has no Lean statement of its own: it is the case of Lemma 6.6 (`second_derivative_of_multipliers`) for the first-order form of the pair.",
+      "latexLabel": "lem:second-order"
+    },
+    {
+      "id": "conv:girth",
+      "kind": "fact",
+      "number": null,
+      "title": "Standing assumption of Section 3; the girth condition",
+      "section": "s3",
+      "statement": "Throughout Section 3, $G$ is a connected simple cubic graph of girth at least five. Bridges are allowed, and nothing is assumed about cyclic connectivity or about edge colourings. Since $G$ has no $4$-cycle, two distinct vertices have at most one common neighbour. This fact is referred to as *the girth condition*.",
+      "needs": [],
+      "lean": [
+        {
+          "decl": "FaithfulUnitDistance.IsCubicGirthFive",
+          "part": "connected, cubic, girth at least five"
+        },
+        {
+          "decl": "FaithfulUnitDistance.IsCubicGirthFive.common_neighbour_unique",
+          "part": "the girth condition"
+        },
+        {
+          "decl": "FaithfulUnitDistance.IsCubicGirthFive.not_triangle",
+          "part": "no triangles"
+        }
+      ],
+      "latexLabel": null
+    },
+    {
+      "id": "lem:A-exists",
+      "kind": "lemma",
+      "number": "3.1",
+      "title": "An independent set with a linear forest as complement",
+      "section": "s3",
+      "statement": "$G$ has an independent set $A$ such that $G − A$ is a linear forest.",
+      "needs": [
+        "conv:girth",
+        "lit:catlin-lai"
+      ],
+      "lean": [
+        {
+          "decl": "FaithfulUnitDistance.exists_isAnchorSet"
+        },
+        {
+          "decl": "FaithfulUnitDistance.exists_isMinimumSet",
+          "part": "consequence: a minimum set exists"
+        },
+        {
+          "decl": "FaithfulUnitDistance.exists_isMinimumSet'",
+          "part": "consequence: a minimum set exists"
+        }
+      ],
+      "latexLabel": "lem:A-exists"
+    },
+    {
+      "id": "def:minimum-set",
+      "kind": "definition",
+      "number": null,
+      "title": "Minimum set; anchors, sites, isolates, terminals; $T$ and $N_t$",
+      "section": "s3",
+      "statement": "From now on $A$ denotes an independent set of minimum cardinality subject to the condition that $G − A$ is a linear forest. Such a set is a *minimum set*. The vertices in $A$ are the *anchors* and the other vertices are the *sites*. A component of $G − A$ with a single vertex is an *isolate*, and the other components are the *path components*. The two ends of a path component are its *terminals*, and its other vertices are *inner sites*. $T$ is the set of all terminals and isolates. For $t ∈ T$, $N_t$ is the set of its anchor neighbours.",
+      "needs": [
+        "lem:A-exists",
+        "conv:girth"
+      ],
+      "lean": [
+        {
+          "decl": "FaithfulUnitDistance.forestGraph",
+          "part": "$G − A$"
+        },
+        {
+          "decl": "FaithfulUnitDistance.IsAnchorSet",
+          "part": "independent, complement a linear forest"
+        },
+        {
+          "decl": "FaithfulUnitDistance.IsMinimumSet"
+        },
+        {
+          "decl": "FaithfulUnitDistance.N",
+          "part": "$N_t$"
+        },
+        {
+          "decl": "FaithfulUnitDistance.IsIsolate"
+        },
+        {
+          "decl": "FaithfulUnitDistance.IsTerminal"
+        },
+        {
+          "decl": "FaithfulUnitDistance.IsInner"
+        },
+        {
+          "decl": "FaithfulUnitDistance.InT",
+          "part": "membership in $T$"
+        },
+        {
+          "decl": "FaithfulUnitDistance.Tset",
+          "part": "$T$"
+        },
+        {
+          "decl": "FaithfulUnitDistance.comp",
+          "part": "the component of $G − A$ of a vertex"
+        }
+      ],
+      "latexLabel": null
+    },
+    {
+      "id": "fact:sites",
+      "kind": "fact",
+      "number": null,
+      "title": "Anchor neighbours of sites",
+      "section": "s3",
+      "statement": "Every site has at least one anchor neighbour, because $G − A$ has maximum degree at most two. $|N_t| = 2$ for a terminal and $|N_t| = 3$ for an isolate; an inner site has one anchor neighbour.",
+      "needs": [
+        "def:minimum-set"
+      ],
+      "lean": [
+        {
+          "decl": "FaithfulUnitDistance.IsAnchorSet.not_mem_of_adj",
+          "part": "neighbours of an anchor are sites"
+        },
+        {
+          "decl": "FaithfulUnitDistance.card_N_add_degree"
+        },
+        {
+          "decl": "FaithfulUnitDistance.IsAnchorSet.N_nonempty"
+        },
+        {
+          "decl": "FaithfulUnitDistance.card_N_of_isTerminal"
+        },
+        {
+          "decl": "FaithfulUnitDistance.card_N_of_isIsolate"
+        },
+        {
+          "decl": "FaithfulUnitDistance.card_N_of_isInner"
+        }
+      ],
+      "latexLabel": null
+    },
+    {
+      "id": "fact:count",
+      "kind": "fact",
+      "number": null,
+      "title": "The count $4|A| = |V(G)| + 2c$",
+      "section": "s3",
+      "statement": "If $G − A$ has $c$ components, it has $|V(G)| − |A| − c$ edges, and the other $3|A|$ edges of $G$ meet $A$; hence $4|A| = |V(G)| + 2c$, and a minimum set is one for which the linear forest has the fewest components.",
+      "needs": [
+        "def:minimum-set"
+      ],
+      "lean": [
+        {
+          "decl": "FaithfulUnitDistance.four_card_eq"
+        }
+      ],
+      "latexLabel": null
+    },
+    {
+      "id": "eq:one-common",
+      "kind": "equation",
+      "number": "(3)",
+      "title": "Two elements of $T$ share at most one anchor",
+      "section": "s3",
+      "statement": "By the girth condition, $|N_t ∩ N_{t'}| ≤ 1$ for $t, t' ∈ T$, $t ≠ t'$.",
+      "needs": [
+        "def:minimum-set",
+        "conv:girth"
+      ],
+      "lean": [
+        {
+          "decl": "FaithfulUnitDistance.card_N_inter_le_one"
+        }
+      ],
+      "latexLabel": "eq:one-common"
+    },
+    {
+      "id": "def:mates",
+      "kind": "definition",
+      "number": null,
+      "title": "Mates; rigid anchors",
+      "section": "s3",
+      "statement": "The two terminals of one path component are called *mates*. An anchor is *rigid* if all its neighbours belong to $T$, that is, if it is adjacent to no inner site.",
+      "needs": [
+        "def:minimum-set"
+      ],
+      "lean": [
+        {
+          "decl": "FaithfulUnitDistance.AreMates"
+        },
+        {
+          "decl": "FaithfulUnitDistance.IsRigid"
+        },
+        {
+          "decl": "FaithfulUnitDistance.AreMates.symm"
+        },
+        {
+          "decl": "FaithfulUnitDistance.existsUnique_mate",
+          "part": "a terminal has exactly one mate (implicit in the paper)"
+        }
+      ],
+      "latexLabel": null
+    },
+    {
+      "id": "lem:exchange",
+      "kind": "lemma",
+      "number": "3.2",
+      "title": "Exchange",
+      "section": "s3",
+      "statement": "Let $t ∈ T$. Suppose that either all anchors in $N_t$ are rigid, or $t$ is an isolate, two anchors in $N_t$ are rigid and the third is adjacent to exactly one inner site. Then there are an integer $k ≥ 1$, distinct rigid anchors $x_1, …, x_k ∈ N_t$ and distinct path components $P_1, …, P_k$ not containing $t$, such that $P_i$ has one terminal adjacent to $x_i$ and the other adjacent to $x_{i+1}$ (indices modulo $k$). In particular the two neighbours of $x_i$ other than $t$ are terminals.",
+      "needs": [
+        "def:mates",
+        "def:minimum-set",
+        "conv:girth"
+      ],
+      "lean": [
+        {
+          "decl": "FaithfulUnitDistance.exchange"
+        },
+        {
+          "decl": "FaithfulUnitDistance.exchange_terminal",
+          "part": "last sentence"
+        }
+      ],
+      "latexLabel": "lem:exchange"
+    },
+    {
+      "id": "def:source-relay",
+      "kind": "definition",
+      "number": null,
+      "title": "Sources, relays, outgoing terminals, entries",
+      "section": "s3",
+      "statement": "A rigid anchor is called a *source* if exactly one of its neighbours is an isolate, and a *relay* if its neighbours are three terminals two of which are mates. Let $x$ be a source or a relay. The two terminals adjacent to a source, and the two mates adjacent to a relay, are said to be *outgoing* at $x$. The third terminal at a relay is its *entry*.",
+      "needs": [
+        "def:mates"
+      ],
+      "lean": [
+        {
+          "decl": "FaithfulUnitDistance.IsSource"
+        },
+        {
+          "decl": "FaithfulUnitDistance.IsRelay"
+        },
+        {
+          "decl": "FaithfulUnitDistance.IsOutgoing"
+        },
+        {
+          "decl": "FaithfulUnitDistance.IsEntry"
+        }
+      ],
+      "latexLabel": null
+    },
+    {
+      "id": "lem:locks",
+      "kind": "lemma",
+      "number": "3.3",
+      "title": "Locks",
+      "section": "s3",
+      "statement": "(a) Let $t$ be a terminal whose anchors $x, y$ are both rigid. Then either one of $x, y$ is a relay with entry $t$, or the neighbours of $x$ and $y$ are all terminals, and the two neighbours of $x$ other than $t$ are the mates of the two neighbours of $y$ other than $t$. In the second case neither $x$ nor $y$ is a relay.\n\n(b) Let $t$ be a terminal whose anchors $x, y$ are both rigid. If $x$ is adjacent to an isolate, or $x$ is a relay and $t$ is outgoing at $x$, then $y$ is a relay with entry $t$.\n\n(c) Let $t$ be an isolate such that two of its anchors are rigid and the third is adjacent to at most one inner site. Then $N_t$ contains a source.",
+      "needs": [
+        "lem:exchange",
+        "def:source-relay"
+      ],
+      "lean": [
+        {
+          "decl": "FaithfulUnitDistance.locks_a",
+          "part": "(a)"
+        },
+        {
+          "decl": "FaithfulUnitDistance.locks_b",
+          "part": "(b)"
+        },
+        {
+          "decl": "FaithfulUnitDistance.locks_c",
+          "part": "(c)"
+        }
+      ],
+      "latexLabel": "lem:locks"
+    },
+    {
+      "id": "lem:propagation",
+      "kind": "lemma",
+      "number": "3.4",
+      "title": "Propagation",
+      "section": "s3",
+      "statement": "Let $I$ be a set of incident pairs $(t, a)$, $t ∈ T$, $a ∈ N_t$; pairs in $I$ are called active. Let $R_0$ be a non-empty set of sources and relays. Let $R$ be the smallest set containing $R_0$ with the following property: if $v ∈ R$, the terminal $t$ is outgoing at $v$, $N_t = {v, w}$, the anchor $w$ is rigid and $(t, v), (t, w) ∈ I$, then $w ∈ R$. A *stop* is a pair $(t, v)$ with $v ∈ R$ and $t$ outgoing at $v$ such that, with $N_t = {v, w}$, the anchor $w$ is not rigid or one of $(t, v), (t, w)$ is not in $I$. Then all elements of $R$ are sources and relays, and the number of stops is at least $|R|$. If $R_0$ consists of sources, the number of stops is exactly $|R| + |R_0|$.",
+      "needs": [
+        "lem:locks",
+        "def:source-relay"
+      ],
+      "lean": [
+        {
+          "decl": "FaithfulUnitDistance.PropReach",
+          "part": "the set $R$"
+        },
+        {
+          "decl": "FaithfulUnitDistance.IsStop",
+          "part": "stops"
+        },
+        {
+          "decl": "FaithfulUnitDistance.propagation_mem",
+          "part": "elements of $R$ are sources and relays"
+        },
+        {
+          "decl": "FaithfulUnitDistance.propagation_card",
+          "part": "at least $|R|$ stops"
+        },
+        {
+          "decl": "FaithfulUnitDistance.propagation_card_sources",
+          "part": "exactly $|R| + |R_0|$ stops"
+        }
+      ],
+      "latexLabel": "lem:propagation"
+    },
+    {
+      "id": "def:hexagon-walk",
+      "kind": "definition",
+      "number": null,
+      "title": "Hexagon walks and phases",
+      "section": "s3",
+      "statement": "For every path component $s_0 … s_m$ a hexagon walk $u_0, …, u_m$ is chosen: unit vectors with $u_{j+1} = R_{σ_j 60°} u_j$, $σ_j = ±1$. The walk is fixed up to a rotation, the *phase* of the component. The phase of an isolate $s$ is the direction of $u_s$. The phases of different components are independent parameters, and the phase space is a torus.",
+      "needs": [
+        "def:minimum-set",
+        "def:notation"
+      ],
+      "lean": [
+        {
+          "decl": "FaithfulUnitDistance.ω",
+          "part": "the rotation by 60°"
+        },
+        {
+          "decl": "FaithfulUnitDistance.HexWalk"
+        },
+        {
+          "decl": "FaithfulUnitDistance.Phase",
+          "part": "the phase space, lifted to one real angle for each component"
+        },
+        {
+          "decl": "FaithfulUnitDistance.HexWalk.dir",
+          "part": "$u_s$ for given phases"
+        },
+        {
+          "decl": "FaithfulUnitDistance.HexWalk.sigma",
+          "part": "the signs σ"
+        },
+        {
+          "decl": "FaithfulUnitDistance.HexWalk.reflect",
+          "part": "reflection of the walks of chosen components"
+        }
+      ],
+      "latexLabel": null
+    },
+    {
+      "id": "eq:nonparallel",
+      "kind": "equation",
+      "number": "(4)",
+      "title": "The terminal vectors of a walk are not parallel",
+      "section": "s3",
+      "statement": "Condition on the hexagon walk of every path component: $u_0$ and $u_m$ are not parallel, that is, $σ_0 + … + σ_{m−1} ≢ 0 (mod 3)$.",
+      "needs": [
+        "def:hexagon-walk"
+      ],
+      "lean": [
+        {
+          "decl": "FaithfulUnitDistance.HexWalk.Nonparallel"
+        }
+      ],
+      "isDefinition": true,
+      "latexLabel": "eq:nonparallel"
+    },
+    {
+      "id": "def:collapsed",
+      "kind": "definition",
+      "number": null,
+      "title": "The collapsed configuration",
+      "section": "s3",
+      "statement": "The collapsed configuration $p_0$ has all anchors at the origin and every site $s$ at $u_s$. All edges of $G$ have length one in $p_0$.",
+      "needs": [
+        "def:hexagon-walk",
+        "def:placement"
+      ],
+      "lean": [
+        {
+          "decl": "FaithfulUnitDistance.HexWalk.p0"
+        },
+        {
+          "decl": "FaithfulUnitDistance.HexWalk.p0_mem_unitSet",
+          "part": "all edges have length one"
+        }
+      ],
+      "latexLabel": null
+    },
+    {
+      "id": "lem:flexes",
+      "kind": "lemma",
+      "number": "3.5",
+      "title": "Flexes of the collapsed configuration",
+      "section": "s3",
+      "statement": "Write $q_a = U_a$ for $a ∈ A$ and $q_s = X_s u_s + Y_s J u_s$ for a site $s$. Then $q$ is an infinitesimal flex at $p_0$ if and only if\n\n(5) $X_s = u_s · U_a$ for every edge $sa$, $a ∈ A$,\n\nand, for consecutive sites $s, s'$ of a path component with $u_{s'} = R_{σ60°} u_s$,\n\n(6) $X_s + X_{s'} = σ√3 (Y_s − Y_{s'})$.\n\nConsequently $q ↦ ((U_a)_{a∈A}, (Y_s)_s)$, where $s$ runs through one chosen site of every component of $G − A$, is a bijection from the space of flexes onto $K × ℝ^c$. Here $c$ is the number of components of $G − A$ and\n\n(7) $K = {U ∈ (ℝ^2)^A : u_t · (U_a − U_b) = 0$ for all $t ∈ T$, $a, b ∈ N_t}$.\n\nFor each $t ∈ T$ let $|N_t| − 1$ of the equations in (7) be chosen that imply the others; these $Σ_{t∈T} (|N_t| − 1)$ equations are the *terminal rows*. Then $p_0$ is regular if and only if the terminal rows are linearly independent.",
+      "needs": [
+        "def:collapsed",
+        "def:placement"
+      ],
+      "lean": [
+        {
+          "decl": "FaithfulUnitDistance.anchorPart",
+          "part": "the anchor velocities of $q$"
+        },
+        {
+          "decl": "FaithfulUnitDistance.HexWalk.mem_flexSpace_iff",
+          "part": "equations (5) and (6)"
+        },
+        {
+          "decl": "FaithfulUnitDistance.HexWalk.anchorPart_mem_Kspace",
+          "part": "the anchor velocities of a flex lie in $K$"
+        },
+        {
+          "decl": "FaithfulUnitDistance.HexWalk.existsUnique_flex",
+          "part": "the bijection onto $K × ℝ^c$"
+        },
+        {
+          "decl": "FaithfulUnitDistance.HexWalk.isRegular_p0_iff",
+          "part": "regularity and the terminal rows"
+        }
+      ],
+      "aliases": [
+        "eq:flex-spoke",
+        "eq:flex-path",
+        "eq:K"
+      ],
+      "latexLabel": "lem:flexes"
+    },
+    {
+      "id": "def:K-loads",
+      "kind": "definition",
+      "number": null,
+      "title": "The spaces $K(T')$ and loads",
+      "section": "s3",
+      "statement": "For $T' ⊆ T$ let $K(T')$ be the space of all $U ∈ (ℝ^2)^A$ with $u_t · (U_a − U_b) = 0$ for $t ∈ T'$, $a, b ∈ N_t$. So $K(T) = K$, and $K(T) ⊆ K(T')$. A *load* is an element $W ∈ (ℝ^2)^A$. It acts on $(ℝ^2)^A$ by $W · U = Σ_a W_a · U_a$, and $W$ *vanishes on* $K(T')$ if $W · U = 0$ for all $U ∈ K(T')$. For $w ∈ ℝ^2$ and $a ∈ A$, $w[a]$ is the load with component $w$ at $a$ and zero elsewhere.",
+      "needs": [
+        "lem:flexes"
+      ],
+      "lean": [
+        {
+          "decl": "FaithfulUnitDistance.Kspace",
+          "part": "$K(T')$"
+        },
+        {
+          "decl": "FaithfulUnitDistance.pairing",
+          "part": "$W · U$"
+        },
+        {
+          "decl": "FaithfulUnitDistance.VanishesOn"
+        },
+        {
+          "decl": "FaithfulUnitDistance.single",
+          "part": "$w[a]$"
+        }
+      ],
+      "latexLabel": null
+    },
+    {
+      "id": "par:genericity",
+      "kind": "fact",
+      "number": null,
+      "title": "Genericity",
+      "section": "s3",
+      "statement": "A property holds *for generic phases* if it holds outside a proper real-analytic subset of the torus of phases. If a statement involves an additional parameter in a connected real-analytic manifold, \"generic\" refers to the product. A finite intersection of generic sets is generic. A proper analytic subset of a connected analytic manifold has measure zero, so by Fubini's theorem a property that holds generically on a product $Φ × Ψ$ holds, for almost every $φ ∈ Φ$, for almost every $ψ ∈ Ψ$. For a matrix that depends analytically on the parameters, the set where its rank is below its maximal value is a proper analytic subset. This is used for the matrix formed by the rows belonging to $T'$ and one more row, given by a load $W$ that depends analytically on the parameters: if these rows are independent for one choice of the parameters, then for generic parameters the rows belonging to $T'$ are independent and $W$ does not vanish on $K(T')$; otherwise $W$ vanishes on $K(T')$ for every choice of the parameters for which the rows belonging to $T'$ are independent.\n\nFor generic phases the vectors $u_t$, $t ∈ T$, are pairwise non-parallel: for mates this is (4), and otherwise the phases are independent. This is always assumed.",
+      "needs": [
+        "def:hexagon-walk",
+        "eq:nonparallel",
+        "def:K-loads"
+      ],
+      "lean": [
+        {
+          "decl": "FaithfulUnitDistance.Generic",
+          "part": "generic properties of parameters in $ℝ^ι$"
+        },
+        {
+          "decl": "FaithfulUnitDistance.Generic.mono"
+        },
+        {
+          "decl": "FaithfulUnitDistance.Generic.of_forall"
+        },
+        {
+          "decl": "FaithfulUnitDistance.Generic.and",
+          "part": "finite intersections"
+        },
+        {
+          "decl": "FaithfulUnitDistance.Generic.finset_forall",
+          "part": "finite intersections"
+        },
+        {
+          "decl": "FaithfulUnitDistance.Generic.dense",
+          "part": "generic sets are dense"
+        },
+        {
+          "decl": "FaithfulUnitDistance.Generic.nonempty"
+        },
+        {
+          "decl": "FaithfulUnitDistance.Generic.of_analytic",
+          "part": "an analytic function that is non-zero somewhere"
+        },
+        {
+          "decl": "FaithfulUnitDistance.Generic.slice",
+          "part": "slices of a product, in place of Fubini's theorem"
+        },
+        {
+          "decl": "FaithfulUnitDistance.generic_linearIndependent",
+          "part": "independence of an analytic family of vectors is generic"
+        },
+        {
+          "decl": "FaithfulUnitDistance.TwoLevel.generic_not_vanishesOn",
+          "part": "the rows of a subspace and one more row: if at one parameter value the rows are independent and the load does not vanish on their common kernel, the load does not vanish for generic parameters"
+        },
+        {
+          "decl": "FaithfulUnitDistance.generic_pairwise_cdet",
+          "part": "for walks satisfying (4) and generic phases the vectors $u_t$, $t ∈ T$, are pairwise non-parallel"
+        }
+      ],
+      "coverage": "partial",
+      "coverageNote": "Lean lifts the torus of parameters to $ℝ^ι$ and calls a property generic if it holds outside the zero set of one real-analytic function that is not identically zero. The \"almost every\" arguments are replaced by slices. The dichotomy for the rows of $T'$ with one more row is stated as the implication that is applied: non-vanishing at one parameter value gives non-vanishing for generic parameters.",
+      "latexLabel": null
+    },
+    {
+      "id": "eq:dep",
+      "kind": "equation",
+      "number": "(8)",
+      "title": "Labels and dependences",
+      "section": "s3",
+      "statement": "A *label* is an object $λ$ with a unit vector $u_λ$ and a finite set $N_λ$ of anchors, $|N_λ| ≥ 2$; every $t ∈ T$ is a label. A *dependence* of a finite set $Λ$ of labels is a family of reals $c = (c_{λ,a})$, $λ ∈ Λ$, $a ∈ N_λ$, with\n\n$Σ_{a∈N_λ} c_{λ,a} = 0$ for $λ ∈ Λ$, and $Σ_{λ : a∈N_λ} c_{λ,a} u_λ = 0$ for $a ∈ A$.",
+      "needs": [
+        "def:K-loads"
+      ],
+      "lean": [
+        {
+          "decl": "FaithfulUnitDistance.IsDep",
+          "part": "dependences of a set $T' ⊆ T$"
+        }
+      ],
+      "isDefinition": true,
+      "note": "Lean defines dependences for sets of labels $T' ⊆ T$; general labels occur only in the Lean statement of Lemma 3.6.",
+      "latexLabel": "eq:dep"
+    },
+    {
+      "id": "fact:dependence-rows",
+      "kind": "fact",
+      "number": null,
+      "title": "Dependences, loads and rows",
+      "section": "s3",
+      "statement": "A load $W$ vanishes on $K(T')$ if and only if there are $c_{t,a}$, $t ∈ T'$, $a ∈ N_t$, with $Σ_{a∈N_t} c_{t,a} = 0$ for all $t ∈ T'$ and $Σ_t c_{t,a} u_t = W_a$ for all $a$. The terminal rows belonging to $T'$ are linearly independent if and only if $c = 0$ is the only dependence of $T'$. If the terminal rows are independent, then so are the rows belonging to any subset $T' ⊆ T$.",
+      "needs": [
+        "eq:dep",
+        "def:K-loads"
+      ],
+      "lean": [
+        {
+          "decl": "FaithfulUnitDistance.vanishesOn_Kspace_iff",
+          "part": "loads vanishing on $K(T')$"
+        },
+        {
+          "decl": "FaithfulUnitDistance.RowsIndep",
+          "part": "independence of the rows of $T'$, defined through dependences"
+        },
+        {
+          "decl": "FaithfulUnitDistance.numRows",
+          "part": "the number of rows"
+        },
+        {
+          "decl": "FaithfulUnitDistance.rowsIndep_iff_finrank",
+          "part": "independence in terms of the dimension of $K(T')$"
+        },
+        {
+          "decl": "FaithfulUnitDistance.RowsIndep.mono",
+          "part": "rows of a subset"
+        }
+      ],
+      "latexLabel": null
+    },
+    {
+      "id": "eq:trivalent",
+      "kind": "equation",
+      "number": "(9)",
+      "title": "Active incidences",
+      "section": "s3",
+      "statement": "Given a dependence, the incidence $(λ, a)$, the label $λ$ and the anchor $a$ are called *active* if $c_{λ,a} ≠ 0$. An active label has at least two active incidences. If the labels have pairwise non-parallel directions, an active anchor has at least three active incidences, because two non-parallel vectors are independent. In particular: if the labels at an active anchor $a$ all belong to $T$, then $a$ is rigid and exactly its three incidences are active.",
+      "needs": [
+        "eq:dep",
+        "def:mates"
+      ],
+      "latexLabel": "eq:trivalent",
+      "lean": [
+        {
+          "decl": "FaithfulUnitDistance.Sep.actN",
+          "part": "the anchors at which a label is active"
+        },
+        {
+          "decl": "FaithfulUnitDistance.Sep.actAt",
+          "part": "the labels active at an anchor"
+        },
+        {
+          "decl": "FaithfulUnitDistance.Sep.card_actN_ne_one",
+          "part": "an active label has at least two active incidences"
+        },
+        {
+          "decl": "FaithfulUnitDistance.three_le_card_active",
+          "part": "a vanishing combination of pairwise non-parallel vectors with a non-zero coefficient has at least three non-zero coefficients"
+        },
+        {
+          "decl": "FaithfulUnitDistance.Sep.card_zero_or_three_le",
+          "part": "an active anchor has at least three active incidences"
+        },
+        {
+          "decl": "FaithfulUnitDistance.Sep.actAt_trivalent",
+          "part": "if the labels at an active anchor all belong to $T$, the anchor is rigid and exactly its three incidences are active"
+        }
+      ]
+    },
+    {
+      "id": "def:edge-label",
+      "kind": "definition",
+      "number": null,
+      "title": "Edge labels; full isolates",
+      "section": "s3",
+      "statement": "An active label with exactly two active incidences is called an *edge label*; its two coefficients are opposite, and it is regarded as an edge joining the two anchors. By (3) the graph of the edge labels in $T$ is simple. An isolate with three active incidences is called *full*.",
+      "needs": [
+        "eq:trivalent",
+        "eq:one-common"
+      ],
+      "latexLabel": null,
+      "lean": [
+        {
+          "decl": "FaithfulUnitDistance.Sep.edgesIn",
+          "part": "the edge labels of $T'$ with both active anchors in a set $S$"
+        },
+        {
+          "decl": "FaithfulUnitDistance.Sep.IsFull",
+          "part": "full isolates"
+        },
+        {
+          "decl": "FaithfulUnitDistance.Sep.SepData.label",
+          "part": "an active label is an edge label or a full isolate"
+        },
+        {
+          "decl": "FaithfulUnitDistance.Sep.SepData.edge_of_not_full"
+        },
+        {
+          "decl": "FaithfulUnitDistance.Sep.SepData.edge_opp",
+          "part": "the two coefficients of an edge label are opposite"
+        },
+        {
+          "decl": "FaithfulUnitDistance.Sep.labelGraph",
+          "part": "the edge labels as the edges of a graph on the anchors"
+        },
+        {
+          "decl": "FaithfulUnitDistance.PiEdge.unique",
+          "part": "the graph of the terminals is simple, by (3)"
+        }
+      ],
+      "note": "Lean introduces the edge labels inside the proofs of Theorems 3.10 and 3.11, for the dependences that occur there."
+    },
+    {
+      "id": "lem:circuit",
+      "kind": "lemma",
+      "number": "3.6",
+      "title": "Circuits",
+      "section": "s3",
+      "statement": "Let $Λ$ be a set of labels of two kinds: labels that have the direction $u_t$ of an element $t$ of $T$, which depends on the phase of the component of $t$, distinct labels belonging to distinct elements of $T$; and further labels each of which carries an independent phase of its own. Let $k ≥ 3$ and let $c = (c_{λ,a})$, $λ ∈ Λ$, $a ∈ N_λ$, be a family of reals. Suppose that there are distinct anchors $x_1, …, x_k$ and distinct labels $e_1, …, e_k$ (indices modulo $k$) such that\n\n(i) $e_i$ is active exactly at $x_i$ and $x_{i+1}$, with $c_{e_i,x_i} + c_{e_i,x_{i+1}} = 0$; exactly three incidences are active at $x_i$, belonging to $e_{i−1}$, $e_i$ and a third label $g_i$; and the second condition in (8) holds at $a = x_i$;\n\n(ii) no two labels are both active at $x_i$ and at $x_j$ for any $i ≠ j$.\n\nThen the phases belong to a proper real-analytic subset that depends only on the labels $e_i, g_i$.",
+      "needs": [
+        "eq:dep",
+        "eq:trivalent",
+        "par:genericity",
+        "eq:nonparallel",
+        "def:mates"
+      ],
+      "lean": [
+        {
+          "decl": "FaithfulUnitDistance.LabelSystem",
+          "part": "finite systems of labels of the two kinds"
+        },
+        {
+          "decl": "FaithfulUnitDistance.LabelSystem.dir"
+        },
+        {
+          "decl": "FaithfulUnitDistance.circuit"
+        }
+      ],
+      "note": "The Lean statement is the form used afterwards: for generic phases no family of coefficients has a circuit as in (i), (ii) (there are finitely many choices of labels).",
+      "latexLabel": "lem:circuit"
+    },
+    {
+      "id": "thm:regular",
+      "kind": "theorem",
+      "number": "3.7",
+      "title": "The collapsed configuration is regular",
+      "section": "s3",
+      "statement": "For every choice of hexagon walks satisfying (4) and for generic phases, the terminal rows are linearly independent, and the collapsed configuration $p_0$ is a regular point.",
+      "needs": [
+        "eq:nonparallel",
+        "par:genericity",
+        "eq:trivalent",
+        "def:edge-label",
+        "lem:locks",
+        "lem:propagation",
+        "lem:circuit",
+        "lem:flexes",
+        "eq:one-common",
+        "fact:dependence-rows"
+      ],
+      "lean": [
+        {
+          "decl": "FaithfulUnitDistance.rowsIndep_generic",
+          "part": "the terminal rows are independent"
+        },
+        {
+          "decl": "FaithfulUnitDistance.isRegular_p0_generic",
+          "part": "$p_0$ is regular"
+        }
+      ],
+      "latexLabel": "thm:regular"
+    },
+    {
+      "id": "def:packet",
+      "kind": "definition",
+      "number": "3.8",
+      "title": "Packet",
+      "section": "s3",
+      "statement": "A *packet* is a set $Q$ of four anchors such that every two distinct anchors $a, b ∈ Q$ have a common neighbour $t_{ab}$ and the six sites $t_{ab}$ are distinct. These are the *sites of the packet*. A set $T' ⊆ T$ *contains* the packet if it contains its six sites.\n\nA site $t_{ab}$ has at least two anchor neighbours, so it belongs to $T$. All three neighbours of an anchor in $Q$ are sites of the packet, so these anchors are rigid.",
+      "needs": [
+        "def:minimum-set",
+        "def:mates"
+      ],
+      "lean": [
+        {
+          "decl": "FaithfulUnitDistance.IsPacket"
+        },
+        {
+          "decl": "FaithfulUnitDistance.ContainsPacket"
+        },
+        {
+          "decl": "FaithfulUnitDistance.IsPacket.inT_site",
+          "part": "the sites of a packet are in T"
+        },
+        {
+          "decl": "FaithfulUnitDistance.IsPacket.isRigid",
+          "part": "the anchors of a packet are rigid"
+        }
+      ],
+      "latexLabel": "def:packet"
+    },
+    {
+      "id": "lem:packet-structure",
+      "kind": "lemma",
+      "number": "3.9",
+      "title": "The sites of a packet",
+      "section": "s3",
+      "statement": "Let $Q$ be a packet. Either its six sites are isolates, or they are terminals and $t_{ab}$, $t_{cd}$ are mates whenever $Q = {a, b, c, d}$.",
+      "needs": [
+        "def:packet",
+        "lem:propagation",
+        "lem:locks"
+      ],
+      "lean": [
+        {
+          "decl": "FaithfulUnitDistance.IsPacket.structure"
+        }
+      ],
+      "latexLabel": "lem:packet-structure"
+    },
+    {
+      "id": "thm:separation",
+      "kind": "theorem",
+      "number": "3.10",
+      "title": "The velocities of two anchors",
+      "section": "s3",
+      "statement": "Let the hexagon walks satisfy (4), let $T' ⊆ T$, and let $x ≠ y$ be anchors. If $x, y$ belong to a packet contained in $T'$, then $U_x = U_y$ for all $U ∈ K(T')$ and generic phases. Otherwise, for generic phases there is $U ∈ K(T')$ with $U_x ≠ U_y$.",
+      "needs": [
+        "eq:nonparallel",
+        "def:K-loads",
+        "def:packet",
+        "par:genericity",
+        "thm:regular",
+        "eq:trivalent",
+        "def:edge-label",
+        "fact:dependence-rows",
+        "lem:locks",
+        "lem:propagation",
+        "lem:circuit",
+        "conv:girth"
+      ],
+      "lean": [
+        {
+          "decl": "FaithfulUnitDistance.separation_of_packet",
+          "part": "first assertion"
+        },
+        {
+          "decl": "FaithfulUnitDistance.separation",
+          "part": "second assertion"
+        }
+      ],
+      "latexLabel": "thm:separation"
+    },
+    {
+      "id": "thm:outsider",
+      "kind": "theorem",
+      "number": "3.11",
+      "title": "Outsider test",
+      "section": "s3",
+      "statement": "Let the hexagon walks satisfy (4), let $T' ⊆ T$, $t ∈ T'$, $a ∈ N_t$ and let $x ∉ N_t$ be an anchor.\n\n(a) If $x$ belongs to a packet contained in $T'$ that contains two anchors of $N_t$, then $u_t · (U_a − U_x)$ vanishes on $K(T')$ for generic phases.\n\n(b) Otherwise, for generic phases, $u_t · (U_a − U_x)$ does not vanish on $K(T')$.",
+      "needs": [
+        "eq:nonparallel",
+        "def:K-loads",
+        "def:packet",
+        "par:genericity",
+        "thm:separation",
+        "eq:trivalent",
+        "def:edge-label",
+        "lem:circuit",
+        "lem:locks",
+        "lem:propagation",
+        "conv:girth"
+      ],
+      "lean": [
+        {
+          "decl": "FaithfulUnitDistance.outsider_of_packet",
+          "part": "(a)"
+        },
+        {
+          "decl": "FaithfulUnitDistance.outsider",
+          "part": "(b)"
+        }
+      ],
+      "latexLabel": "thm:outsider"
+    },
+    {
+      "id": "def:pair-graph",
+      "kind": "definition",
+      "number": null,
+      "title": "The shift $δ(e, f)$ of mates; the pair graph $Π$",
+      "section": "s3",
+      "statement": "For mates $e, f$ let $δ(e, f) ∈ {π/3, −π/3}$ be the angle modulo $π$ from the line of $u_e$ to the line of $u_f$. It depends only on the walk, $δ(f, e) = −δ(e, f)$, and it changes its sign if the walk is reflected, that is, if all signs $σ_j$ of the walk are reversed. $Π$ is the *pair graph*: its vertices are the anchors, and every terminal is an edge joining its two anchors. It is simple by (3).",
+      "needs": [
+        "def:mates",
+        "def:hexagon-walk",
+        "eq:nonparallel",
+        "eq:one-common"
+      ],
+      "lean": [
+        {
+          "decl": "FaithfulUnitDistance.PiEdge",
+          "part": "a terminal as an edge of Π"
+        },
+        {
+          "decl": "FaithfulUnitDistance.IsPosShift",
+          "part": "$δ(e, f) = +π/3$"
+        }
+      ],
+      "latexLabel": null
+    },
+    {
+      "id": "def:twin",
+      "kind": "definition",
+      "number": "3.12",
+      "title": "Twin diamonds; compatible walks",
+      "section": "s3",
+      "statement": "A *twin diamond* is a set ${u, v, y, z}$ of four anchors such that $uy$, $uz$, $vy$, $vz$, $yz$ are edges of $Π$, $uv$ is not an edge of $Π$, and the four terminals $uy$, $uz$, $vy$, $vz$ form two pairs of mates ${e, f}$, ${e', f'}$ with $e$, $e'$ adjacent to $u$ and $f$, $f'$ adjacent to $v$. A choice of hexagon walks is *compatible* if it satisfies (4) and\n\n(14) $δ(e, f) = −δ(e', f')$\n\nfor every twin diamond.",
+      "needs": [
+        "def:pair-graph",
+        "eq:nonparallel"
+      ],
+      "lean": [
+        {
+          "decl": "FaithfulUnitDistance.IsTwinDiamond"
+        },
+        {
+          "decl": "FaithfulUnitDistance.HexWalk.Compatible"
+        }
+      ],
+      "aliases": [
+        "eq:compatible"
+      ],
+      "latexLabel": "def:twin"
+    },
+    {
+      "id": "lem:reflect",
+      "kind": "lemma",
+      "number": "3.13",
+      "title": "Reflections make the walks compatible",
+      "section": "s3",
+      "statement": "Every choice of hexagon walks satisfying (4) becomes compatible after some of the walks are reflected.",
+      "needs": [
+        "def:twin",
+        "eq:nonparallel"
+      ],
+      "lean": [
+        {
+          "decl": "FaithfulUnitDistance.exists_compatible_reflect"
+        }
+      ],
+      "latexLabel": "lem:reflect"
+    },
+    {
+      "id": "lem:sparse",
+      "kind": "lemma",
+      "number": "3.14",
+      "title": "Sparse sets of rigid anchors",
+      "section": "s3",
+      "statement": "Let $X$ be a set of rigid anchors each of which is adjacent to three terminals. Suppose that no four elements of $X$ form a packet whose sites are terminals. Then at most $|X|$ edges of $Π$ join two elements of $X$. If there are exactly $|X|$ such edges and exactly one edge of $Π$ at $x ∈ X$ leaves $X$, then the mate of this edge joins two elements of $X$.",
+      "needs": [
+        "def:pair-graph",
+        "def:packet",
+        "lem:locks"
+      ],
+      "latexLabel": "lem:sparse",
+      "lean": [
+        {
+          "decl": "FaithfulUnitDistance.innerEdges",
+          "part": "the edges of $Π$ joining two elements of $X$"
+        },
+        {
+          "decl": "FaithfulUnitDistance.card_innerEdges_le",
+          "part": "first assertion"
+        },
+        {
+          "decl": "FaithfulUnitDistance.innerEdges_mate",
+          "part": "second assertion"
+        }
+      ]
+    },
+    {
+      "id": "def:closed-under-mates",
+      "kind": "definition",
+      "number": null,
+      "title": "Sets closed under mates",
+      "section": "s3",
+      "statement": "A set $T' ⊆ T$ is *closed under mates* if it contains the mate of each of its terminals.",
+      "needs": [
+        "def:mates"
+      ],
+      "lean": [
+        {
+          "decl": "FaithfulUnitDistance.ClosedUnderMates"
+        }
+      ],
+      "latexLabel": null
+    },
+    {
+      "id": "lem:remove-isolate",
+      "kind": "lemma",
+      "number": "3.15",
+      "title": "Removal of an isolate",
+      "section": "s3",
+      "statement": "Let the walks satisfy (4), let $T' ⊆ T$ contain no packet, and let $t ∈ T'$ be an isolate. Let $W$ be a load that depends on parameters that are independent of the phase of $t$. If $W$ vanishes on $K(T')$ for almost all values of the parameters and phases, then it vanishes on $K(T' ∖ {t})$ for almost all of them.",
+      "needs": [
+        "eq:nonparallel",
+        "def:K-loads",
+        "def:packet",
+        "par:genericity",
+        "thm:separation",
+        "lem:locks",
+        "lem:propagation"
+      ],
+      "latexLabel": "lem:remove-isolate",
+      "note": "In Lean the parameters are coordinates in $ℝ^κ$ for a finite type $κ$, and \"for almost all values\" is \"for generic values\"."
+    },
+    {
+      "id": "lem:remove-path",
+      "kind": "lemma",
+      "number": "3.16",
+      "title": "Removal of a path component",
+      "section": "s3",
+      "statement": "Let the walks be compatible, let $T'$ be a set of terminals that is closed under mates and contains no packet, and let $e, f ∈ T'$ be mates. Let $W$ be a load that depends on parameters that are independent of the phase of $e, f$. If $W$ vanishes on $K(T')$ for almost all values of the parameters and phases, then it vanishes on $K(T' ∖ {e, f})$ for almost all of them.",
+      "needs": [
+        "def:twin",
+        "def:closed-under-mates",
+        "def:packet",
+        "def:K-loads",
+        "par:genericity",
+        "lem:remove-isolate",
+        "thm:separation",
+        "lem:sparse",
+        "lem:packet-structure"
+      ],
+      "latexLabel": "lem:remove-path",
+      "note": "In Lean the parameters are coordinates in $ℝ^κ$ for a finite type $κ$, and \"for almost all values\" is \"for generic values\"."
+    },
+    {
+      "id": "thm:locality",
+      "kind": "theorem",
+      "number": "3.17",
+      "title": "Locality",
+      "section": "s3",
+      "statement": "Let the walks be compatible, and let $T' ⊆ T$ be closed under mates and contain no packet. Let $P$ be a path component with terminals $s_0, s_m$, $N_{s_0} = {a, a'}$, $N_{s_m} = {b, b'}$, and terminal rows $ρ_0 = u_{s_0}[a] − u_{s_0}[a']$, $ρ_m = u_{s_m}[b] − u_{s_m}[b']$. Let $W$ be a load that is a real-analytic function of the phase $φ_P$ of $P$ and of a parameter $θ$ in a connected real-analytic manifold, and does not depend on the other phases.\n\n(a) Let $s_0, s_m ∈ T'$. If $W(φ_P, θ) ∉ span(ρ_0, ρ_m)$ for at least one value of $(φ_P, θ)$, then for generic phases and generic $θ$ the load $W$ does not vanish on $K(T')$. If $W(φ_P, θ) ∈ span(ρ_0, ρ_m)$, then $W$ vanishes on $K(T')$ for all values of the other phases.\n\n(b) Let $s_0, s_m ∉ T'$. If $W$ is not identically zero, then for generic phases and generic $θ$ it does not vanish on $K(T')$.",
+      "needs": [
+        "def:twin",
+        "def:closed-under-mates",
+        "def:packet",
+        "def:K-loads",
+        "par:genericity",
+        "lem:remove-isolate",
+        "lem:remove-path"
+      ],
+      "lean": [
+        {
+          "decl": "FaithfulUnitDistance.termRow",
+          "part": "the terminal row $u[a] − u[a']$"
+        },
+        {
+          "decl": "FaithfulUnitDistance.locality_a",
+          "part": "(a), first assertion"
+        },
+        {
+          "decl": "FaithfulUnitDistance.locality_a_span",
+          "part": "(a), second assertion"
+        },
+        {
+          "decl": "FaithfulUnitDistance.locality_b",
+          "part": "(b)"
+        }
+      ],
+      "note": "In the Lean statements the parameter $θ$ ranges over $ℝ^κ$ for a finite type $κ$, not over a general connected real-analytic manifold.",
+      "latexLabel": "thm:locality"
+    },
+    {
+      "id": "thm:chart",
+      "kind": "theorem",
+      "number": "3.18",
+      "title": "Summary: the chart at the collapsed configuration",
+      "section": "s3",
+      "statement": "Let the walks be compatible, let $T' ⊆ T$ be closed under mates, and suppose that $T'$ contains no packet. For generic phases the following hold.\n\n(C1) The rows belonging to $T'$ are linearly independent. If $T' = T$, then $p_0$ is regular, and the unit-length configurations near $p_0$ form a manifold of dimension $2|V| − |E| = dim K + c$, where $c$ is the number of components of $G − A$. Every element of $K$ and every choice of one tangential velocity $Y_s$ per component is realised by a unique flex.\n\n(C2) For any two distinct anchors $x, y$ there is $U ∈ K(T')$ with $U_x ≠ U_y$.\n\n(C3) A load that depends analytically on the phase of a single path component $P$ with terminals in $T'$, and that does not lie in the span of the two rows of $P$ for some value of this phase, is non-zero on $K(T')$. If the terminals of $P$ are not in $T'$, this holds for every load that is not identically zero.\n\n(C4) If $t ∈ T'$, $a ∈ N_t$ and $x ∈ A ∖ N_t$, then $u_t · (U_a − U_x)$ is non-zero on $K(T')$.\n\n(C5) If $U ∈ K(T')$, $x ∈ A$ and $ξ ∈ ℝ^2$ satisfies $u_t · ξ = 0$ for all $t ∈ T'$ adjacent to $x$, then $U + ξ[x] ∈ K(T')$. In particular the velocity of an anchor adjacent to no element of $T'$ can be prescribed arbitrarily without changing the others, and if it is adjacent to exactly one element $t ∈ T'$, its component along $J u_t$ can be prescribed arbitrarily.\n\nIn (C3) the exceptional phases depend on the load. For finitely many loads as in (C2)–(C4), all phases outside a proper analytic subset and all $U ∈ K(T')$ outside a finite union of proper subspaces make all of them non-zero simultaneously.",
+      "needs": [
+        "def:twin",
+        "def:closed-under-mates",
+        "def:packet",
+        "par:genericity",
+        "thm:regular",
+        "lem:flexes",
+        "lem:manifold",
+        "thm:separation",
+        "thm:locality",
+        "thm:outsider"
+      ],
+      "note": "The items are separate Lean theorems. (C1)–(C4) restate Theorem 3.7 with Lemma 3.5 and Theorems 3.10, 3.17 and 3.11. As in Theorem 3.17, the further parameters of a load in (C3) range over $ℝ^κ$ for a finite type $κ$.",
+      "latexLabel": "thm:chart",
+      "lean": [
+        {
+          "decl": "FaithfulUnitDistance.chart_rowsIndep",
+          "part": "(C1): the rows belonging to $T'$ are independent"
+        },
+        {
+          "decl": "FaithfulUnitDistance.chart_regular",
+          "part": "(C1): $p_0$ is regular if $T' = T$"
+        },
+        {
+          "decl": "FaithfulUnitDistance.chart_finrank",
+          "part": "(C1): the flex space has dimension $2|V| − |E|$"
+        },
+        {
+          "decl": "FaithfulUnitDistance.chart_finrank_K",
+          "part": "(C1): $2|V| − |E| = dim K + c$"
+        },
+        {
+          "decl": "FaithfulUnitDistance.chart_existsUnique_flex",
+          "part": "(C1): every element of $K$ with one tangential velocity per component is realised by a unique flex"
+        },
+        {
+          "decl": "FaithfulUnitDistance.chart_anchorPart_mem",
+          "part": "(C1): the anchor velocities of a flex lie in $K$"
+        },
+        {
+          "decl": "FaithfulUnitDistance.chart_separation",
+          "part": "(C2)"
+        },
+        {
+          "decl": "FaithfulUnitDistance.chart_locality_a",
+          "part": "(C3), terminals of $P$ in $T'$"
+        },
+        {
+          "decl": "FaithfulUnitDistance.chart_locality_a_span",
+          "part": "(C3): loads in the span of the two rows vanish on $K(T')$"
+        },
+        {
+          "decl": "FaithfulUnitDistance.chart_locality_b",
+          "part": "(C3), terminals of $P$ not in $T'$"
+        },
+        {
+          "decl": "FaithfulUnitDistance.chart_outsider",
+          "part": "(C4)"
+        },
+        {
+          "decl": "FaithfulUnitDistance.chart_add_single",
+          "part": "(C5)"
+        },
+        {
+          "decl": "FaithfulUnitDistance.chart_add_single_free",
+          "part": "(C5): an anchor adjacent to no element of $T'$"
+        },
+        {
+          "decl": "FaithfulUnitDistance.chart_add_single_one",
+          "part": "(C5): an anchor adjacent to exactly one element of $T'$"
+        },
+        {
+          "decl": "FaithfulUnitDistance.chart_simultaneous",
+          "part": "the last sentence, for subspaces"
+        },
+        {
+          "decl": "FaithfulUnitDistance.chart_simultaneous_loads",
+          "part": "the last sentence, for loads as in (C2)–(C4)"
+        },
+        {
+          "decl": "FaithfulUnitDistance.remark_separation_T",
+          "part": "after the theorem: (C2) on $K(T)$ outside common packets"
+        },
+        {
+          "decl": "FaithfulUnitDistance.remark_packet_equal",
+          "part": "after the theorem: anchors of one packet have equal velocities"
+        },
+        {
+          "decl": "FaithfulUnitDistance.remark_packet_load",
+          "part": "after the theorem: locality fails on $K(T)$ inside a packet"
+        },
+        {
+          "decl": "FaithfulUnitDistance.remark_outsider_T",
+          "part": "after the theorem: (C4) on $K(T)$"
+        },
+        {
+          "decl": "FaithfulUnitDistance.packetFreeSet",
+          "part": "after the theorem: the elements of $T$ that are not sites of a packet"
+        },
+        {
+          "decl": "FaithfulUnitDistance.packetFreeSet_noPacket"
+        },
+        {
+          "decl": "FaithfulUnitDistance.closedUnderMates_packetFreeSet"
+        }
+      ]
+    },
+    {
+      "id": "def:packet-kinds",
+      "kind": "definition",
+      "number": null,
+      "title": "Corners; terminal packets and isolate packets",
+      "section": "s4",
+      "statement": "Throughout Section 4, $G$ is a connected simple cubic graph of girth at least five and $A$ is a minimum set. The anchors in a packet $C$ are its *corners*. A corner $i$ is adjacent to the three sites $t_{ij}$, $j ∈ C ∖ {i}$, and to no other vertex. A site $t_{ij}$ has no neighbour in $C$ other than $i$ and $j$, by the girth condition. By Lemma 3.9 the six sites of a packet are either all isolates or all terminals. A packet whose sites are terminals is called a *terminal packet*, and one whose sites are isolates is an *isolate packet*. In a terminal packet ${i, j, k, l}$ the terminals $t_{ij}$ and $t_{kl}$ are mates, for each of the three partitions of the packet into two pairs.",
+      "needs": [
+        "def:packet",
+        "lem:packet-structure",
+        "conv:girth"
+      ],
+      "lean": [
+        {
+          "decl": "FaithfulUnitDistance.IsTerminalPacket"
+        },
+        {
+          "decl": "FaithfulUnitDistance.IsIsolatePacket"
+        }
+      ],
+      "latexLabel": null
+    },
+    {
+      "id": "pk:lem-exchange",
+      "kind": "lemma",
+      "number": "4.1",
+      "title": "Minimality of $A$",
+      "section": "s4",
+      "statement": "Let $A'$ be an independent set of $G$ with $|A'| < |A|$ such that every vertex outside $A'$ has a neighbour in $A'$. Then $G − A'$ contains a cycle, and every cycle of $G − A'$ contains a vertex of $A ∖ A'$.",
+      "needs": [
+        "def:minimum-set"
+      ],
+      "lean": [
+        {
+          "decl": "FaithfulUnitDistance.IsMinimumSet.exchange_cycle"
+        },
+        {
+          "decl": "FaithfulUnitDistance.IsMinimumSet.not_isAcyclic_of_dominating",
+          "part": "first part"
+        },
+        {
+          "decl": "FaithfulUnitDistance.IsMinimumSet.exists_mem_cycle_of_dominating",
+          "part": "second part"
+        }
+      ],
+      "latexLabel": "pk:lem-exchange"
+    },
+    {
+      "id": "def:named-graphs",
+      "kind": "definition",
+      "number": null,
+      "title": "The Petersen graph and the Heawood graph",
+      "section": "s4",
+      "statement": "The two exceptional graphs. In the proof of Theorem 4.2 the Petersen graph appears with the $2$-subsets of a $5$-set as vertices, two of them adjacent when they are disjoint, and the Heawood graph as the incidence graph of the Fano plane. In Section 9 the Heawood graph has the vertex set $ℤ/14$; the vertex $i$ is adjacent to $i + 1$, and to $i + 5$ if $i$ is even.",
+      "needs": [],
+      "lean": [
+        {
+          "decl": "FaithfulUnitDistance.PetersenVertex"
+        },
+        {
+          "decl": "FaithfulUnitDistance.petersenGraph"
+        },
+        {
+          "decl": "FaithfulUnitDistance.heawoodGraph",
+          "part": "Mathlib's `SimpleGraph.heawoodGraph` on `Fin 14`"
+        },
+        {
+          "decl": "FaithfulUnitDistance.IsPetersen",
+          "part": "isomorphic to the Petersen graph"
+        },
+        {
+          "decl": "FaithfulUnitDistance.IsHeawood",
+          "part": "isomorphic to the Heawood graph"
+        }
+      ],
+      "latexLabel": null
+    },
+    {
+      "id": "pk:thm-exchange",
+      "kind": "theorem",
+      "number": "4.2",
+      "title": "Removing the terminal packets",
+      "section": "s4",
+      "statement": "Let $G$ be a connected simple cubic graph of girth at least five that is isomorphic neither to the Petersen graph nor to the Heawood graph. Then the minimum set $A$ can be chosen so that it has no terminal packet.",
+      "needs": [
+        "def:packet-kinds",
+        "def:minimum-set",
+        "def:named-graphs",
+        "lem:packet-structure",
+        "conv:girth",
+        "lit:fano"
+      ],
+      "lean": [
+        {
+          "decl": "FaithfulUnitDistance.exists_minimumSet_noTerminalPacket"
+        },
+        {
+          "decl": "FaithfulUnitDistance.isPetersen_or_isHeawood_of_isTerminalPacket",
+          "part": "the closed cases: a terminal packet in a minimum set with the smallest number of terminal packets forces the Petersen graph or the Heawood graph"
+        }
+      ],
+      "latexLabel": "pk:thm-exchange"
+    },
+    {
+      "id": "def:third-anchor",
+      "kind": "definition",
+      "number": null,
+      "title": "The third anchor of a site of an isolate packet",
+      "section": "s4",
+      "statement": "For the rest of Section 4, $G$ is neither the Petersen graph nor the Heawood graph, and $A$ is a minimum set without terminal packets; all its packets are isolate packets. Let $C$ be an isolate packet. Each isolate $t_{ij}$ has a third anchor neighbour $r_{ij}$, the *third anchor* of $t_{ij}$; $r_{ij} ∉ C$.",
+      "needs": [
+        "def:packet-kinds",
+        "pk:thm-exchange"
+      ],
+      "latexLabel": null,
+      "lean": [
+        {
+          "decl": "FaithfulUnitDistance.IsSiteOf",
+          "part": "a site $t_{ij}$ of a packet"
+        },
+        {
+          "decl": "FaithfulUnitDistance.IsThirdAnchorOf",
+          "part": "the third anchor $r_{ij}$ of $t_{ij}$; it is not in $C$ by definition"
+        },
+        {
+          "decl": "FaithfulUnitDistance.IsIsolatePacket.existsUnique_thirdAnchor",
+          "part": "each site of an isolate packet has exactly one third anchor"
+        },
+        {
+          "decl": "FaithfulUnitDistance.TwoLevel.isIsolatePacket_of_isPacket",
+          "part": "without terminal packets every packet is an isolate packet"
+        }
+      ]
+    },
+    {
+      "id": "pk:lem-third",
+      "kind": "lemma",
+      "number": "4.3",
+      "title": "The two kinds of third anchors",
+      "section": "s4",
+      "statement": "Let $r = r_{ij}$ be a third anchor. Exactly one of the following holds.\n\n(P) The two neighbours of $r$ other than $t_{ij}$ are inner sites.\n\n(L) The two neighbours of $r$ other than $t_{ij}$ are the two terminals of one path component, which is denoted by $Γ_r$.",
+      "needs": [
+        "def:third-anchor",
+        "pk:lem-exchange"
+      ],
+      "latexLabel": "pk:lem-third",
+      "lean": [
+        {
+          "decl": "FaithfulUnitDistance.IsPendantAt",
+          "part": "(P)"
+        },
+        {
+          "decl": "FaithfulUnitDistance.IsLoopAt",
+          "part": "(L)"
+        }
+      ]
+    },
+    {
+      "id": "def:pendant-marker",
+      "kind": "definition",
+      "number": null,
+      "title": "Pendant anchors, markers, loop paths; ordinary anchors and components",
+      "section": "s4",
+      "statement": "A third anchor of type (P) is called a *pendant anchor*, one of type (L) is called a *marker*, and $Γ_r$ is called the *loop path* of the marker $r$. $A_C$, $A_p$, $A_m$ are the sets of corners, pendant anchors and markers over all isolate packets, and $A_o = A ∖ (A_C ∪ A_p ∪ A_m)$; the elements of $A_o$ are the *ordinary anchors*. A component is called *ordinary* if it is neither a site of an isolate packet nor a loop path.",
+      "needs": [
+        "pk:lem-third"
+      ],
+      "latexLabel": null,
+      "lean": [
+        {
+          "decl": "FaithfulUnitDistance.IsPendantAnchor",
+          "part": "pendant anchors"
+        },
+        {
+          "decl": "FaithfulUnitDistance.IsMarker",
+          "part": "markers"
+        },
+        {
+          "decl": "FaithfulUnitDistance.IsLoopPathOf",
+          "part": "the loop path $Γ_r$"
+        },
+        {
+          "decl": "FaithfulUnitDistance.IsThirdAnchorOf.isPendantAnchor_or_isMarker",
+          "part": "every third anchor is a pendant anchor or a marker"
+        },
+        {
+          "decl": "FaithfulUnitDistance.IsCorner",
+          "part": "corners"
+        },
+        {
+          "decl": "FaithfulUnitDistance.cornerSet",
+          "part": "$A_C$"
+        },
+        {
+          "decl": "FaithfulUnitDistance.pendantSet",
+          "part": "$A_p$"
+        },
+        {
+          "decl": "FaithfulUnitDistance.markerSet",
+          "part": "$A_m$"
+        },
+        {
+          "decl": "FaithfulUnitDistance.ordinarySet",
+          "part": "$A_o$"
+        },
+        {
+          "decl": "FaithfulUnitDistance.ordinarySet_eq",
+          "part": "$A_o = A ∖ (A_C ∪ A_p ∪ A_m)$"
+        },
+        {
+          "decl": "FaithfulUnitDistance.IsOrdinaryAnchor",
+          "part": "ordinary anchors"
+        },
+        {
+          "decl": "FaithfulUnitDistance.IsOrdinaryComp",
+          "part": "ordinary components"
+        }
+      ]
+    },
+    {
+      "id": "pk:prop-structure",
+      "kind": "proposition",
+      "number": "4.4",
+      "title": "The structure around the isolate packets",
+      "section": "s4",
+      "statement": "(a) Different isolate packets have no common corner and no common site.\n\n(b) The sets $A_C$, $A_p$, $A_m$, $A_o$ are disjoint. Every third anchor is adjacent to exactly one isolate; in particular the third anchors of different isolates of packets are different.\n\n(c) Different markers have different loop paths, and every loop path has at least four vertices.\n\n(d) The two terminals of $Γ_r$ have, besides $r$, two different anchor neighbours, and both of them belong to $A_o$. The anchor neighbour of an inner site of $Γ_r$ belongs to $A_o ∪ A_p$.\n\n(e) All anchor neighbours of ordinary isolates and of terminals of ordinary path components belong to $A_o$. The anchor neighbour of an inner site of an ordinary path component belongs to $A_o ∪ A_p$.",
+      "needs": [
+        "def:pendant-marker",
+        "pk:lem-third"
+      ],
+      "latexLabel": "pk:prop-structure",
+      "lean": [
+        {
+          "decl": "FaithfulUnitDistance.IsIsolatePacket.eq_of_mem",
+          "part": "(a): no common corner"
+        },
+        {
+          "decl": "FaithfulUnitDistance.IsIsolatePacket.eq_of_isSiteOf",
+          "part": "(a): no common site"
+        },
+        {
+          "decl": "FaithfulUnitDistance.disjoint_anchorClasses",
+          "part": "(b): $A_C$, $A_p$, $A_m$, $A_o$ are disjoint"
+        },
+        {
+          "decl": "FaithfulUnitDistance.IsThirdAnchorOf.existsUnique_adj_isIsolate",
+          "part": "(b): a third anchor is adjacent to exactly one isolate"
+        },
+        {
+          "decl": "FaithfulUnitDistance.IsThirdAnchorOf.unique",
+          "part": "(b): the third anchors of different sites are different"
+        },
+        {
+          "decl": "FaithfulUnitDistance.IsLoopPathOf.eq",
+          "part": "(c): different markers have different loop paths"
+        },
+        {
+          "decl": "FaithfulUnitDistance.IsLoopPathOf.four_le_ncard",
+          "part": "(c): a loop path has at least four vertices"
+        },
+        {
+          "decl": "FaithfulUnitDistance.IsTerminal.exists_mem_N_ne",
+          "part": "(d): a terminal of $Γ_r$ has an anchor besides $r$"
+        },
+        {
+          "decl": "FaithfulUnitDistance.AreMates.anchor_ne",
+          "part": "(d): these two anchors are different"
+        },
+        {
+          "decl": "FaithfulUnitDistance.IsLoopPathOf.anchor_of_isTerminal",
+          "part": "(d): they belong to $A_o$"
+        },
+        {
+          "decl": "FaithfulUnitDistance.anchor_of_isInner",
+          "part": "(d), (e): the anchor of an inner site is in $A_o ∪ A_p$"
+        },
+        {
+          "decl": "FaithfulUnitDistance.IsOrdinaryComp.anchor_of_isIsolate",
+          "part": "(e): ordinary isolates"
+        },
+        {
+          "decl": "FaithfulUnitDistance.IsOrdinaryComp.anchor_of_isTerminal",
+          "part": "(e): terminals of ordinary path components"
+        },
+        {
+          "decl": "FaithfulUnitDistance.IsOrdinaryComp.anchor_of_isInner",
+          "part": "(e): inner sites of ordinary path components"
+        }
+      ],
+      "note": "The Lean statements do not use the hypothesis that $A$ has no terminal packets, and the statement on inner sites is proved for every inner site. The bound in (c) is proved directly from the absence of triangles and of cycles of length four."
+    },
+    {
+      "id": "tl:notation",
+      "kind": "definition",
+      "number": null,
+      "title": "Setting and notation of Section 5: $𝒞$, $A°$, $T°$, $E_C$, $t_e$, $r_e$",
+      "section": "s5",
+      "statement": "$G$ is a connected simple cubic graph of girth at least five that is neither the Petersen graph nor the Heawood graph, and $A$ is a fixed minimum set without terminal packets (Theorem 4.2). All its packets are isolate packets; $𝒞$ is the set of these packets, which may be empty. $A_C$ is the set of all corners, $A° = A ∖ A_C$, and $T°$ is the set of all elements of $T$ that are not sites of a packet. For $C ∈ 𝒞$, $E_C$ is the set of the six two-element subsets of $C$. For $e = {i, j} ∈ E_C$, $t_e = t_{ij}$ is the corresponding site and $r_e = r_{ij}$ its third anchor. By Lemma 4.3 and Proposition 4.4: the packets are disjoint, and a corner is adjacent only to the three sites $t_e$, $i ∈ e$; the anchors $r_e$, for all packets $C$ and all $e ∈ E_C$, are distinct and belong to $A°$, and $t_e$ is the only site of a packet adjacent to $r_e$; either the other two neighbours of $r_e$ are inner sites, or they are the two terminals of one path component, and the other anchor of each of these terminals is not a third anchor. All anchor neighbours of an element of $T°$ are in $A°$. $T°$ consists of isolates and of all terminals, so it is closed under mates, and it contains no packet. $K(T°)$ is regarded as a subspace of $(ℝ^2)^{A°}$.",
+      "needs": [
+        "pk:thm-exchange",
+        "pk:lem-third",
+        "pk:prop-structure",
+        "def:closed-under-mates",
+        "def:K-loads"
+      ],
+      "latexLabel": null,
+      "lean": [
+        {
+          "decl": "FaithfulUnitDistance.TwoLevel.Pk",
+          "part": "$𝒞$"
+        },
+        {
+          "decl": "FaithfulUnitDistance.TwoLevel.Acirc",
+          "part": "$A°$"
+        },
+        {
+          "decl": "FaithfulUnitDistance.TwoLevel.Tcirc",
+          "part": "$T°$"
+        },
+        {
+          "decl": "FaithfulUnitDistance.TwoLevel.site",
+          "part": "$t_e$"
+        },
+        {
+          "decl": "FaithfulUnitDistance.TwoLevel.third",
+          "part": "$r_e$"
+        },
+        {
+          "decl": "FaithfulUnitDistance.TwoLevel.siteSet",
+          "part": "the six sites of $C$, which index the vectors in place of $E_C$"
+        },
+        {
+          "decl": "FaithfulUnitDistance.TwoLevel.KT",
+          "part": "$K(T°)$ as a space of vectors on $A°$"
+        },
+        {
+          "decl": "FaithfulUnitDistance.IsIsolatePacket.eq_of_mem",
+          "part": "the packets are disjoint"
+        },
+        {
+          "decl": "FaithfulUnitDistance.IsPacket.isSiteOf_of_adj",
+          "part": "a corner is adjacent only to the sites of its packet"
+        },
+        {
+          "decl": "FaithfulUnitDistance.TwoLevel.third_inj",
+          "part": "the anchors $r_e$ are distinct"
+        },
+        {
+          "decl": "FaithfulUnitDistance.IsThirdAnchorOf.not_isCorner",
+          "part": "$r_e ∈ A°$"
+        },
+        {
+          "decl": "FaithfulUnitDistance.IsThirdAnchorOf.eq_of_adj_isPacketSite",
+          "part": "$t_e$ is the only site of a packet adjacent to $r_e$"
+        },
+        {
+          "decl": "FaithfulUnitDistance.IsThirdAnchorOf.pendant_or_loop_ordinary",
+          "part": "the other two neighbours of $r_e$"
+        },
+        {
+          "decl": "FaithfulUnitDistance.not_isCorner_of_adj",
+          "part": "the anchor neighbours of an element of $T°$ are in $A°$"
+        },
+        {
+          "decl": "FaithfulUnitDistance.TwoLevel.Tcirc_closedUnderMates",
+          "part": "$T°$ is closed under mates"
+        },
+        {
+          "decl": "FaithfulUnitDistance.TwoLevel.Tcirc_noPacket",
+          "part": "$T°$ contains no packet"
+        }
+      ]
+    },
+    {
+      "id": "tl:def",
+      "kind": "definition",
+      "number": "5.1",
+      "title": "The two-level configuration",
+      "section": "s5",
+      "statement": "Choose hexagon walks satisfying (4) and phases for all components of $G − A$ that are not sites of a packet, and let $u_s$ be the resulting unit vectors. For every $C ∈ 𝒞$ choose a unit vector $z_C$, the *direction* of $C$, and a *shape* $θ_C = (θ_i)_{i∈C} ∈ (ℝ/2πℤ)^C$. For $i ∈ C$ put $v_i = cos θ_i z_C + sin θ_i J z_C$. The *two-level configuration* $p_0$ is given by $p_0(a) = 0$ for $a ∈ A°$; $p_0(s) = u_s$ for all sites $s$ outside the packets; $p_0(t_e) = z_C$ for $e ∈ E_C$; and $p_0(i) = z_C + v_i$ for $i ∈ C$.\n\nAll edges of $G$ have length one in $p_0$. The parameters are the phases, the directions $z_C$ and the shapes; together they range over a torus, and *generic* refers to this torus. For generic parameters $sin θ_i ≠ 0$ for every corner, and the numbers $κ_i = cot θ_i$, $i ∈ C$, are distinct for every $C$. This is assumed from now on.",
+      "needs": [
+        "tl:notation",
+        "eq:nonparallel",
+        "def:hexagon-walk",
+        "par:genericity",
+        "def:placement"
+      ],
+      "latexLabel": "tl:def",
+      "lean": [
+        {
+          "decl": "FaithfulUnitDistance.TwoLevel.Param",
+          "part": "the parameters: phases, directions and shapes, as real angles"
+        },
+        {
+          "decl": "FaithfulUnitDistance.TwoLevel.zdir",
+          "part": "$z_C$"
+        },
+        {
+          "decl": "FaithfulUnitDistance.TwoLevel.shape",
+          "part": "$θ_i$"
+        },
+        {
+          "decl": "FaithfulUnitDistance.TwoLevel.vvec",
+          "part": "$v_i$"
+        },
+        {
+          "decl": "FaithfulUnitDistance.TwoLevel.kappa",
+          "part": "$κ_i$"
+        },
+        {
+          "decl": "FaithfulUnitDistance.TwoLevel.p0",
+          "part": "the two-level configuration $p_0$"
+        },
+        {
+          "decl": "FaithfulUnitDistance.TwoLevel.p0_mem_unitSet",
+          "part": "all edges have length one"
+        },
+        {
+          "decl": "FaithfulUnitDistance.TwoLevel.Admissible",
+          "part": "$sin θ_i ≠ 0$ and distinct $κ_i$ in every packet"
+        },
+        {
+          "decl": "FaithfulUnitDistance.TwoLevel.generic_admissible",
+          "part": "this holds for generic parameters"
+        }
+      ]
+    },
+    {
+      "id": "tl:eq-H",
+      "kind": "equation",
+      "number": "(19), (20)",
+      "title": "The spaces $H_C$ and $K°$; triangle rows",
+      "section": "s5",
+      "statement": "For $C ∈ 𝒞$ let $H_C ⊆ ℝ^{E_C}$ be the space of all $X = (X_e)$ for which there is $η ∈ ℝ^C$ with\n\n(19) $(κ_i − κ_j) X_{ij} = η_i − η_j$ for ${i, j} ∈ E_C$.\n\n$dim H_C = 3$. Fix $i_0 ∈ C$. A vector $X$ belongs to $H_C$ if and only if\n\n(20) $(κ_i − κ_j) X_{ij} + (κ_j − κ_k) X_{jk} + (κ_k − κ_i) X_{ki} = 0$\n\nfor the three triples ${i, j, k} ⊂ C$ that contain $i_0$; these three equations are linearly independent, and they imply (20) for the fourth triple. For $U ∈ (ℝ^2)^{A°}$ put $X^C_e(U) = z_C · U_{r_e}$ and $X^C(U) = (X^C_e(U))_{e∈E_C}$. Let $K° = {U ∈ K(T°) : X^C(U) ∈ H_C$ for every $C ∈ 𝒞}$. The *rows* of $K°$ are the rows belonging to $T°$ and, for every $C ∈ 𝒞$, the three *triangle rows* (20) with $X_e = z_C · U_{r_e}$.",
+      "needs": [
+        "tl:def"
+      ],
+      "aliases": [
+        "tl:eq-triangle"
+      ],
+      "isDefinition": true,
+      "latexLabel": "tl:eq-H",
+      "lean": [
+        {
+          "decl": "FaithfulUnitDistance.TwoLevel.InH",
+          "part": "(19): $X ∈ H_C$"
+        },
+        {
+          "decl": "FaithfulUnitDistance.TwoLevel.triF",
+          "part": "(20)"
+        },
+        {
+          "decl": "FaithfulUnitDistance.TwoLevel.H_iff_tri",
+          "part": "(19) ⟺ (20) for the three triples that contain $i_0$"
+        },
+        {
+          "decl": "FaithfulUnitDistance.TwoLevel.inH_iff_tri",
+          "part": "(19) ⟺ (20) for a packet"
+        },
+        {
+          "decl": "FaithfulUnitDistance.TwoLevel.Xc",
+          "part": "$X^C(U)$"
+        },
+        {
+          "decl": "FaithfulUnitDistance.TwoLevel.Kcirc",
+          "part": "$K°$"
+        },
+        {
+          "decl": "FaithfulUnitDistance.TwoLevel.rowsK",
+          "part": "the rows of $K°$"
+        },
+        {
+          "decl": "FaithfulUnitDistance.TwoLevel.mem_Kcirc_iff_rowsK",
+          "part": "$K°$ is the common kernel of its rows"
+        }
+      ],
+      "note": "The dimension of $H_C$ is not stated separately in Lean. The independence of the triangle rows is part of the independence of the rows of $K°$ in Proposition 5.5 (a)."
+    },
+    {
+      "id": "tl:lem-flex",
+      "kind": "lemma",
+      "number": "5.2",
+      "title": "Flexes of the two-level configuration",
+      "section": "s5",
+      "statement": "Write $q_a = U_a$ for $a ∈ A°$, $q_s = X_s u_s + Y_s J u_s$ for a site $s$ outside the packets, and $q_{t_e} = X_e z_C + Y_e J z_C$ for $e ∈ E_C$. Then $q$ is an infinitesimal flex at $p_0$ if and only if the following hold.\n\n(i) (5) and (6) hold for the edges that meet no packet.\n\n(ii) $X_e = z_C · U_{r_e}$ for $e ∈ E_C$, $C ∈ 𝒞$.\n\n(iii) $Y_e + κ_i X_e = η_i$ for $i ∈ e ∈ E_C$, where $η_i = (v_i · q_i) / sin θ_i$.\n\nConsequently $q$ is determined by, and can be prescribed through, the following independent data: $U ∈ K°$; one value $Y_s$ for one site $s$ of each component of $G − A$ that is not a site of a packet; one number $η_{i_0}$ for each packet; and the number $J v_i · q_i$ for each corner $i$. The configuration $p_0$ is regular if and only if the rows of $K°$ are linearly independent.",
+      "needs": [
+        "tl:def",
+        "tl:eq-H",
+        "lem:flexes"
+      ],
+      "latexLabel": "tl:lem-flex"
+    },
+    {
+      "id": "tl:eq-normalised",
+      "kind": "equation",
+      "number": "(21)",
+      "title": "Analytic rows of $K°$",
+      "section": "s5",
+      "statement": "Multiplication of (20) by $sin θ_i sin θ_j sin θ_k$ gives the row\n\n(21) $sin(θ_j − θ_i) sin θ_k X_{ij} + sin(θ_k − θ_j) sin θ_i X_{jk} + sin(θ_i − θ_k) sin θ_j X_{ki}$.\n\nThus $K°$ is defined by rows whose coefficients are real-analytic on the whole torus of parameters. As in the paragraph on genericity: if $W ∈ (ℝ^2)^{A°}$ is a load that depends analytically on the parameters, and if for one choice of the parameters, with $sin θ_i ≠ 0$ and distinct $κ_i$, the rows of $K°$ are independent and $W$ does not vanish on $K°$, then both statements hold for generic parameters. The same is true if $W$ depends on further parameters in a connected real-analytic manifold.",
+      "needs": [
+        "tl:eq-H",
+        "par:genericity"
+      ],
+      "latexLabel": "tl:eq-normalised",
+      "lean": [
+        {
+          "decl": "FaithfulUnitDistance.TwoLevel.triN",
+          "part": "(21)"
+        },
+        {
+          "decl": "FaithfulUnitDistance.TwoLevel.triN_eq",
+          "part": "(20) ⟺ (21)"
+        },
+        {
+          "decl": "FaithfulUnitDistance.TwoLevel.triRow",
+          "part": "the rows (21) as loads on $A°$"
+        },
+        {
+          "decl": "FaithfulUnitDistance.TwoLevel.inH_iff_triRow",
+          "part": "(19) ⟺ (21) for shapes with $sin θ_i ≠ 0$"
+        },
+        {
+          "decl": "FaithfulUnitDistance.TwoLevel.mem_Kcirc_iff_rows",
+          "part": "$K°$ is cut out of $K(T°)$ by the rows (21)"
+        },
+        {
+          "decl": "FaithfulUnitDistance.TwoLevel.rowsK_analytic",
+          "part": "the rows of $K°$ depend analytically on the parameters"
+        },
+        {
+          "decl": "FaithfulUnitDistance.TwoLevel.generic_not_vanishesOn",
+          "part": "independent rows and a load that does not vanish at one parameter value: the load does not vanish for generic parameters"
+        }
+      ]
+    },
+    {
+      "id": "tl:lem-onto",
+      "kind": "lemma",
+      "number": "5.3",
+      "title": "The radial velocities of the packet sites are independent",
+      "section": "s5",
+      "statement": "Let the walks satisfy (4). For generic phases and directions $z_C$ the linear map $K(T°) → ⨁_{C∈𝒞} ℝ^{E_C}$, $U ↦ (X^C(U))_{C∈𝒞}$, is surjective.",
+      "needs": [
+        "tl:notation",
+        "tl:eq-H",
+        "eq:nonparallel",
+        "par:genericity",
+        "def:pendant-marker",
+        "lem:locks",
+        "lem:propagation",
+        "eq:one-common",
+        "lem:circuit",
+        "eq:dep"
+      ],
+      "latexLabel": "tl:lem-onto"
+    },
+    {
+      "id": "tl:lem-span",
+      "kind": "lemma",
+      "number": "5.4",
+      "title": "The spaces $H_C$ span everything as the shape varies",
+      "section": "s5",
+      "statement": "Let $C$ be a packet and $γ ∈ ℝ^{E_C}$. If $Σ_e γ_e X_e = 0$ for all $X ∈ H_C$ and for all shapes with $sin θ_i ≠ 0$ and distinct $κ_i$, then $γ = 0$.",
+      "needs": [
+        "tl:eq-H"
+      ],
+      "latexLabel": "tl:lem-span"
+    },
+    {
+      "id": "tl:prop-transfer",
+      "kind": "proposition",
+      "number": "5.5",
+      "title": "Transfer",
+      "section": "s5",
+      "statement": "Let the walks satisfy (4).\n\n(a) For generic parameters the rows of $K°$ are linearly independent, and $p_0$ is a regular point.\n\n(b) Let $W ∈ (ℝ^2)^{A°}$ be a load that depends analytically on the phases, on the directions $z_C$ and possibly on a further parameter $ϑ$ in a connected real-analytic manifold, and that does not depend on the shapes. If for generic values of the phases, directions and $ϑ$ the load $W$ does not vanish on $K(T°)$, then for generic values of all parameters it does not vanish on $K°$.",
+      "needs": [
+        "eq:nonparallel",
+        "tl:lem-onto",
+        "tl:lem-flex",
+        "tl:lem-span",
+        "tl:eq-normalised",
+        "thm:regular",
+        "fact:dependence-rows"
+      ],
+      "latexLabel": "tl:prop-transfer"
+    },
+    {
+      "id": "tl:lem-near",
+      "kind": "lemma",
+      "number": "5.6",
+      "title": "Pairs at distance 0 or 1 in the two-level configuration",
+      "section": "s5",
+      "statement": "For generic parameters every pair of distinct non-adjacent vertices whose distance in $p_0$ is $0$ or $1$ is of one of the following kinds:\n\n(N1) two anchors in $A°$ (distance $0$);\n\n(N2) an anchor in $A°$ and a site outside the packets (distance $1$);\n\n(N3) two sites of one path component;\n\n(N4) two sites $t_e, t_f$ of one packet (distance $0$);\n\n(N5) a site $t_e$ of a packet $C$ and a corner $k ∈ C ∖ e$ (distance $1$);\n\n(N6) a site $t_e$ of a packet and an anchor $x ∈ A°$, $x ≠ r_e$ (distance $1$).",
+      "needs": [
+        "tl:def"
+      ],
+      "latexLabel": "tl:lem-near"
+    },
+    {
+      "id": "tl:lem-forms",
+      "kind": "lemma",
+      "number": "5.7",
+      "title": "First-order forms at a packet",
+      "section": "s5",
+      "statement": "Let $C$ be a packet, $z = z_C$, and let $q$ be a flex at $p_0$ with $U = (q_a)_{a∈A°} ∈ K°$ and $X_e = z · U_{r_e}$.\n\n(a) For $e ≠ f$ in $E_C$ the component along $z$ of $q_{t_e} − q_{t_f}$ is $X_e − X_f = z · (U_{r_e} − U_{r_f})$.\n\n(b) For $e = {i, j}$ and $k ∈ C ∖ e$, $(p_0(k) − p_0(t_e)) · (q_k − q_{t_e}) = sin θ_k (κ_k − κ_i) (X_{ik} − X_{ij})$.\n\n(c) For $x ∈ A°$, $x ≠ r_e$, $(p_0(t_e) − p_0(x)) · (q_{t_e} − q_x) = z · (U_{r_e} − U_x)$.\n\nFor generic parameters each of these linear forms is non-zero on the space of flexes.",
+      "needs": [
+        "tl:lem-flex",
+        "tl:eq-H",
+        "thm:separation",
+        "tl:prop-transfer"
+      ],
+      "latexLabel": "tl:lem-forms"
+    },
+    {
+      "id": "thm:chart-two-level",
+      "kind": "theorem",
+      "number": "5.8",
+      "title": "The chart at the two-level configuration",
+      "section": "s5",
+      "statement": "To state the theorem uniformly, let $u_t = z_C$ if $t$ is a site of the packet $C$, and let $N°_t = N_t ∩ A°$; so $N°_t = N_t$ for $t ∈ T°$ and $N°_{t_e} = {r_e}$.\n\nLet $G$ be a connected simple cubic graph of girth at least five, let $A$ be a minimum set without terminal packets, let the hexagon walks be compatible, and let $p_0$ be the two-level configuration. For generic parameters the following hold.\n\n(C1) $p_0$ is a regular point with all edges of length one. The unit-length configurations near $p_0$ form a real-analytic manifold of dimension $2|V| − |E|$ whose tangent space at $p_0$ is the space of flexes. Every $U ∈ K°$, together with an arbitrary value $Y_s$ for one site $s$ of each component of $G − A$ outside the packets, extends to a flex.\n\n(C2) For any two distinct anchors $x, y ∈ A°$ there is $U ∈ K°$ with $U_x ≠ U_y$.\n\n(C3) Let $P$ be a path component with the terminal rows $ρ_0, ρ_m$. Let $W ∈ (ℝ^2)^{A°}$ be a load that depends analytically on the phase of $P$ and possibly on further parameters in a connected real-analytic manifold, among which the directions $z_C$ are allowed, and that does not depend on the other phases and on the shapes. If $W ∉ span(ρ_0, ρ_m)$ for at least one value of the parameters, then $W$ does not vanish on $K°$. If $W ∈ span(ρ_0, ρ_m)$, then $W$ vanishes on $K°$.\n\n(C4) If $t ∈ T$, $a ∈ N°_t$ and $x ∈ A° ∖ N°_t$, then $u_t · (U_a − U_x)$ is non-zero on $K°$.\n\n(C5) If $U ∈ K°$ and $ξ ∈ (ℝ^2)^{A°}$ satisfies $u_t · (ξ_y − ξ_z) = 0$ for all $t ∈ T°$ and $y, z ∈ N_t$, and $u_{t_e} · ξ_{r_e} = 0$ for every site $t_e$ of a packet, then $U + ξ ∈ K°$. In particular, if $x ∈ A°$ and $ξ ∈ ℝ^2$ satisfies $u_t · ξ = 0$ for all $t ∈ T$ adjacent to $x$, then $U + ξ[x] ∈ K°$.\n\n(C6) Every non-adjacent pair at distance $0$ or $1$ in $p_0$ is of one of the kinds (N1)–(N6). For every pair of kind (N4) some flex $q$ has $q_{t_e} ≠ q_{t_f}$, and for every pair ${x, y}$ of kind (N5) or (N6) some flex $q$ has $(p_0(x) − p_0(y)) · (q_x − q_y) ≠ 0$.\n\nIn (C3) the exceptional parameters depend on $W$. Fix finitely many of the nonvanishing conclusions of (C2)–(C4) and (C6). Outside a proper real-analytic subset of the parameter space, every flex outside a finite union of proper subspaces satisfies these conclusions simultaneously. If there are no packets, (C1)–(C4) and the last sentence of (C5) are the statements of Theorem 3.18 for $T' = T$.",
+      "needs": [
+        "tl:def",
+        "tl:eq-H",
+        "def:twin",
+        "tl:prop-transfer",
+        "tl:lem-flex",
+        "thm:chart",
+        "thm:locality",
+        "thm:outsider",
+        "tl:lem-forms",
+        "tl:lem-near",
+        "lem:manifold"
+      ],
+      "latexLabel": "thm:chart-two-level",
+      "lean": [
+        {
+          "decl": "FaithfulUnitDistance.TwoLevel.udir",
+          "part": "$u_t$"
+        },
+        {
+          "decl": "FaithfulUnitDistance.TwoLevel.p0_mem_unitSet",
+          "part": "(C1): all edges have length one, for all parameters"
+        },
+        {
+          "decl": "FaithfulUnitDistance.TwoLevel.chart_C1",
+          "part": "(C1)"
+        },
+        {
+          "decl": "FaithfulUnitDistance.TwoLevel.chart_C1_extend",
+          "part": "(C1): the extension of $U ∈ K°$ to a flex, at shapes with $sin θ_i ≠ 0$"
+        },
+        {
+          "decl": "FaithfulUnitDistance.TwoLevel.chart_C2",
+          "part": "(C2)"
+        },
+        {
+          "decl": "FaithfulUnitDistance.TwoLevel.chart_C3",
+          "part": "(C3), with further parameters in $ℝ^κ$"
+        },
+        {
+          "decl": "FaithfulUnitDistance.TwoLevel.chart_C3'",
+          "part": "(C3), for a load that rotates with the phase of $P$"
+        },
+        {
+          "decl": "FaithfulUnitDistance.TwoLevel.chart_C3_span",
+          "part": "(C3), last sentence"
+        },
+        {
+          "decl": "FaithfulUnitDistance.TwoLevel.chart_C4",
+          "part": "(C4)"
+        },
+        {
+          "decl": "FaithfulUnitDistance.TwoLevel.chart_C5_load",
+          "part": "(C5), first sentence"
+        },
+        {
+          "decl": "FaithfulUnitDistance.TwoLevel.chart_C5",
+          "part": "(C5), last sentence"
+        },
+        {
+          "decl": "FaithfulUnitDistance.TwoLevel.chart_C6",
+          "part": "(C6)"
+        },
+        {
+          "decl": "FaithfulUnitDistance.TwoLevel.chart_simultaneous_flex",
+          "part": "the sentence on simultaneous choices"
+        },
+        {
+          "decl": "FaithfulUnitDistance.TwoLevel.Acirc_eq_of_noPacket",
+          "part": "without packets $A° = A$"
+        },
+        {
+          "decl": "FaithfulUnitDistance.TwoLevel.Tcirc_eq_of_noPacket",
+          "part": "without packets $T° = T$"
+        },
+        {
+          "decl": "FaithfulUnitDistance.TwoLevel.p0_eq_collapsed_of_noPacket",
+          "part": "without packets $p_0$ is the collapsed configuration"
+        },
+        {
+          "decl": "FaithfulUnitDistance.TwoLevel.Kcirc_eq_of_noPacket",
+          "part": "without packets $K° = K$"
+        }
+      ],
+      "note": "The items are separate Lean theorems. In (C3) the further parameters range over $ℝ^κ$ for a finite type $κ$; the directions $z_C$ are covered by copies of their angles. In the first sentence of (C5) Lean asks for $p_0(t) · (ξ_y − ξ_z) = 0$ for all $t ∈ T$ and $y, z ∈ N_t$, with $ξ = 0$ at the corners, which is the same condition. Only (C3) uses the compatibility of the walks."
+    },
+    {
+      "id": "def:path-setting",
+      "kind": "fact",
+      "number": null,
+      "title": "Setting of Sections 6 and 7",
+      "section": "s6",
+      "statement": "In Sections 6 and 7, $G$, $A$, the compatible hexagon walks and the two-level configuration $p_0$ are as in Theorem 5.8, and the parameters are generic. $P = s_0 s_1 ⋯ s_m$ is a fixed path component of $G − A$ with $m ≥ 1$; the vectors $u_0, …, u_m$ are the positions of its sites in $p_0$, and $σ_l = ±1$ is the sign of the step from $s_l$ to $s_{l+1}$, so that $u_{l+1} = R_{σ_l 60°} u_l$ for $0 ≤ l < m$. No corner of a packet is adjacent to a site of $P$. *Anchor* means an element of $A°$, $K$ stands for $K°$, $M$ for $M_G$, and $u_t = z_C$ for a site $t$ of a packet $C$. Equations (5) and (6) hold along $P$ by Lemma 5.2.\n\nTheorem 5.8 is used in the following form. By (C1) $p_0$ is a regular point, and every $U ∈ K$ extends to a flex in which the number $Y_s$ at one site of $P$ is arbitrary. By (C3), if $W$ is a load of the form $W_x = R_φ w_x$, where $φ$ is the phase of $P$ and the vectors $w_x$ do not depend on the parameters, and if $W ∉ span(ρ_0, ρ_m)$, then $W$ does not vanish on $K$. By (C5), if $x$ is an anchor and $v ∈ ℝ^2$ satisfies $u_t · v = 0$ for every $t ∈ T$ adjacent to $x$, then $v[x] ∈ K$; in particular the velocity of a free anchor is arbitrary.",
+      "needs": [
+        "thm:chart-two-level",
+        "tl:lem-flex"
+      ],
+      "latexLabel": null,
+      "lean": [
+        {
+          "decl": "FaithfulUnitDistance.DenseSetting",
+          "part": "the setting: a path component that carries the dense walk or its reflection, with (C1), (C3) and (C5) in the form stated here"
+        },
+        {
+          "decl": "FaithfulUnitDistance.IsPathComponent",
+          "part": "a path component $s_0 ⋯ s_m$, $m ≥ 1$, of $G − A$"
+        },
+        {
+          "decl": "FaithfulUnitDistance.DenseSetting.σ",
+          "part": "$σ_l$"
+        },
+        {
+          "decl": "FaithfulUnitDistance.DenseSetting.u",
+          "part": "$u_l$"
+        },
+        {
+          "decl": "FaithfulUnitDistance.DenseSetting.ExtendsAt",
+          "part": "(C1) in the form used"
+        },
+        {
+          "decl": "FaithfulUnitDistance.DenseSetting.LoadExtAt",
+          "part": "(C5) in the form used"
+        },
+        {
+          "decl": "FaithfulUnitDistance.DenseSetting.flex_spoke",
+          "part": "(5) along $P$"
+        },
+        {
+          "decl": "FaithfulUnitDistance.DenseSetting.flex_path",
+          "part": "(6) along $P$"
+        },
+        {
+          "decl": "FaithfulUnitDistance.DenseSetting.generic_exists_flex_pairing_ne",
+          "part": "(C3) with (C1): a load outside $span(ρ_0, ρ_m)$ is non-zero on the anchor velocities of some flex"
+        },
+        {
+          "decl": "FaithfulUnitDistance.DenseSetting.velSpace_eq_univ_of_isFree",
+          "part": "the velocity of a free anchor is arbitrary"
+        },
+        {
+          "decl": "FaithfulUnitDistance.TwoLevelData.SupportsDense",
+          "part": "every path component that carries the dense walk or its reflection gives such a setting"
+        },
+        {
+          "decl": "FaithfulUnitDistance.twoLevel_supportsDense",
+          "part": "the two-level configuration gives this setting on every path component that carries the dense walk or its reflection"
+        }
+      ],
+      "note": "Lean proves Sections 6 and 7 for the structure `DenseSetting`, which records the path component and the three properties of Theorem 5.8 listed here, and shows that the two-level configuration is an instance. The signs are $σ_l = ε$ times the signs of the dense walk, $ε = ±1$, so the dense walk and its reflection are both covered."
+    },
+    {
+      "id": "def:dense-walk",
+      "kind": "definition",
+      "number": "6.1",
+      "title": "The dense walk",
+      "section": "s6",
+      "statement": "The *dense walk* is the hexagon walk with $σ_0 = … = σ_{m−1} = 1$ if $3 ∤ m$, and with $σ_0 = 1$, $σ_1 = … = σ_{m−1} = −1$ if $3 | m$.",
+      "needs": [
+        "def:hexagon-walk",
+        "def:path-setting"
+      ],
+      "latexLabel": "def:dense-walk",
+      "lean": [
+        {
+          "decl": "FaithfulUnitDistance.denseSign",
+          "part": "the signs $σ_l$ of the dense walk"
+        },
+        {
+          "decl": "FaithfulUnitDistance.walkVec",
+          "part": "the hexagon walk with given signs, started at $1$"
+        },
+        {
+          "decl": "FaithfulUnitDistance.HexWalk.CarriesDense",
+          "part": "a walk is the dense walk or its reflection on a path"
+        },
+        {
+          "decl": "FaithfulUnitDistance.HexWalk.DenseOnPaths",
+          "part": "this holds on every path component"
+        },
+        {
+          "decl": "FaithfulUnitDistance.exists_dense_hexWalk",
+          "part": "the dense walk can be chosen on every path component; it satisfies (4)"
+        }
+      ]
+    },
+    {
+      "id": "eq:terminals-nonparallel",
+      "kind": "equation",
+      "number": "(23)",
+      "title": "The terminal vectors of the dense walk",
+      "section": "s6",
+      "statement": "For the dense walk the total rotation from $u_0$ to $u_m$ is $m · 60°$ in the first case and $(2 − m) · 60°$ in the second. In neither case is it a multiple of $180°$, so $u_0$ and $u_m$ are linearly independent. If $3 | m$ the walk has exactly one turn, at the site $s_1$.",
+      "needs": [
+        "def:dense-walk"
+      ],
+      "latexLabel": "eq:terminals-nonparallel",
+      "lean": [
+        {
+          "decl": "FaithfulUnitDistance.sum_denseSign",
+          "part": "the sum of the signs"
+        },
+        {
+          "decl": "FaithfulUnitDistance.DenseSetting.u0_last",
+          "part": "the total rotation from $u_0$ to $u_m$"
+        },
+        {
+          "decl": "FaithfulUnitDistance.DenseSetting.sin_total_ne_zero",
+          "part": "it is not a multiple of $180°$"
+        },
+        {
+          "decl": "FaithfulUnitDistance.DenseSetting.terminals_linIndep",
+          "part": "(23)"
+        },
+        {
+          "decl": "FaithfulUnitDistance.im_walkVec_dense_ne_zero",
+          "part": "(23) for the dense walk started at $1$"
+        }
+      ]
+    },
+    {
+      "id": "def:occupied",
+      "kind": "definition",
+      "number": null,
+      "title": "Terminal rows of $P$, the set $A_P$, occupied positions, free anchors",
+      "section": "s6",
+      "statement": "The terminal row of a terminal $t$ with anchors $x, x'$ is the load $u_t[x] − u_t[x']$. Let ${a, a'}$ and ${b, b'}$ be the anchor pairs of $s_0$ and $s_m$, let $A_P = {a, a', b, b'}$, and let $ρ_0 = u_0[a] − u_0[a']$, $ρ_m = u_m[b] − u_m[b']$ be the terminal rows of $P$. The two pairs share at most one anchor, and none if $m = 1$. For $0 < l < m$ let $a_l$ be the anchor adjacent to $s_l$, and put $a_0 = a$, $a_m = b$. The position $l$ is *occupied* by the anchor $x$ if $s_l x ∈ E(G)$. An anchor is *free* if none of its neighbours belongs to $T$, that is, if none of them is a terminal or an isolate. An anchor occupying three positions of $P$, none of them $0$ or $m$, is free.",
+      "needs": [
+        "def:path-setting"
+      ],
+      "latexLabel": null,
+      "lean": [
+        {
+          "decl": "FaithfulUnitDistance.termRow",
+          "part": "the terminal row $u[x] − u[x']$"
+        },
+        {
+          "decl": "FaithfulUnitDistance.DenseSetting.AP",
+          "part": "$A_P$"
+        },
+        {
+          "decl": "FaithfulUnitDistance.DenseSetting.row0",
+          "part": "$ρ_0$"
+        },
+        {
+          "decl": "FaithfulUnitDistance.DenseSetting.rowm",
+          "part": "$ρ_m$"
+        },
+        {
+          "decl": "FaithfulUnitDistance.DenseSetting.rowSpan",
+          "part": "$span(ρ_0, ρ_m)$"
+        },
+        {
+          "decl": "FaithfulUnitDistance.DenseSetting.card_pairs_inter_le",
+          "part": "the two pairs share at most one anchor"
+        },
+        {
+          "decl": "FaithfulUnitDistance.DenseSetting.pairs_disjoint_of_m_eq_one",
+          "part": "and none if $m = 1$"
+        },
+        {
+          "decl": "FaithfulUnitDistance.DenseSetting.anc",
+          "part": "$a_l$"
+        },
+        {
+          "decl": "FaithfulUnitDistance.DenseSetting.Occupies",
+          "part": "occupied positions"
+        },
+        {
+          "decl": "FaithfulUnitDistance.DenseSetting.IsFree",
+          "part": "free anchors"
+        },
+        {
+          "decl": "FaithfulUnitDistance.DenseSetting.isFree_of_three",
+          "part": "an anchor occupying three positions other than $0$ and $m$ is free"
+        }
+      ]
+    },
+    {
+      "id": "eq:gap-three",
+      "kind": "equation",
+      "number": "(24)",
+      "title": "Positions of one anchor differ by at least three",
+      "section": "s6",
+      "statement": "If positions $l < l'$ are occupied by the same anchor, then $G$ contains a cycle of length $l' − l + 2$, and therefore $l' − l ≥ 3$.",
+      "needs": [
+        "def:occupied",
+        "conv:girth"
+      ],
+      "latexLabel": "eq:gap-three",
+      "lean": [
+        {
+          "decl": "FaithfulUnitDistance.DenseSetting.gap_three",
+          "part": "(24)"
+        }
+      ]
+    },
+    {
+      "id": "lem:span-criterion",
+      "kind": "lemma",
+      "number": "6.2",
+      "title": "Loads in the span of the terminal rows",
+      "section": "s6",
+      "statement": "Let $W$ be a load. If the pairs ${a, a'}$ and ${b, b'}$ are disjoint, then $W ∈ span(ρ_0, ρ_m)$ if and only if $W_x = 0$ for $x ∉ A_P$, $W_a + W_{a'} = 0$, $W_b + W_{b'} = 0$, $W_a ∈ ℝu_0$ and $W_b ∈ ℝu_m$. If $a' = b'$, then $W ∈ span(ρ_0, ρ_m)$ if and only if $W_x = 0$ for $x ∉ A_P$, $W_a + W_b + W_{a'} = 0$, $W_a ∈ ℝu_0$ and $W_b ∈ ℝu_m$. Moreover, if $t ∈ {s_0, s_m}$, $y$ is an anchor adjacent to $t$ and $x$ is an anchor not adjacent to $t$, then $u_t[y] − u_t[x] ∉ span(ρ_0, ρ_m)$.",
+      "needs": [
+        "def:occupied",
+        "eq:terminals-nonparallel"
+      ],
+      "latexLabel": "lem:span-criterion"
+    },
+    {
+      "id": "eq:weights",
+      "kind": "equation",
+      "number": "(25), (26)",
+      "title": "Coincident and unit pairs; weights and load of a pair",
+      "section": "s6",
+      "statement": "For $0 ≤ i < j ≤ m$ with $j − i ≥ 2$ the sites $s_i, s_j$ are non-adjacent. The pair is a *coincident pair* if $u_i = u_j$ and a *unit pair* if $|u_i − u_j| = 1$; for a unit pair $τ ∈ {1, −1}$ is defined by $u_j = R_{τ60°} u_i$, and $τ = 1$ for a coincident pair. The *weights* of the pair are\n\n(25) $c_i = ½(1 − τσ_i)$, $c_j = ½(1 − τσ_{j−1})$ for a unit pair; $c_i = −½σ_i$, $c_j = −½σ_{j−1}$ for a coincident pair; $c_l = −(τ/2)(σ_{l−1} + σ_l)$ for $i < l < j$ in both cases,\n\nand the *load* of the pair is\n\n(26) $W = Σ_{l=i}^{j} c_l u_l[a_l]$, that is, $W_x = Σ_{i≤l≤j, a_l=x} c_l u_l$ for $x ∈ A°$.\n\nA position $l ∈ [i, j]$ with $c_l ≠ 0$ is said to *participate*. For a site $s_l$ write $q_{s_l} = X_l u_l + Y_l J u_l$.",
+      "needs": [
+        "def:occupied"
+      ],
+      "aliases": [
+        "eq:pair-load"
+      ],
+      "isDefinition": true,
+      "latexLabel": "eq:weights",
+      "lean": [
+        {
+          "decl": "FaithfulUnitDistance.DenseSetting.IsCoincident",
+          "part": "coincident pairs"
+        },
+        {
+          "decl": "FaithfulUnitDistance.DenseSetting.IsUnitPair",
+          "part": "unit pairs"
+        },
+        {
+          "decl": "FaithfulUnitDistance.DenseSetting.τ",
+          "part": "$τ$"
+        },
+        {
+          "decl": "FaithfulUnitDistance.DenseSetting.unit_cases",
+          "part": "a unit pair has $u_j = R_{τ60°} u_i$"
+        },
+        {
+          "decl": "FaithfulUnitDistance.DenseSetting.weight",
+          "part": "(25), as one formula for both kinds of pairs"
+        },
+        {
+          "decl": "FaithfulUnitDistance.DenseSetting.c",
+          "part": "(25)"
+        },
+        {
+          "decl": "FaithfulUnitDistance.DenseSetting.c_left",
+          "part": "$c_i$"
+        },
+        {
+          "decl": "FaithfulUnitDistance.DenseSetting.c_right",
+          "part": "$c_j$"
+        },
+        {
+          "decl": "FaithfulUnitDistance.DenseSetting.c_mid",
+          "part": "$c_l$ for $i < l < j$"
+        },
+        {
+          "decl": "FaithfulUnitDistance.DenseSetting.pairLoad",
+          "part": "(26)"
+        },
+        {
+          "decl": "FaithfulUnitDistance.DenseSetting.Participates",
+          "part": "participating positions"
+        },
+        {
+          "decl": "FaithfulUnitDistance.DenseSetting.X",
+          "part": "$X_l$"
+        },
+        {
+          "decl": "FaithfulUnitDistance.DenseSetting.Y",
+          "part": "$Y_l$"
+        }
+      ]
+    },
+    {
+      "id": "lem:first-order-forms",
+      "kind": "lemma",
+      "number": "6.3",
+      "title": "First-order forms of a pair",
+      "section": "s6",
+      "statement": "Let $q$ be an infinitesimal flex at $p_0$ with anchor velocities $U$. For a unit pair, $(u_i − u_j) · (q_{s_i} − q_{s_j}) = Σ_{l=i}^{j} c_l X_l = W · U$. For a coincident pair, $q_{s_i} − q_{s_j} = (X_i − X_j) u_i + (Y_i − Y_j) J u_i$ with $X_i − X_j = (u_i[a_i] − u_i[a_j]) · U$ and $−(√3/2)(Y_i − Y_j) = Σ_{l=i}^{j} c_l X_l = W · U$.",
+      "needs": [
+        "eq:weights",
+        "def:path-setting"
+      ],
+      "latexLabel": "lem:first-order-forms"
+    },
+    {
+      "id": "def:uniform",
+      "kind": "definition",
+      "number": null,
+      "title": "Uniform pairs; pairs across the turn",
+      "section": "s6",
+      "statement": "A pair $i < j$ is *uniform* if $σ_i = … = σ_{j−1}$; then $σ$ denotes the common sign and $d = j − i$. In the walk with a turn a pair that is not uniform has $i = 0$ and $j ≥ 2$; it is called a pair *across the turn*, and for such a pair $σ = −1$.",
+      "needs": [
+        "def:dense-walk",
+        "eq:weights"
+      ],
+      "latexLabel": null,
+      "lean": [
+        {
+          "decl": "FaithfulUnitDistance.DenseSetting.IsUniform",
+          "part": "uniform pairs"
+        },
+        {
+          "decl": "FaithfulUnitDistance.DenseSetting.pairSign",
+          "part": "the sign $σ$ of a pair"
+        },
+        {
+          "decl": "FaithfulUnitDistance.DenseSetting.not_isUniform",
+          "part": "in the walk with a turn, a pair that is not uniform has $i = 0$ and $j ≥ 2$"
+        }
+      ]
+    },
+    {
+      "id": "lem:pair-list",
+      "kind": "lemma",
+      "number": "6.4",
+      "title": "The coincident and unit pairs of the dense walk",
+      "section": "s6",
+      "statement": "The coincident and unit pairs $i < j$, $j − i ≥ 2$, of the dense walk and their weights are exactly the following, congruences being modulo $6$.\n\n(U0) uniform, $d ≡ 0$: coincident; $c_i = c_j = −σ/2$, $c_l = −σ$ for $i < l < j$.\n\n(U1) uniform, $d ≡ 1$, $d ≥ 7$: unit, $τ = σ$; $c_i = c_j = 0$, $c_l = −1$ for $i < l < j$.\n\n(U5) uniform, $d ≡ 5$: unit, $τ = −σ$; $c_l = 1$ for $i ≤ l ≤ j$.\n\n(T1) turn, $j ≡ 1$, $j ≥ 7$: unit, $τ = 1$; $c_0 = c_1 = 0$, $c_l = 1$ for $2 ≤ l ≤ j$.\n\n(T2) turn, $j ≡ 2$: coincident; $c_0 = −½$, $c_1 = 0$, $c_l = 1$ for $2 ≤ l < j$, $c_j = ½$.\n\n(T3) turn, $j ≡ 3$: unit, $τ = −1$; $c_0 = 1$, $c_1 = 0$, $c_l = −1$ for $2 ≤ l < j$, $c_j = 0$.\n\nAll other pairs of sites of $P$ at positions $i < j$, $j − i ≥ 2$, have distance $√3$ or $2$ in $p_0$. In every type, a participating position $l ≠ 0$ has $c_l = −τσ$, except for the ends of a coincident pair, where $c_l = −½τσ$.",
+      "needs": [
+        "def:uniform",
+        "eq:weights",
+        "def:dense-walk"
+      ],
+      "latexLabel": "lem:pair-list"
+    },
+    {
+      "id": "def:degenerate",
+      "kind": "definition",
+      "number": "6.5",
+      "title": "Degenerate pairs",
+      "section": "s6",
+      "statement": "A unit pair is *degenerate* if its load $W$ lies in $span(ρ_0, ρ_m)$. A coincident pair is *degenerate* if $W$ and $u_i[a_i] − u_i[a_j]$ both lie in $span(ρ_0, ρ_m)$.",
+      "needs": [
+        "eq:weights",
+        "def:occupied"
+      ],
+      "latexLabel": "def:degenerate"
+    },
+    {
+      "id": "def:antipodal",
+      "kind": "definition",
+      "number": null,
+      "title": "Antipodal pairs; forward and reverse triples",
+      "section": "s6",
+      "statement": "If $x ∉ A_P$ occupies at least one participating position and all such positions occupied by $x$ have the same weight, then $W_x = 0$ says that the unit vectors at these positions have sum zero. There are at most three of them. The anchor $x$ forms an *antipodal pair* if there are two, with $u_{l'} = −u_l$, and a *triple* if there are three, $l_1 < l_2 < l_3$, with $u_{l_2} = R_{ε120°} u_{l_1}$, $u_{l_3} = R_{ε120°} u_{l_2}$, $ε = ±1$. A triple is *forward* if $ε = σ$ and *reverse* if $ε = −σ$. When all steps between $l_1$ and $l_3$ have sign $σ$, the difference of two consecutive positions of a forward triple is $≡ 2$ modulo $6$ and by (24) it is at least $8$; for a reverse triple it is $≡ 4$ modulo $6$.",
+      "needs": [
+        "def:degenerate",
+        "eq:gap-three",
+        "def:uniform"
+      ],
+      "latexLabel": null,
+      "lean": [
+        {
+          "decl": "FaithfulUnitDistance.DenseSetting.occIn",
+          "part": "the positions of a set occupied by an anchor"
+        },
+        {
+          "decl": "FaithfulUnitDistance.DenseSetting.occ_props",
+          "part": "the participating positions of $x$ have equal weights and their vectors have sum zero"
+        },
+        {
+          "decl": "FaithfulUnitDistance.DenseSetting.FormsAntipodal",
+          "part": "antipodal pairs"
+        },
+        {
+          "decl": "FaithfulUnitDistance.DenseSetting.FormsTriple",
+          "part": "triples with orientation $ε$: forward if $ε = σ$, reverse if $ε = −σ$"
+        },
+        {
+          "decl": "FaithfulUnitDistance.DenseSetting.antipodal_or_triple_of_sum_eq_zero",
+          "part": "at most three unit vectors with sum zero form an antipodal pair or a triple"
+        },
+        {
+          "decl": "FaithfulUnitDistance.DenseSetting.triple_gaps",
+          "part": "the differences of consecutive positions of a triple"
+        }
+      ]
+    },
+    {
+      "id": "lem:second-order-functional",
+      "kind": "lemma",
+      "number": "6.6",
+      "title": "Second derivative of a linear functional",
+      "section": "s6",
+      "statement": "Let $p_0$ be a regular point with all edges of length $1$, and let $ℓ$ be a linear functional on $(ℝ^2)^V$ with $ℓ(q) = Σ_{vw∈E} λ_{vw} (p_0(v) − p_0(w)) · (q_v − q_w)$ for all $q$. If $γ$ is a $C^2$ curve in $M$ with $γ(0) = p_0$ and $γ'(0) = q$, then $(ℓ∘γ)''(0) = −Σ_{vw} λ_{vw} |q_v − q_w|^2$.",
+      "needs": [
+        "def:placement"
+      ],
+      "lean": [
+        {
+          "decl": "FaithfulUnitDistance.second_derivative_of_multipliers"
+        }
+      ],
+      "latexLabel": "lem:second-order-functional"
+    },
+    {
+      "id": "prop:second-order-form",
+      "kind": "proposition",
+      "number": "6.7",
+      "title": "The second-order form $Φ_{ij}$",
+      "section": "s6",
+      "statement": "Let $i < j$ be a degenerate pair with load $W = αρ_0 + βρ_m$. Put $κ = 1$ if it is a unit pair and $κ = 0$ if it is coincident. For a flex $q$ with anchor velocities $U$ put $T_l = J u_l · U_{a_l}$ for $0 ≤ l ≤ m$, $T_0' = J u_0 · U_{a'}$, $T_m' = J u_m · U_{b'}$, and define\n\n(30) $Φ_{ij}(q) = Σ_{l=i}^{j} c_l (⅓X_l^2 + 2Y_l T_l − T_l^2) + (8/3)(τ Σ_{l=i}^{j−1} σ_l X_l X_{l+1} − κ X_i X_j) + α(T_0 − T_0')(T_0 + T_0' − 2Y_0) + β(T_m − T_m')(T_m + T_m' − 2Y_m)$.\n\nLet $γ$ be a $C^2$ curve in $M$ with $γ(0) = p_0$, $γ'(0) = q$.\n\n(i) If $i < j$ is a unit pair, then $d^2/dt^2 |_0 |γ_{s_i} − γ_{s_j}|^2 = 2Φ_{ij}(q)$.\n\n(ii) If $i < j$ is a coincident pair, then $d^2/dt^2 |_0 J u_i · (γ_{s_i} − γ_{s_j}) = −(2/√3) Φ_{ij}(q)$.\n\nConsequently, if $Φ_{ij}$ is not identically zero on the space of flexes, then in every chart at $p_0$ the set of points at which $s_i$ and $s_j$ have distance $1$ (case (i)) or coincide (case (ii)) is a proper real-analytic subset, and it has empty interior.",
+      "needs": [
+        "def:degenerate",
+        "eq:weights",
+        "lem:first-order-forms",
+        "lem:second-order",
+        "lem:second-order-functional",
+        "lem:manifold",
+        "def:chart-separated"
+      ],
+      "aliases": [
+        "eq:Phi"
+      ],
+      "latexLabel": "prop:second-order-form"
+    },
+    {
+      "id": "def:motion",
+      "kind": "definition",
+      "number": null,
+      "title": "Motion of an anchor",
+      "section": "s6",
+      "statement": "Let $x ∉ A_P$ be an anchor and let $V_x ⊆ ℝ^2$ be the set of vectors $v$ with $u_t · v = 0$ for every $t ∈ T$ adjacent to $x$. If $v ∈ V_x$, then the anchor velocities $U_x = v$ and $U_y = 0$ for $y ≠ x$ belong to $K$ by (C5), and by (C1) they extend to a flex of $G$. Every such flex is a *motion of $x$ with velocity $v$*. Its restriction to $P$ is determined by $v$ up to an additive constant in $Y_0, …, Y_m$. The other free parameters in Lemma 5.2 do not enter $Φ_{ij}$. For a motion of $x$ the terms with $α$ and $β$ in (30) vanish, because $x ∉ A_P$.",
+      "needs": [
+        "def:path-setting",
+        "def:occupied",
+        "prop:second-order-form",
+        "thm:chart-two-level",
+        "tl:lem-flex"
+      ],
+      "latexLabel": null,
+      "lean": [
+        {
+          "decl": "FaithfulUnitDistance.DenseSetting.velSpace",
+          "part": "$V_x$"
+        },
+        {
+          "decl": "FaithfulUnitDistance.DenseSetting.IsMotion",
+          "part": "a motion of $x$ with velocity $v$"
+        },
+        {
+          "decl": "FaithfulUnitDistance.DenseSetting.exists_motion",
+          "part": "motions exist, by (C5) and (C1)"
+        },
+        {
+          "decl": "FaithfulUnitDistance.DenseSetting.Phi_motion",
+          "part": "the form $Φ_{ij}$ on a motion of $x$, without the terms with $α$ and $β$"
+        }
+      ],
+      "note": "In Lean a motion is a flex with anchor velocities $v$ at $x$ and $0$ at the other anchors of $A°$; the condition $v ∈ V_x$ is the hypothesis under which motions exist."
+    },
+    {
+      "id": "lem:one-anchor",
+      "kind": "lemma",
+      "number": "6.8",
+      "title": "Moving one anchor",
+      "section": "s6",
+      "statement": "Let $i < j$ be a degenerate pair of the dense walk and let $x ∉ A_P$ be an anchor that occupies at least one participating position. If the pair is coincident, suppose that $x$ occupies neither $i$ nor $j$. Let $c = −τσ$ be the common weight of the participating positions occupied by $x$. Then these positions form an antipodal pair or a triple, and for every motion $q$ of $x$ with velocity $v$ the following holds.\n\n(i) If they form an antipodal pair and $l$ is one of the two positions, then $Φ_{ij}(q) = ⅔c ((u_l · v)^2 − 3(J u_l · v)^2)$.\n\n(ii) If they form a reverse triple, then $Φ_{ij}(q) = −2c|v|^2$.\n\n(iii) If they form a forward triple, then $Φ_{ij}(q) = 0$.\n\nIn particular, for generic parameters $Φ_{ij}$ is not identically zero if $x$ forms an antipodal pair or a reverse triple.",
+      "needs": [
+        "def:motion",
+        "def:antipodal",
+        "def:degenerate",
+        "prop:second-order-form",
+        "lem:pair-list",
+        "eq:gap-three"
+      ],
+      "latexLabel": "lem:one-anchor"
+    },
+    {
+      "id": "lem:same-anchor-coincident",
+      "kind": "lemma",
+      "number": "6.9",
+      "title": "Coincident pairs with one anchor at both ends",
+      "section": "s6",
+      "statement": "Let $i < j$ be a uniform coincident pair with $a_i = a_j = x ∉ A_P$. If the load of the pair satisfies $W_x ≠ 0$, then some flex has $q_{s_i} ≠ q_{s_j}$. If $W_x = 0$, then $x$ occupies a third position $l$ with $i < l < j$ and $u_l = −u_i$, the anchor $x$ is free, and if the pair is degenerate then $Φ_{ij}(q) = −⅔σ ((u_i · v)^2 − 3(J u_i · v)^2)$ for every motion $q$ of $x$ with velocity $v ∈ ℝ^2$. In particular $Φ_{ij}$ is not identically zero.",
+      "needs": [
+        "def:uniform",
+        "def:motion",
+        "def:degenerate",
+        "lem:first-order-forms",
+        "lem:one-anchor",
+        "prop:second-order-form",
+        "def:path-setting"
+      ],
+      "latexLabel": "lem:same-anchor-coincident"
+    },
+    {
+      "id": "def:interleave",
+      "kind": "definition",
+      "number": null,
+      "title": "Interleaving and adjacent triples",
+      "section": "s6",
+      "statement": "Let $O = {l_1 < l_2 < l_3}$ and $O'$ be disjoint sets of three integers. They *interleave* if $O'$ is contained in none of the three sets of integers ${k : k < l_1$ or $k > l_3}$, ${k : l_1 < k < l_2}$ and ${k : l_2 < k < l_3}$. They are *adjacent* if some element of $O$ and some element of $O'$ differ by $1$.",
+      "needs": [],
+      "latexLabel": null,
+      "lean": [
+        {
+          "decl": "FaithfulUnitDistance.DenseSetting.Interleave",
+          "part": "interleaving sets"
+        },
+        {
+          "decl": "FaithfulUnitDistance.DenseSetting.AreAdjacent",
+          "part": "adjacent sets"
+        }
+      ]
+    },
+    {
+      "id": "lem:two-anchors",
+      "kind": "lemma",
+      "number": "6.10",
+      "title": "Moving two anchors",
+      "section": "s6",
+      "statement": "Let $i < j$ be a degenerate pair of the dense walk, and let $x, x' ∉ A_P$ be different anchors whose participating positions form forward triples $O$ and $O'$. If the pair is coincident, suppose that $i, j ∉ O ∪ O'$; if it is a unit pair, suppose that $O ∪ O'$ does not contain both $i$ and $j$. If $O$ and $O'$ interleave or are adjacent, then $Φ_{ij}$ is not identically zero. If they neither interleave nor are adjacent, then $Φ_{ij}(q) = 0$ for every flex $q$ with $U_y = 0$ for all $y ≠ x, x'$.",
+      "needs": [
+        "def:interleave",
+        "def:antipodal",
+        "def:degenerate",
+        "def:motion",
+        "lem:one-anchor",
+        "prop:second-order-form",
+        "eq:gap-three"
+      ],
+      "latexLabel": "lem:two-anchors"
+    },
+    {
+      "id": "ds:main",
+      "kind": "theorem",
+      "number": "7.1",
+      "title": "All pairs at a path component are separated",
+      "section": "s7",
+      "statement": "Let $G$, $A$ and the two-level configuration $p_0$ be as in Theorem 5.8, with compatible walks, and let $P = s_0 ⋯ s_m$, $m ≥ 1$, be a path component that carries the dense walk or its reflection. For generic parameters every non-adjacent pair that consists of two sites of $P$, or of a site of $P$ and an anchor in $A°$, is separated at $p_0$.",
+      "needs": [
+        "thm:chart-two-level",
+        "def:dense-walk",
+        "def:chart-separated",
+        "def:path-setting",
+        "lem:first-order-forms",
+        "lem:first-order",
+        "ds:radial",
+        "lem:same-anchor-coincident",
+        "ds:foreign",
+        "ds:own",
+        "prop:second-order-form",
+        "lem:flexes",
+        "ds:opposite",
+        "lem:pair-list",
+        "def:degenerate",
+        "fact:separated-dist"
+      ],
+      "latexLabel": "ds:main"
+    },
+    {
+      "id": "ds:near",
+      "kind": "equation",
+      "number": "(39)",
+      "title": "Own positions; saturated anchors",
+      "section": "s7",
+      "statement": "A position $l$ is *own* if $a_l ∈ A_P$. Thus $0$ and $m$ are own. Each anchor in $A_P$ has at most two neighbours besides its terminal. If the pairs ${a, a'}$ and ${b, b'}$ are disjoint, at most eight inner positions are own, at most four for each pair. If the pairs have a common anchor, it is called $c$ and the anchors are named so that $a' = b' = c$; then $c$ occupies at most one inner position and at most five inner positions are own. An anchor in $A_P$ is *saturated* if all its neighbours are in $P$. By (24), applied to the positions $0$ and $m$ as well, $a_1, a_2 ∉ {a, a'}$ and $a_{m−1}, a_{m−2} ∉ {b, b'}$ whenever these positions are inner.",
+      "needs": [
+        "def:occupied",
+        "eq:gap-three"
+      ],
+      "latexLabel": "ds:near",
+      "lean": [
+        {
+          "decl": "FaithfulUnitDistance.DenseSetting.IsOwn",
+          "part": "own positions"
+        },
+        {
+          "decl": "FaithfulUnitDistance.DenseSetting.IsSaturated",
+          "part": "saturated anchors"
+        },
+        {
+          "decl": "FaithfulUnitDistance.DenseSetting.card_fiber_le_two",
+          "part": "an anchor of $A_P$ occupies at most two inner positions"
+        },
+        {
+          "decl": "FaithfulUnitDistance.DenseSetting.card_own_inner_le",
+          "part": "at most eight inner positions are own"
+        },
+        {
+          "decl": "FaithfulUnitDistance.DenseSetting.card_fiber_le_one_of_common",
+          "part": "a common anchor occupies at most one inner position"
+        },
+        {
+          "decl": "FaithfulUnitDistance.DenseSetting.card_own_inner_le_of_common",
+          "part": "with a common anchor at most five inner positions are own"
+        },
+        {
+          "decl": "FaithfulUnitDistance.DenseSetting.near_zero",
+          "part": "(39) at $s_0$"
+        },
+        {
+          "decl": "FaithfulUnitDistance.DenseSetting.near_last",
+          "part": "(39) at $s_m$"
+        }
+      ]
+    },
+    {
+      "id": "ds:radial",
+      "kind": "lemma",
+      "number": "7.2",
+      "title": "Radial loads in the span of the terminal rows",
+      "section": "s7",
+      "statement": "Let $0 ≤ l ≤ m$ and let $x ≠ y$ be anchors. If $u_l[x] − u_l[y] ∈ span(ρ_0, ρ_m)$, then ${x, y}$ is the anchor pair of a terminal $t ∈ {s_0, s_m}$, and $u_l = ±u_t$.",
+      "needs": [
+        "def:occupied",
+        "eq:terminals-nonparallel"
+      ],
+      "latexLabel": "ds:radial"
+    },
+    {
+      "id": "ds:ell",
+      "kind": "equation",
+      "number": "(40)–(42)",
+      "title": "Opposite pairs; the functional $ℓ$ and the load $Z$",
+      "section": "s7",
+      "statement": "Let $s_l$ be an inner site and let $t ∈ {s_0, s_m}$ be a terminal with anchors $x, x'$ such that $u_l = −u_t$. Let $i < j$ be the positions of $s_l$ and $t$ in increasing order. Then $i < j$ is called an *opposite pair*, and\n\n(40) $ℓ(q) = −(√3/2) J u_i · (q_{s_i} + q_{s_j} − q_x − q_{x'})$.\n\nWeights $c_i, …, c_j$ are defined by formula (25) for coincident pairs, with $τ = 1$. The opposite pairs are the uniform ones with $j − i ≡ 3$ modulo $6$, with $c_k = −σ$ for $i < k < j$, and the pairs $(0, j)$ across the turn with $j ≡ 5$ modulo $6$, with $c_1 = 0$ and $c_k = −σ = 1$ for $1 < k < j$. For an opposite pair, a position $k$ is said to participate if $i < k < j$ and $c_k ≠ 0$. On flexes $ℓ$ is given by the load\n\n(42) $Z = Σ_{k=i}^{j} c_k u_k[a_k] + (√3/2)(J u_i[x] + J u_i[x'])$.\n\nThe opposite pair is *degenerate* if $s_l$ is adjacent to $x$ or $x'$ and $Z ∈ span(ρ_0, ρ_m)$. In that case $i$ and $j$ are both own.",
+      "needs": [
+        "eq:weights",
+        "def:uniform",
+        "lem:first-order-forms",
+        "ds:near"
+      ],
+      "aliases": [
+        "ds:ell-identity",
+        "ds:Z"
+      ],
+      "isDefinition": true,
+      "latexLabel": "ds:ell",
+      "lean": [
+        {
+          "decl": "FaithfulUnitDistance.DenseSetting.OppPair",
+          "part": "opposite pairs"
+        },
+        {
+          "decl": "FaithfulUnitDistance.DenseSetting.oppFunctional",
+          "part": "(40)"
+        },
+        {
+          "decl": "FaithfulUnitDistance.DenseSetting.oppFunctional_eq",
+          "part": "(41)"
+        },
+        {
+          "decl": "FaithfulUnitDistance.DenseSetting.oppList",
+          "part": "the list of the opposite pairs and their weights"
+        },
+        {
+          "decl": "FaithfulUnitDistance.DenseSetting.oppPartSet",
+          "part": "the participating positions of an opposite pair"
+        },
+        {
+          "decl": "FaithfulUnitDistance.DenseSetting.oppLoad",
+          "part": "(42)"
+        },
+        {
+          "decl": "FaithfulUnitDistance.DenseSetting.oppFunctional_flex",
+          "part": "on flexes $ℓ$ is given by the load $Z$"
+        },
+        {
+          "decl": "FaithfulUnitDistance.DenseSetting.DegenOpp",
+          "part": "degenerate opposite pairs"
+        },
+        {
+          "decl": "FaithfulUnitDistance.DenseSetting.DegenOpp.isOwn",
+          "part": "both positions of a degenerate opposite pair are own"
+        }
+      ]
+    },
+    {
+      "id": "ds:opposite-form",
+      "kind": "lemma",
+      "number": "7.3",
+      "title": "The second-order form of an opposite pair",
+      "section": "s7",
+      "statement": "Let $i < j$ be a degenerate opposite pair, and let $γ$ be a $C^2$ curve in $M$ with $γ(0) = p_0$, $γ'(0) = q$, where $U_y = 0$ for all $y ∈ A_P$. Then $(ℓ∘γ)''(0) = Φ_{ij}(q) := Σ_{k=i}^{j} c_k (⅓X_k^2 + 2Y_k T_k − T_k^2) + (8/3) Σ_{k=i}^{j−1} σ_k X_k X_{k+1}$. The conclusions of Lemma 6.8 and Lemma 6.10 hold for $i < j$ and this $Φ_{ij}$.",
+      "needs": [
+        "ds:ell",
+        "prop:second-order-form",
+        "lem:second-order-functional",
+        "lem:one-anchor",
+        "lem:two-anchors"
+      ],
+      "latexLabel": "ds:opposite-form"
+    },
+    {
+      "id": "ds:I",
+      "kind": "equation",
+      "number": "(43)",
+      "title": "The interval $I$ of a degenerate pair",
+      "section": "s7",
+      "statement": "From here on \"degenerate pair\" includes the degenerate opposite pairs. For a pair of positions $i < j$ the interval $I$ of integers is: $I = [i, j]$ for (U0), (U5); $I = [i+1, j−1]$ for (U1) and for opposite uniform pairs; $I = [2, j]$ for (T1), (T2); $I = [2, j−1]$ for (T3) and for opposite pairs across the turn. By Lemma 6.4 all elements of $I$ participate, all steps between elements of $I$ have sign $σ$, and the only possible participating position outside $I$ is $0$.",
+      "needs": [
+        "lem:pair-list",
+        "ds:ell"
+      ],
+      "latexLabel": "ds:I",
+      "lean": [
+        {
+          "decl": "FaithfulUnitDistance.DenseSetting.intervalI",
+          "part": "(43) for the pairs of Lemma 6.4"
+        },
+        {
+          "decl": "FaithfulUnitDistance.DenseSetting.oppIntervalI",
+          "part": "(43) for opposite pairs"
+        },
+        {
+          "decl": "FaithfulUnitDistance.DenseSetting.intervalI_spec",
+          "part": "the three properties of $I$"
+        },
+        {
+          "decl": "FaithfulUnitDistance.DenseSetting.oppIntervalI_spec",
+          "part": "the same for opposite pairs"
+        }
+      ]
+    },
+    {
+      "id": "ds:foreign",
+      "kind": "proposition",
+      "number": "7.4",
+      "title": "Degenerate pairs with a participating position that is not own",
+      "section": "s7",
+      "statement": "Let $i < j$ be a degenerate pair. If it is coincident, suppose that $i$ and $j$ are own. If some participating position is not own, then for generic parameters there is a flex $q$ with $Φ_{ij}(q) ≠ 0$ and with $U_y = 0$ for all $y ∈ A_P$.",
+      "needs": [
+        "ds:I",
+        "ds:near",
+        "def:antipodal",
+        "lem:one-anchor",
+        "ds:opposite-form",
+        "lem:two-anchors"
+      ],
+      "latexLabel": "ds:foreign"
+    },
+    {
+      "id": "ds:zero-sets",
+      "kind": "equation",
+      "number": "(45)",
+      "title": "Offsets; subsets of a hexagon with sum zero",
+      "section": "s7",
+      "statement": "For six consecutive integers $Ω = {p, …, p+5}$, $k$ is called the *offset* of the position $p + k$. If all steps between elements of $Ω$ have the same sign, the vectors $u_p, …, u_{p+5}$ are the six directions of a regular hexagon in cyclic order. The non-empty proper subsets of ${0, …, 5}$ for which the corresponding vectors have sum zero are ${h, h+3}$ ($h = 0, 1, 2$), ${0, 2, 4}$, ${1, 3, 5}$, ${0, 1, 3, 4}$, ${1, 2, 4, 5}$, ${0, 2, 3, 5}$.",
+      "needs": [
+        "def:path-setting"
+      ],
+      "latexLabel": "ds:zero-sets",
+      "lean": [
+        {
+          "decl": "FaithfulUnitDistance.DenseSetting.offsets",
+          "part": "the offsets of the positions of $Ω$ occupied by a pair of anchors"
+        },
+        {
+          "decl": "FaithfulUnitDistance.DenseSetting.zeroSets",
+          "part": "(45)"
+        },
+        {
+          "decl": "FaithfulUnitDistance.DenseSetting.sum_eq_zero_iff_mem_zeroSets",
+          "part": "(45): a non-empty proper set of offsets has vector sum zero exactly if it is in the list"
+        }
+      ]
+    },
+    {
+      "id": "ds:six",
+      "kind": "lemma",
+      "number": "7.5",
+      "title": "Degenerate pairs all of whose participating positions are own",
+      "section": "s7",
+      "statement": "Let $i < j$ be a degenerate unit or coincident pair such that all participating positions are own. If it is coincident, suppose that $i, j$ are own. Then ${a, a'} ∩ {b, b'} = ∅$, and the pair is one of the following (type; $j − i$; $Ω$; participating positions outside $Ω$).\n\n(U0); $6$; $[i, j−1]$; $j$.\n\n(U1); $7$; $[i+1, j−1]$; none.\n\n(U5); $5$; $[i, j]$; none.\n\n(T1); $7$; $[2, 7]$; none.\n\n(T2); $8$; $[2, 7]$; $0$, $8$.\n\n(T3); $9$; $[2, 7]$; $0$, $8$.\n\nFor $C ∈ {{a, a'}, {b, b'}}$ let $Ω_C$ be the set of offsets of the positions in $Ω$ occupied by the anchors in $C$. Then ${Ω_{{a,a'}}, Ω_{{b,b'}}}$ is a partition of ${0, …, 5}$ into two sets from (45), and one of the following holds.\n\n(I) $|Ω_C| = 4$ for one of the pairs $C$. Both anchors in $C$ are saturated, and each of them occupies two positions in $Ω$. The terminal $t$ of $P$ adjacent to $C$ is not in $Ω$ and does not participate, and in the types (T2), (T3) we have $C = {b, b'}$. For type (U0), $Ω_C = {1, 2, 4, 5}$.\n\n(II) The type is (U1) or (U5), and $Ω$ contains no terminal. One anchor $y$ occupies the offsets $0$ and $4$, an anchor $z$ belonging to the other pair occupies the offsets $1$ and $5$, and the offsets $2$ and $3$ are occupied by the other anchors $y'$, $z'$ of the pairs of $y$ and $z$. If $t_y, t_z$ are the terminals of $P$ adjacent to $y$ and $z$, then $u_{t_y} = ±u_{p+2}$ and $u_{t_z} = ±u_{p+3}$.",
+      "needs": [
+        "def:degenerate",
+        "lem:pair-list",
+        "ds:zero-sets",
+        "ds:near",
+        "ds:radial",
+        "eq:gap-three",
+        "lem:span-criterion"
+      ],
+      "latexLabel": "ds:six"
+    },
+    {
+      "id": "ds:own",
+      "kind": "proposition",
+      "number": "7.6",
+      "title": "The form $Φ_{ij}$ when all participating positions are own",
+      "section": "s7",
+      "statement": "In the situation of Lemma 7.5 the form $Φ_{ij}$ is not identically zero on the space of flexes, for all parameters for which $p_0$ is regular.",
+      "needs": [
+        "ds:six",
+        "eq:gap-three",
+        "prop:second-order-form",
+        "ds:near",
+        "def:motion",
+        "thm:chart-two-level",
+        "tl:lem-flex"
+      ],
+      "latexLabel": "ds:own"
+    },
+    {
+      "id": "ds:opposite",
+      "kind": "lemma",
+      "number": "7.7",
+      "title": "A site against the anchors of an opposite terminal",
+      "section": "s7",
+      "statement": "Let $s_l$ be an inner site of $P$ and $t ∈ {s_0, s_m}$ a terminal with anchors $x, x'$, such that $u_l = −u_t$ and $s_l$ is adjacent to $x$ or $x'$. For generic parameters the function $J u_t · (p(s_l) + p(t) − p(x) − p(x'))$ is not constant on any neighbourhood of $p_0$ in $M$.",
+      "needs": [
+        "ds:ell",
+        "ds:foreign",
+        "ds:opposite-form",
+        "eq:gap-three",
+        "ds:near",
+        "def:path-setting"
+      ],
+      "latexLabel": "ds:opposite"
+    },
+    {
+      "id": "thm:cubic",
+      "kind": "theorem",
+      "number": "8.1",
+      "title": "The general case",
+      "section": "s8",
+      "statement": "Let $G$ be a connected cubic graph of girth at least five that is neither the Petersen graph nor the Heawood graph. Then $G$ has a minimum set $A$ without terminal packets, and the path components of $G − A$ can be given the dense walk or its reflection in such a way that the walks are compatible. For every such choice and for generic parameters the two-level configuration $p_0$ is a regular point of $M_G$, and every pair of non-adjacent vertices is separated at $p_0$. Consequently the faithful unit-distance drawings of $G$ are dense in every chart at $p_0$, and every point of each such chart is regular.",
+      "needs": [
+        "def:named-graphs",
+        "pk:thm-exchange",
+        "def:dense-walk",
+        "eq:nonparallel",
+        "eq:terminals-nonparallel",
+        "lem:reflect",
+        "thm:chart-two-level",
+        "ds:main",
+        "lem:first-order",
+        "lem:flexes",
+        "lem:principle",
+        "fact:separated-dist",
+        "def:chart-separated"
+      ],
+      "lean": [
+        {
+          "decl": "FaithfulUnitDistance.thm_cubic",
+          "part": "the theorem"
+        },
+        {
+          "decl": "FaithfulUnitDistance.exists_compatible_denseOnPaths",
+          "part": "the dense walk or its reflection on every path component, with compatible walks"
+        },
+        {
+          "decl": "FaithfulUnitDistance.TwoLevel.twoLevel_regular_separated",
+          "part": "regularity and separation for every minimum set without terminal packets and every such choice of walks"
+        },
+        {
+          "decl": "FaithfulUnitDistance.general_case",
+          "part": "existence form, as used by the main theorem"
+        }
+      ],
+      "coverage": "partial",
+      "coverageNote": "The last sentence is stated in the local form of Lemma 2.3: the faithful regular placements with unit edges are dense in a neighbourhood of $p_0$ in $M_G$, and every placement near $p_0$ is regular.",
+      "latexLabel": "thm:cubic"
+    },
+    {
+      "id": "exc:stress",
+      "kind": "equation",
+      "number": "(50)",
+      "title": "Self-stresses and regularity",
+      "section": "s9",
+      "statement": "A *self-stress* of a placement $p$ of a graph is a vector $(ω_e)_{e∈E}$ of real numbers such that $Σ_w ω_{vw} (p_v − p_w) = 0$ for every vertex $v$, where $w$ runs through the neighbours of $v$. A placement is regular if and only if its only self-stress is zero.",
+      "needs": [
+        "def:placement"
+      ],
+      "lean": [
+        {
+          "decl": "FaithfulUnitDistance.isRegular_of_selfStress",
+          "part": "if the only self-stress is zero, the placement is regular"
+        },
+        {
+          "decl": "FaithfulUnitDistance.isRegular_of_selfStress_equiv",
+          "part": "the same after relabelling the vertices"
+        }
+      ],
+      "latexLabel": "exc:stress"
+    },
+    {
+      "id": "exc:petersen",
+      "kind": "proposition",
+      "number": "9.1",
+      "title": "The Petersen graph",
+      "section": "s9",
+      "statement": "Write $e(θ) = (cos θ, sin θ)$. Let $R = (2 sin 36°)^{−1}$ and $r = (2 sin 72°)^{−1}$, and for $j ∈ ℤ/5$ put $a_j = R e(72°j + 90°)$, $b_j = r e(72°j + 180°)$. With the edges $a_j a_{j+1}$, $b_j b_{j+2}$ and $a_j b_j$ these ten points form a faithful unit-distance drawing of the Petersen graph, and this drawing is a regular placement.",
+      "needs": [
+        "def:named-graphs",
+        "def:unit-distance-drawing",
+        "def:placement",
+        "exc:stress"
+      ],
+      "lean": [
+        {
+          "decl": "FaithfulUnitDistance.petersen_faithful_regular",
+          "part": "existence form"
+        },
+        {
+          "decl": "FaithfulUnitDistance.PetersenDrawing.point_faithful_regular",
+          "part": "the statement for the ten points $a_j$, $b_j$"
+        },
+        {
+          "decl": "FaithfulUnitDistance.PetersenDrawing.labelIso",
+          "part": "the listed edges form the Petersen graph"
+        },
+        {
+          "decl": "FaithfulUnitDistance.PetersenDrawing.petersen_drawing",
+          "part": "the drawing on the vertices of the Petersen graph"
+        }
+      ],
+      "latexLabel": "exc:petersen"
+    },
+    {
+      "id": "exc:edges",
+      "kind": "equation",
+      "number": "(51), (52)",
+      "title": "The Heawood graph: vertices, edges and the numbers $a$, $h$, $A$, $B$, $X$, $D$",
+      "section": "s9",
+      "statement": "The *Heawood graph* has the vertex set $ℤ/14$; the vertex $i$ is adjacent to $i + 1$, and to $i + 5$ if $i$ is even. The map $i ↦ 13 − i$ is an automorphism. Name the vertices $(ℓ, m, r, s, p, u, v) = (0, 7, 2, 9, 1, 10, 5)$ and $w^− = 13 − w$, so that the $21$ edges are the following pairs and their images under $w ↦ w^−$:\n\n(51) $ℓℓ^−$, $mm^−$, $ss^−$, $ℓp$, $ℓv$, $mr$, $rp$, $su$, $pu$, $mv^−$, $ru^−$, $sv^−$.\n\nLet $a$ be the root of $2a^3 + 3a − 1$ between $5/16$ and $1/3$, and put $h = a^2 + ½a$, $B = ½ + h$, $A = ½ − h$, $X = ½(1 + a)$, $D = ½(1 + 3a)$. Then $0 < h < 5/18$, so $0 < A < B$, and\n\n(52) $1 − X < X < D < 1$, $X^2 + B^2 = 1$, $D^2 + A^2 = 1$.",
+      "needs": [
+        "def:named-graphs",
+        "lit:heawood-placement"
+      ],
+      "aliases": [
+        "exc:identities"
+      ],
+      "latexLabel": "exc:edges",
+      "lean": [
+        {
+          "decl": "FaithfulUnitDistance.heawoodGraph",
+          "part": "the Heawood graph on fourteen vertices, taken from Mathlib"
+        },
+        {
+          "decl": "FaithfulUnitDistance.HeawoodDrawing.a",
+          "part": "$a$"
+        },
+        {
+          "decl": "FaithfulUnitDistance.HeawoodDrawing.a_poly",
+          "part": "$2a^3 + 3a − 1 = 0$"
+        },
+        {
+          "decl": "FaithfulUnitDistance.HeawoodDrawing.a_bounds",
+          "part": "bounds for $a$"
+        },
+        {
+          "decl": "FaithfulUnitDistance.HeawoodDrawing.η",
+          "part": "$h$"
+        },
+        {
+          "decl": "FaithfulUnitDistance.HeawoodDrawing.B",
+          "part": "$B$"
+        },
+        {
+          "decl": "FaithfulUnitDistance.HeawoodDrawing.A",
+          "part": "$A$"
+        },
+        {
+          "decl": "FaithfulUnitDistance.HeawoodDrawing.X",
+          "part": "$X$"
+        },
+        {
+          "decl": "FaithfulUnitDistance.HeawoodDrawing.D",
+          "part": "$D$"
+        },
+        {
+          "decl": "FaithfulUnitDistance.HeawoodDrawing.identities",
+          "part": "$0 < h < 5/18$ and (52)"
+        }
+      ],
+      "coverage": "partial",
+      "coverageNote": "Lean takes the Heawood graph with its numbering from Mathlib. The list (51) of the edges in the names $ℓ, m, r, s, p, u, v$ and the automorphism $w ↦ w^−$ are not stated separately; the Lean proof of Proposition 9.2 works with the adjacency relation of Mathlib's graph."
+    },
+    {
+      "id": "exc:heawood",
+      "kind": "proposition",
+      "number": "9.2",
+      "title": "The Heawood graph",
+      "section": "s9",
+      "statement": "The Heawood graph has a faithful unit-distance drawing that is a regular placement.",
+      "needs": [
+        "exc:edges",
+        "exc:stress",
+        "def:named-graphs",
+        "def:unit-distance-drawing",
+        "def:placement",
+        "lit:heawood-placement",
+        "lit:implicit-function"
+      ],
+      "lean": [
+        {
+          "decl": "FaithfulUnitDistance.heawood_faithful_regular"
+        }
+      ],
+      "latexLabel": "exc:heawood"
+    },
+    {
+      "id": "conj:triangles",
+      "kind": "conjecture",
+      "number": "10.1",
+      "title": "Triangles can be admitted",
+      "section": "s10",
+      "statement": "Every graph of maximum degree at most three with no cycle of length four has a faithful unit-distance drawing in the plane.",
+      "needs": [
+        "def:unit-distance-drawing"
+      ],
+      "latexLabel": "conj:triangles"
+    },
+    {
+      "id": "prob:four-cycles",
+      "kind": "problem",
+      "number": "10.2",
+      "title": "Subcubic graphs with unit-distance drawings",
+      "section": "s10",
+      "statement": "Describe the graphs of maximum degree at most three that have a unit-distance drawing in the plane, and those that have a faithful one.",
+      "needs": [
+        "def:unit-distance-drawing"
+      ],
+      "latexLabel": "prob:four-cycles"
+    },
+    {
+      "id": "prop:packet-example",
+      "kind": "proposition",
+      "number": "10.3",
+      "title": "A minimum set with an isolate packet",
+      "section": "s10",
+      "statement": "There is a connected cubic graph of girth five with $340$ vertices that has a minimum set with an isolate packet.",
+      "needs": [
+        "def:packet-kinds",
+        "def:minimum-set"
+      ],
+      "latexLabel": "prop:packet-example"
+    },
+    {
+      "id": "rem:marker-example",
+      "kind": "remark",
+      "number": null,
+      "title": "A minimum set with a marker",
+      "section": "s10",
+      "statement": "In the example of Proposition 10.3 the third anchors are pendant anchors. Markers occur as well: a modification of that graph is a connected cubic graph of girth five with $510$ vertices and a minimum set of $158$ elements in which four anchors form an isolate packet and one third anchor is a marker whose loop path has four vertices. Both graphs have bridges, and the graph of Proposition 10.3 also has minimum sets without packets.",
+      "needs": [
+        "prop:packet-example",
+        "def:pendant-marker"
+      ],
+      "latexLabel": null,
+      "lean": [
+        {
+          "decl": "FaithfulUnitDistance.Examples.QG",
+          "part": "the graph with $510$ vertices"
+        },
+        {
+          "decl": "FaithfulUnitDistance.Examples.AQ",
+          "part": "its minimum set"
+        },
+        {
+          "decl": "FaithfulUnitDistance.Examples.QG_card_le",
+          "part": "every anchor set of this graph has at least $158$ elements"
+        },
+        {
+          "decl": "FaithfulUnitDistance.Examples.QG_marker",
+          "part": "the marker and its loop path with four vertices"
+        },
+        {
+          "decl": "FaithfulUnitDistance.Examples.marker_example",
+          "part": "the graph with a marker exists"
+        }
+      ],
+      "coverage": "partial",
+      "coverageNote": "Lean proves the sentence on the graph with $510$ vertices. The other sentences of the remark (the third anchors in the example of Proposition 10.3 are pendant anchors; both graphs have bridges; the graph of Proposition 10.3 has minimum sets without packets) have no Lean statement."
+    },
+    {
+      "id": "prob:packets",
+      "kind": "problem",
+      "number": "10.4",
+      "title": "Minimum sets without packets",
+      "section": "s10",
+      "statement": "Does every connected cubic graph of girth at least five, other than the Petersen graph and the Heawood graph, have a minimum set without packets? Is there a connected bridgeless cubic graph of girth at least five with a minimum set that has an isolate packet?",
+      "needs": [
+        "def:packet-kinds",
+        "def:named-graphs"
+      ],
+      "latexLabel": "prob:packets"
+    },
+    {
+      "id": "prob:degree",
+      "kind": "problem",
+      "number": "10.5",
+      "title": "Larger degrees",
+      "section": "s10",
+      "statement": "Does every graph of maximum degree four and girth at least five have a faithful unit-distance drawing in $ℝ^3$? More generally, for $d ≥ 4$, does every graph of maximum degree $d$ and girth at least five have a faithful unit-distance drawing in $ℝ^{⌊d/2⌋+1}$?",
+      "needs": [
+        "def:unit-distance-drawing"
+      ],
+      "latexLabel": "prob:degree"
+    },
+    {
+      "id": "lit:asimow-roth",
+      "kind": "literature",
+      "number": null,
+      "title": "Asimow–Roth: regular points and infinitesimal flexes",
+      "section": "lit",
+      "statement": "L. Asimow and B. Roth, The rigidity of graphs, Trans. Amer. Math. Soc. 245 (1978), 279–289. The paper takes from it the notions of a regular point of the edge-length map and of an infinitesimal flex: a regular placement is a regular point in their sense at which the rank of the differential equals $|E|$.",
+      "needs": [],
+      "leanTreatment": "Terminology only; there is nothing to reprove. Lean defines regular placements and flexes directly (`IsRegular`, `flexSpace`).",
+      "latexLabel": null
+    },
+    {
+      "id": "lit:implicit-function",
+      "kind": "literature",
+      "number": null,
+      "title": "The implicit function theorem for real-analytic maps",
+      "section": "lit",
+      "statement": "The implicit function theorem for real-analytic maps. It gives Lemma 2.2, and it is used again for the motion of the Heawood graph in the proof of Proposition 9.2.",
+      "needs": [],
+      "leanTreatment": "Not reproved. The Lean route to Lemma 2.2 is Mathlib's inverse function theorem together with analyticity of the local inverse. In Proposition 9.2 Lean uses only the velocity of the motion, so the theorem is not needed there.",
+      "latexLabel": null
+    },
+    {
+      "id": "lit:connelly-whiteley",
+      "kind": "literature",
+      "number": null,
+      "title": "Connelly–Whiteley: second-order analysis",
+      "section": "lit",
+      "statement": "R. Connelly and W. Whiteley, Second-order rigidity and prestress stability for tensegrity frameworks, SIAM J. Discrete Math. 9 (1996), 453–491. Lemma 2.5 is a case of their second-order analysis; the paper includes the short proof.",
+      "needs": [],
+      "lean": [
+        {
+          "decl": "FaithfulUnitDistance.exists_multipliers",
+          "part": "the needed case"
+        },
+        {
+          "decl": "FaithfulUnitDistance.second_derivative_of_multipliers",
+          "part": "the needed case"
+        }
+      ],
+      "leanTreatment": "Reproved: the Lean statements of Lemma 2.5 and Lemma 6.6 are the needed case, and their proofs do not use the cited paper.",
+      "latexLabel": null
+    },
+    {
+      "id": "lit:catlin-lai",
+      "kind": "literature",
+      "number": null,
+      "title": "Catlin–Lai: an independent set whose complement induces a forest",
+      "section": "lit",
+      "statement": "P. A. Catlin and H.-J. Lai, Vertex arboricity and maximum degree, Discrete Math. 141 (1995), 37–46. The vertex set of a connected graph of maximum degree three other than $K_4$ has a partition into a maximum independent set and a set that induces a forest. Cited in the proof of Lemma 3.1.",
+      "needs": [],
+      "lean": [
+        {
+          "decl": "FaithfulUnitDistance.exists_isAnchorSet",
+          "part": "the needed case, proved directly"
+        }
+      ],
+      "leanTreatment": "Not formalised in general. Lean proves directly the case that Lemma 3.1 needs: a connected cubic graph without triangles has an independent set whose complement induces a linear forest.",
+      "latexLabel": null
+    },
+    {
+      "id": "lit:fano",
+      "kind": "literature",
+      "number": null,
+      "title": "The Steiner triple system on seven points is unique",
+      "section": "lit",
+      "statement": "The Steiner triple system on seven points is unique; it is the Fano plane, whose incidence graph is the Heawood graph. Used at the end of the proof of Theorem 4.2.",
+      "needs": [],
+      "leanTreatment": "Not used. Where the paper appeals to the uniqueness of the Fano plane, the Lean proof of Theorem 4.2 writes down an explicit isomorphism onto Mathlib's Heawood graph.",
+      "latexLabel": null,
+      "lean": [
+        {
+          "decl": "FaithfulUnitDistance.isPetersen_or_isHeawood_of_isTerminalPacket",
+          "part": "the identification with the Heawood graph, by an explicit isomorphism"
+        }
+      ]
+    },
+    {
+      "id": "lit:heawood-placement",
+      "kind": "literature",
+      "number": null,
+      "title": "Firsching, Tan: a placement of the Heawood graph with unit edges",
+      "section": "lit",
+      "statement": "The numbering of the vertices of the Heawood graph and the initial placement in the proof of Proposition 9.2 are those of the formalisation by Tan (Mathlib, Counterexamples, HeawoodUnitDistance, 2025), where $c = −a$. The placement was found independently by Tan and by Firsching (MathOverflow, 2016), who observed that it is not faithful.",
+      "needs": [],
+      "leanTreatment": "Used, not reproved: the Lean development imports Mathlib's `Counterexamples.HeawoodUnitDistance` and takes the Heawood graph from it.",
+      "latexLabel": null
+    }
+  ]
+}

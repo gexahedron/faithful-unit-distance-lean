@@ -1,0 +1,26 @@
+name: Lean CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build with the Mathlib cache
+        uses: leanprover/lean-action@v1
+        with:
+          use-mathlib-cache: true
+      - name: No sorry, no extra axioms
+        run: |
+          ! grep -rnE '\bsorry\b|^\s*axiom\s|native_decide|\badmit\b' FaithfulUnitDistance FaithfulUnitDistance.lean --include='*.lean'
+          lake env lean checks/Axioms.lean | tee axioms.txt
+          ! grep -vE "depends on axioms: \[propext, Classical.choice, Quot.sound\]|^$" axioms.txt

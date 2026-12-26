@@ -1,0 +1,795 @@
+<svg width="1559pt" height="2543pt"
+ viewBox="0.00 0.00 1558.93 2542.92" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(10.8 2532.12)">
+<g id="statements&#45;e6" class="edge bp&#45;edge f2 t7">
+<path fill="none" stroke="#999999" stroke-width="0.7" d="M913.75,-111.06C913.75,-102.21 913.75,-92.15 913.75,-82.4"/>
+<polygon fill="#999999" stroke="#999999" stroke-width="0.7" points="915.68,-82.62 913.75,-77.12 911.83,-82.62 915.68,-82.62"/>
+</g>
+<g id="statements&#45;e0" class="edge bp&#45;edge f3 t2">
+<path fill="none" stroke="#999999" stroke-width="0.7" d="M977.23,-202.71C966.71,-192.34 954.55,-180.37 943.71,-169.69"/>
+<polygon fill="#999999" stroke="#999999" stroke-width="0.7" points="945.17,-168.43 939.9,-165.94 942.47,-171.17 945.17,-168.43"/>
+</g>
+<g id="statements&#45;e5" class="edge bp&#45;edge f3 t4">
+<path fill="none" stroke="#999999" stroke-width="0.7" d="M1030.56,-202.71C1041.02,-192.52 1053.07,-180.78 1063.89,-170.24"/>
+<polygon fill="#999999" stroke="#999999" stroke-width="0.7" points="1065.09,-171.76 1067.69,-166.55 1062.4,-169 1065.09,-171.76"/>
+</g>
+<g id="statements&#45;e1" class="edge bp&#45;edge f12 t3">
+<path fill="none" stroke="#999999" stroke-width="0.7" d="M796.96,-304.39C839.9,-289.12 894.02,-269.86 936.12,-254.89"/>
+<polygon fill="#999999" stroke="#999999" stroke-width="0.7" points="936.7,-256.72 941.24,-253.06 935.41,-253.09 936.7,-256.72"/>
+</g>
+<g id="statements&#45;e7" class="edge bp&#45;edge f14 t17">
+<path fill="none" stroke="#999999" stroke-width="0.7" d="M1210.55,-1502.77C1243.81,-1465.16 1298.75,-1391.8 1298.75,-1317.59 1298.75,-1317.59 1298.75,-1317.59 1298.75,-980.02 1298.75,-924.48 1315.05,-862.26 1327.81,-822.07"/>
+<polygon fill="#999999" stroke="#999999" stroke-width="0.7" points="1329.49,-823.14 1329.34,-817.31 1325.83,-821.96 1329.49,-823.14"/>
+</g>
+<g id="statements&#45;e8" class="edge bp&#45;edge f14 t18">
+<path fill="none" stroke="#999999" stroke-width="0.7" d="M1193.21,-1502.29C1203.75,-1462.55 1221.75,-1384.89 1221.75,-1317.59 1221.75,-1317.59 1221.75,-1317.59 1221.75,-878.76 1221.75,-815.07 1207.34,-741.79 1197.86,-700.47"/>
+<polygon fill="#999999" stroke="#999999" stroke-width="0.7" points="1199.74,-700.07 1196.62,-695.15 1195.99,-700.94 1199.74,-700.07"/>
+</g>
+<g id="statements&#45;e9" class="edge bp&#45;edge f14 t19">
+<path fill="none" stroke="#999999" stroke-width="0.7" d="M1176.78,-1502.39C1163.65,-1463.91 1139.24,-1392.32 1124.95,-1350.44"/>
+<polygon fill="#999999" stroke="#999999" stroke-width="0.7" points="1126.78,-1349.82 1123.18,-1345.24 1123.13,-1351.06 1126.78,-1349.82"/>
+</g>
+<g id="statements&#45;e27" class="edge bp&#45;edge f14 t55">
+<path fill="none" stroke="#999999" stroke-width="0.7" d="M1087.65,-1524.29C978.16,-1517.79 796.35,-1502.26 643.75,-1466.38 633.96,-1464.08 623.81,-1461.13 613.88,-1457.9"/>
+<polygon fill="#999999" stroke="#999999" stroke-width="0.7" points="614.57,-1456.1 608.74,-1456.19 613.36,-1459.75 614.57,-1456.1"/>
+</g>
+<g id="statements&#45;e75" class="edge bp&#45;edge f17 t105">
+<path fill="none" stroke="#999999" stroke-width="0.7" d="M1326.29,-740.76C1311.79,-709.84 1289.22,-664.99 1264.75,-628.72 1184.11,-509.18 1146.81,-489.22 1029.75,-405.01 1007.21,-388.79 981.23,-371.9 959.86,-358.47"/>
+<polygon fill="#999999" stroke="#999999" stroke-width="0.7" points="961.12,-356.98 955.43,-355.69 959.07,-360.24 961.12,-356.98"/>
+</g>
+<g id="statements&#45;e62" class="edge bp&#45;edge f18 t94">
+<path fill="none" stroke="#999999" stroke-width="0.7" d="M1187.31,-639.05C1182.87,-606 1170.56,-549.94 1136.75,-516.87 1105.63,-486.43 1061.53,-468.69 1020.97,-458.36"/>
+<polygon fill="#999999" stroke="#999999" stroke-width="0.7" points="1021.84,-456.59 1016.04,-457.14 1020.92,-460.33 1021.84,-456.59"/>
+</g>
+<g id="statements&#45;e55" class="edge bp&#45;edge f19 t88">
+<path fill="none" stroke="#999999" stroke-width="0.7" d="M1140.2,-1290.49C1151.98,-1277.49 1164.57,-1260.59 1170.75,-1242.66 1181.73,-1210.78 1191.63,-1193.27 1170.75,-1166.8 1145.44,-1134.73 1044.97,-1115.2 966.17,-1104.52"/>
+<polygon fill="#999999" stroke="#999999" stroke-width="0.7" points="966.81,-1102.67 961.11,-1103.85 966.3,-1106.48 966.81,-1102.67"/>
+</g>
+<g id="statements&#45;e10" class="edge bp&#45;edge f21 t27">
+<path fill="none" stroke="#999999" stroke-width="0.7" d="M490.92,-2446C483.88,-2435.26 476.26,-2423.62 469.51,-2413.32"/>
+<polygon fill="#999999" stroke="#999999" stroke-width="0.7" points="471.28,-2412.5 466.65,-2408.95 468.05,-2414.61 471.28,-2412.5"/>
+</g>
+<g id="statements&#45;e13" class="edge bp&#45;edge f21 t34">
+<path fill="none" stroke="#999999" stroke-width="0.7" d="M574.46,-2452.05C634.34,-2420.88 728.49,-2369.84 805.75,-2318.82 848.1,-2290.85 893.64,-2255.44 926.29,-2229.02"/>
+<polygon fill="#999999" stroke="#999999" stroke-width="0.7" points="927.13,-2230.82 930.18,-2225.86 924.7,-2227.83 927.13,-2230.82"/>
+</g>
+<g id="statements&#45;e20" class="edge bp&#45;edge f21 t49">
+<path fill="none" stroke="#999999" stroke-width="0.7" d="M411.3,-2479.56C285.78,-2469.97 90.75,-2432.54 90.75,-2292.5 90.75,-2292.5 90.75,-2292.5 90.75,-1528.7 90.75,-1470.83 90.75,-1404.04 90.75,-1361.34"/>
+<polygon fill="#999999" stroke="#999999" stroke-width="0.7" points="92.68,-1361.52 90.75,-1356.02 88.83,-1361.52 92.68,-1361.52"/>
+</g>
+<g id="statements&#45;e30" class="edge bp&#45;edge f21 t57">
+<path fill="none" stroke="#999999" stroke-width="0.7" d="M552.96,-2448C593.36,-2411.65 656.35,-2354.96 694.08,-2321"/>
+<polygon fill="#999999" stroke="#999999" stroke-width="0.7" points="694.96,-2322.79 697.76,-2317.68 692.39,-2319.93 694.96,-2322.79"/>
+</g>
+<g id="statements&#45;e11" class="edge bp&#45;edge f27 t29">
+<path fill="none" stroke="#999999" stroke-width="0.7" d="M445.55,-2354.55C444.11,-2345.43 442.48,-2335.12 440.97,-2325.55"/>
+<polygon fill="#999999" stroke="#999999" stroke-width="0.7" points="442.87,-2325.25 440.11,-2320.12 439.07,-2325.85 442.87,-2325.25"/>
+</g>
+<g id="statements&#45;e12" class="edge bp&#45;edge f29 t30">
+<path fill="none" stroke="#999999" stroke-width="0.7" d="M435.75,-2263.9C435.75,-2251.77 435.75,-2237.29 435.75,-2224.46"/>
+<polygon fill="#999999" stroke="#999999" stroke-width="0.7" points="437.68,-2224.48 435.75,-2218.98 433.83,-2224.48 437.68,-2224.48"/>
+</g>
+<g id="statements&#45;e21" class="edge bp&#45;edge f29 t50">
+<path fill="none" stroke="#999999" stroke-width="0.7" d="M411.72,-2269.09C371.59,-2233.35 290.45,-2161.07 240.72,-2116.77"/>
+<polygon fill="#999999" stroke="#999999" stroke-width="0.7" points="242.19,-2115.5 236.8,-2113.28 239.63,-2118.38 242.19,-2115.5"/>
+</g>
+<g id="statements&#45;e15" class="edge bp&#45;edge f30 t42">
+<path fill="none" stroke="#999999" stroke-width="0.7" d="M456.25,-2164.51C466.25,-2151.08 477.45,-2133.7 483.75,-2116.32 496.08,-2082.32 500.03,-2041.33 501.07,-2011"/>
+<polygon fill="#999999" stroke="#999999" stroke-width="0.7" points="502.98,-2011.3 501.22,-2005.75 499.14,-2011.19 502.98,-2011.3"/>
+</g>
+<g id="statements&#45;e17" class="edge bp&#45;edge f30 t44">
+<path fill="none" stroke="#999999" stroke-width="0.7" d="M424.14,-2163.21C417.23,-2147.73 408.42,-2127.96 401.08,-2111.51"/>
+<polygon fill="#999999" stroke="#999999" stroke-width="0.7" points="402.88,-2110.82 398.88,-2106.58 399.36,-2112.39 402.88,-2110.82"/>
+</g>
+<g id="statements&#45;e14" class="edge bp&#45;edge f34 t41">
+<path fill="none" stroke="#999999" stroke-width="0.7" d="M949.63,-2152.97C941.09,-2138.97 931.43,-2123.13 923.27,-2109.75"/>
+<polygon fill="#999999" stroke="#999999" stroke-width="0.7" points="924.93,-2108.78 920.42,-2105.08 921.64,-2110.78 924.93,-2108.78"/>
+</g>
+<g id="statements&#45;e35" class="edge bp&#45;edge f34 t67">
+<path fill="none" stroke="#999999" stroke-width="0.7" d="M1042.59,-2163.69C1118.97,-2131.03 1229.75,-2066.6 1229.75,-1967.53 1229.75,-1967.53 1229.75,-1967.53 1229.75,-1853.67 1229.75,-1791.85 1229.75,-1720.33 1229.75,-1675.62"/>
+<polygon fill="#999999" stroke="#999999" stroke-width="0.7" points="1231.68,-1675.78 1229.75,-1670.28 1227.83,-1675.78 1231.68,-1675.78"/>
+</g>
+<g id="statements&#45;e39" class="edge bp&#45;edge f34 t70">
+<path fill="none" stroke="#999999" stroke-width="0.7" d="M971.75,-2151.98C971.75,-2107.92 971.75,-2032.39 971.75,-1967.53 971.75,-1967.53 971.75,-1967.53 971.75,-1853.67 971.75,-1787.11 976.97,-1770.39 988.75,-1704.88 990.49,-1695.2 992.77,-1684.88 995.12,-1675.15"/>
+<polygon fill="#999999" stroke="#999999" stroke-width="0.7" points="996.97,-1675.69 996.41,-1669.89 993.23,-1674.77 996.97,-1675.69"/>
+</g>
+<g id="statements&#45;e45" class="edge bp&#45;edge f34 t72">
+<path fill="none" stroke="#999999" stroke-width="0.7" d="M1063.74,-2176.48C1176.2,-2155.1 1351.75,-2100.43 1351.75,-1967.53 1351.75,-1967.53 1351.75,-1967.53 1351.75,-1853.67 1351.75,-1786.84 1387,-1716.32 1413.13,-1673.21"/>
+<polygon fill="#999999" stroke="#999999" stroke-width="0.7" points="1414.64,-1674.43 1415.88,-1668.74 1411.36,-1672.42 1414.64,-1674.43"/>
+</g>
+<g id="statements&#45;e16" class="edge bp&#45;edge f41 t42">
+<path fill="none" stroke="#999999" stroke-width="0.7" d="M865.19,-2068.8C808.15,-2056.16 699.65,-2031.14 608.75,-2004.46 599.15,-2001.64 589.13,-1998.49 579.23,-1995.26"/>
+<polygon fill="#999999" stroke="#999999" stroke-width="0.7" points="579.92,-1993.46 574.09,-1993.57 578.72,-1997.12 579.92,-1993.46"/>
+</g>
+<g id="statements&#45;e37" class="edge bp&#45;edge f41 t69">
+<path fill="none" stroke="#999999" stroke-width="0.7" d="M906.84,-2050.81C909.77,-2002.9 912.29,-1899.33 887.75,-1816.74 871.96,-1763.6 838.76,-1709.03 814.09,-1673.11"/>
+<polygon fill="#999999" stroke="#999999" stroke-width="0.7" points="815.84,-1672.24 811.12,-1668.82 812.67,-1674.44 815.84,-1672.24"/>
+</g>
+<g id="statements&#45;e18" class="edge bp&#45;edge f42 t45">
+<path fill="none" stroke="#999999" stroke-width="0.7" d="M507.86,-1928.33C509.66,-1918.94 511.6,-1908.77 513.45,-1899.1"/>
+<polygon fill="#999999" stroke="#999999" stroke-width="0.7" points="515.31,-1899.63 514.45,-1893.86 511.53,-1898.91 515.31,-1899.63"/>
+</g>
+<g id="statements&#45;e41" class="edge bp&#45;edge f42 t71">
+<path fill="none" stroke="#999999" stroke-width="0.7" d="M567.81,-1937.88C587.66,-1926.61 607.58,-1911.65 620.75,-1892.6 659.26,-1836.88 637.73,-1648.38 676.75,-1593.02 692.16,-1571.17 717.85,-1555.84 740.2,-1545.85"/>
+<polygon fill="#999999" stroke="#999999" stroke-width="0.7" points="740.85,-1547.67 745.13,-1543.72 739.32,-1544.14 740.85,-1547.67"/>
+</g>
+<g id="statements&#45;e23" class="edge bp&#45;edge f44 t53">
+<path fill="none" stroke="#999999" stroke-width="0.7" d="M383.72,-2050.62C379.71,-2020.28 371.27,-1969.7 355.75,-1928.6 329.05,-1857.89 291.06,-1853.81 271.75,-1780.74 263.14,-1748.14 263.04,-1737.45 271.75,-1704.88 274.68,-1693.93 279.69,-1682.91 285.26,-1672.87"/>
+<polygon fill="#999999" stroke="#999999" stroke-width="0.7" points="286.8,-1674.05 287.87,-1668.33 283.46,-1672.14 286.8,-1674.05"/>
+</g>
+<g id="statements&#45;e31" class="edge bp&#45;edge f44 t59">
+<path fill="none" stroke="#999999" stroke-width="0.7" d="M446.68,-2058.02C491.41,-2043.49 553.99,-2022.99 608.75,-2004.46 617.84,-2001.38 627.35,-1998.12 636.78,-1994.87"/>
+<polygon fill="#999999" stroke="#999999" stroke-width="0.7" points="637.4,-1996.69 641.96,-1993.08 636.14,-1993.05 637.4,-1996.69"/>
+</g>
+<g id="statements&#45;e78" class="edge bp&#45;edge f44 t112">
+<path fill="none" stroke="#999999" stroke-width="0.7" d="M355.66,-2052.46C338.2,-2038.45 316.05,-2020.69 296.52,-2005.04"/>
+<polygon fill="#999999" stroke="#999999" stroke-width="0.7" points="297.94,-2003.71 292.45,-2001.77 295.54,-2006.71 297.94,-2003.71"/>
+</g>
+<g id="statements&#45;e19" class="edge bp&#45;edge f45 t46">
+<path fill="none" stroke="#999999" stroke-width="0.7" d="M528.52,-1816.48C530.88,-1803.54 533.5,-1789.14 535.78,-1776.59"/>
+<polygon fill="#999999" stroke="#999999" stroke-width="0.7" points="537.66,-1777.01 536.75,-1771.25 533.87,-1776.32 537.66,-1777.01"/>
+</g>
+<g id="statements&#45;e22" class="edge bp&#45;edge f45 t52">
+<path fill="none" stroke="#999999" stroke-width="0.7" d="M477.85,-1821.3C456.8,-1805.78 431.81,-1787.35 411.47,-1772.36"/>
+<polygon fill="#999999" stroke="#999999" stroke-width="0.7" points="412.83,-1770.97 407.26,-1769.26 410.55,-1774.07 412.83,-1770.97"/>
+</g>
+<g id="statements&#45;e47" class="edge bp&#45;edge f45 t73">
+<path fill="none" stroke="#999999" stroke-width="0.7" d="M570.35,-1822.51C584.73,-1811.03 599.18,-1796.83 608.75,-1780.74 652.25,-1707.58 616.35,-1672.53 646.75,-1593.02 663.7,-1548.69 692.01,-1502.41 713.5,-1470.44"/>
+<polygon fill="#999999" stroke="#999999" stroke-width="0.7" points="715.07,-1471.55 716.56,-1465.92 711.89,-1469.39 715.07,-1471.55"/>
+</g>
+<g id="statements&#45;e28" class="edge bp&#45;edge f46 t55">
+<path fill="none" stroke="#999999" stroke-width="0.7" d="M541.75,-1715.18C541.75,-1661.23 541.75,-1538.57 541.75,-1472.89"/>
+<polygon fill="#999999" stroke="#999999" stroke-width="0.7" points="543.68,-1473.27 541.75,-1467.77 539.83,-1473.27 543.68,-1473.27"/>
+</g>
+<g id="statements&#45;e76" class="edge bp&#45;edge f49 t105">
+<path fill="none" stroke="#999999" stroke-width="0.7" d="M90.75,-1278.32C90.75,-1234.27 90.75,-1158.73 90.75,-1093.87 90.75,-1093.87 90.75,-1093.87 90.75,-553.79 90.75,-213.51 511.96,-479.66 833.75,-369.01 844.57,-365.29 855.93,-360.71 866.65,-356.06"/>
+<polygon fill="#999999" stroke="#999999" stroke-width="0.7" points="867.3,-357.87 871.56,-353.9 865.75,-354.35 867.3,-357.87"/>
+</g>
+<g id="statements&#45;e24" class="edge bp&#45;edge f50 t53">
+<path fill="none" stroke="#999999" stroke-width="0.7" d="M165.95,-2043.35C156.97,-2031.89 148.43,-2018.44 143.75,-2004.46 133.05,-1972.49 135.65,-1961.33 143.75,-1928.6 168.76,-1827.57 239.26,-1725.77 281.21,-1671.65"/>
+<polygon fill="#999999" stroke="#999999" stroke-width="0.7" points="282.66,-1672.92 284.52,-1667.4 279.62,-1670.55 282.66,-1672.92"/>
+</g>
+<g id="statements&#45;e25" class="edge bp&#45;edge f52 t53">
+<path fill="none" stroke="#999999" stroke-width="0.7" d="M358.62,-1715.5C351.88,-1702.94 343.65,-1687.63 336.09,-1673.55"/>
+<polygon fill="#999999" stroke="#999999" stroke-width="0.7" points="337.92,-1672.89 333.62,-1668.95 334.53,-1674.71 337.92,-1672.89"/>
+</g>
+<g id="statements&#45;e26" class="edge bp&#45;edge f53 t54">
+<path fill="none" stroke="#999999" stroke-width="0.7" d="M349.71,-1596.9C363.59,-1584.15 379.27,-1569.74 392.45,-1557.63"/>
+<polygon fill="#999999" stroke="#999999" stroke-width="0.7" points="393.65,-1559.13 396.4,-1554 391.05,-1556.3 393.65,-1559.13"/>
+</g>
+<g id="statements&#45;e29" class="edge bp&#45;edge f54 t55">
+<path fill="none" stroke="#999999" stroke-width="0.7" d="M448.38,-1506.67C462.4,-1495.08 479.98,-1480.54 496.09,-1467.21"/>
+<polygon fill="#999999" stroke="#999999" stroke-width="0.7" points="497.21,-1468.78 500.22,-1463.8 494.76,-1465.82 497.21,-1468.78"/>
+</g>
+<g id="statements&#45;e49" class="edge bp&#45;edge f55 t74">
+<path fill="none" stroke="#999999" stroke-width="0.7" d="M576.88,-1392.99C588.76,-1381.33 602.11,-1368.24 614.31,-1356.28"/>
+<polygon fill="#999999" stroke="#999999" stroke-width="0.7" points="615.41,-1357.89 617.99,-1352.67 612.71,-1355.15 615.41,-1357.89"/>
+</g>
+<g id="statements&#45;e32" class="edge bp&#45;edge f57 t61">
+<path fill="none" stroke="#999999" stroke-width="0.7" d="M737.59,-2264.4C759.29,-2214.94 804.71,-2103.64 820.75,-2004.46 826.13,-1971.17 828.59,-1961.39 820.75,-1928.6 818.24,-1918.09 813.95,-1907.39 809.17,-1897.54"/>
+<polygon fill="#999999" stroke="#999999" stroke-width="0.7" points="810.97,-1896.84 806.78,-1892.79 807.53,-1898.57 810.97,-1896.84"/>
+</g>
+<g id="statements&#45;e33" class="edge bp&#45;edge f59 t61">
+<path fill="none" stroke="#999999" stroke-width="0.7" d="M737.53,-1929.25C743.95,-1919.03 750.98,-1907.84 757.58,-1897.33"/>
+<polygon fill="#999999" stroke="#999999" stroke-width="0.7" points="759.13,-1898.49 760.43,-1892.8 755.87,-1896.44 759.13,-1898.49"/>
+</g>
+<g id="statements&#45;e34" class="edge bp&#45;edge f61 t63">
+<path fill="none" stroke="#999999" stroke-width="0.7" d="M854.89,-1829.02C903.92,-1812.02 969.16,-1789.41 1020.12,-1771.75"/>
+<polygon fill="#999999" stroke="#999999" stroke-width="0.7" points="1020.7,-1773.59 1025.26,-1769.97 1019.43,-1769.95 1020.7,-1773.59"/>
+</g>
+<g id="statements&#45;e36" class="edge bp&#45;edge f63 t67">
+<path fill="none" stroke="#999999" stroke-width="0.7" d="M1140.86,-1707.65C1154.95,-1695.66 1170.85,-1682.11 1185.28,-1669.83"/>
+<polygon fill="#999999" stroke="#999999" stroke-width="0.7" points="1186.36,-1671.43 1189.3,-1666.4 1183.87,-1668.5 1186.36,-1671.43"/>
+</g>
+<g id="statements&#45;e38" class="edge bp&#45;edge f63 t69">
+<path fill="none" stroke="#999999" stroke-width="0.7" d="M1026.03,-1716.04C985.67,-1702.1 934.97,-1684.57 889.75,-1668.88 880.84,-1665.79 871.51,-1662.55 862.24,-1659.32"/>
+<polygon fill="#999999" stroke="#999999" stroke-width="0.7" points="862.99,-1657.54 857.16,-1657.55 861.72,-1661.18 862.99,-1657.54"/>
+</g>
+<g id="statements&#45;e40" class="edge bp&#45;edge f63 t70">
+<path fill="none" stroke="#999999" stroke-width="0.7" d="M1070.23,-1706.14C1061.12,-1695.49 1051.06,-1683.74 1041.69,-1672.79"/>
+<polygon fill="#999999" stroke="#999999" stroke-width="0.7" points="1043.16,-1671.55 1038.13,-1668.62 1040.24,-1674.05 1043.16,-1671.55"/>
+</g>
+<g id="statements&#45;e46" class="edge bp&#45;edge f63 t72">
+<path fill="none" stroke="#999999" stroke-width="0.7" d="M1180.12,-1717.98C1225.78,-1704.08 1284.14,-1685.96 1335.75,-1668.88 1344.85,-1665.87 1354.38,-1662.64 1363.81,-1659.38"/>
+<polygon fill="#999999" stroke="#999999" stroke-width="0.7" points="1364.42,-1661.21 1368.99,-1657.59 1363.16,-1657.57 1364.42,-1661.21"/>
+</g>
+<g id="statements&#45;e42" class="edge bp&#45;edge f67 t71">
+<path fill="none" stroke="#999999" stroke-width="0.7" d="M1159.8,-1603.88C1147.87,-1599.93 1135.53,-1596.13 1123.75,-1593.02 1069.18,-1578.61 911.24,-1551.73 831.3,-1538.49"/>
+<polygon fill="#999999" stroke="#999999" stroke-width="0.7" points="832,-1536.65 826.26,-1537.65 831.37,-1540.45 832,-1536.65"/>
+</g>
+<g id="statements&#45;e43" class="edge bp&#45;edge f69 t71">
+<path fill="none" stroke="#999999" stroke-width="0.7" d="M783.75,-1592.71C783.75,-1583.15 783.75,-1572.93 783.75,-1563.6"/>
+<polygon fill="#999999" stroke="#999999" stroke-width="0.7" points="785.68,-1563.87 783.75,-1558.37 781.83,-1563.87 785.68,-1563.87"/>
+</g>
+<g id="statements&#45;e44" class="edge bp&#45;edge f70 t71">
+<path fill="none" stroke="#999999" stroke-width="0.7" d="M940.45,-1600.44C902.74,-1583.66 856.72,-1563.18 824.35,-1548.77"/>
+<polygon fill="#999999" stroke="#999999" stroke-width="0.7" points="825.24,-1547.06 819.43,-1546.58 823.67,-1550.58 825.24,-1547.06"/>
+</g>
+<g id="statements&#45;e48" class="edge bp&#45;edge f71 t73">
+<path fill="none" stroke="#999999" stroke-width="0.7" d="M773.08,-1502.88C769.16,-1493.38 764.61,-1482.36 760.24,-1471.79"/>
+<polygon fill="#999999" stroke="#999999" stroke-width="0.7" points="762.12,-1471.3 758.24,-1466.95 758.56,-1472.77 762.12,-1471.3"/>
+</g>
+<g id="statements&#45;e50" class="edge bp&#45;edge f72 t74">
+<path fill="none" stroke="#999999" stroke-width="0.7" d="M1372.44,-1603.72C1360.34,-1599.71 1347.77,-1595.94 1335.75,-1593.02 1223.25,-1565.68 1185.42,-1599.59 1077.75,-1557.02 958.38,-1509.82 954.88,-1451.19 841.75,-1390.52 806.46,-1371.6 765.17,-1355.02 730.3,-1342.48"/>
+<polygon fill="#999999" stroke="#999999" stroke-width="0.7" points="731.13,-1340.73 725.31,-1340.7 729.84,-1344.36 731.13,-1340.73"/>
+</g>
+<g id="statements&#45;e51" class="edge bp&#45;edge f73 t74">
+<path fill="none" stroke="#999999" stroke-width="0.7" d="M714.1,-1392.08C705.29,-1381.21 695.52,-1369.15 686.46,-1357.96"/>
+<polygon fill="#999999" stroke="#999999" stroke-width="0.7" points="687.97,-1356.77 683.01,-1353.71 684.98,-1359.2 687.97,-1356.77"/>
+</g>
+<g id="statements&#45;e52" class="edge bp&#45;edge f74 t80">
+<path fill="none" stroke="#999999" stroke-width="0.7" d="M572.54,-1299.94C506.01,-1286.53 409.68,-1265.76 326.75,-1242.66 316.69,-1239.86 306.2,-1236.68 295.86,-1233.39"/>
+<polygon fill="#999999" stroke="#999999" stroke-width="0.7" points="296.62,-1231.61 290.8,-1231.76 295.45,-1235.28 296.62,-1231.61"/>
+</g>
+<g id="statements&#45;e53" class="edge bp&#45;edge f74 t82">
+<path fill="none" stroke="#999999" stroke-width="0.7" d="M709.21,-1286.44C737.44,-1271.6 771.84,-1253.52 800.93,-1238.23"/>
+<polygon fill="#999999" stroke="#999999" stroke-width="0.7" points="801.76,-1239.97 805.73,-1235.7 799.97,-1236.56 801.76,-1239.97"/>
+</g>
+<g id="statements&#45;e54" class="edge bp&#45;edge f74 t84">
+<path fill="none" stroke="#999999" stroke-width="0.7" d="M653.75,-1278.4C653.75,-1269.09 653.75,-1259.02 653.75,-1249.43"/>
+<polygon fill="#999999" stroke="#999999" stroke-width="0.7" points="655.68,-1249.45 653.75,-1243.95 651.83,-1249.45 655.68,-1249.45"/>
+</g>
+<g id="statements&#45;e66" class="edge bp&#45;edge f74 t96">
+<path fill="none" stroke="#999999" stroke-width="0.7" d="M596.76,-1286.87C567.42,-1272.09 531.52,-1254 501.07,-1238.65"/>
+<polygon fill="#999999" stroke="#999999" stroke-width="0.7" points="502.18,-1237.05 496.4,-1236.3 500.45,-1240.49 502.18,-1237.05"/>
+</g>
+<g id="statements&#45;e69" class="edge bp&#45;edge f80 t102">
+<path fill="none" stroke="#999999" stroke-width="0.7" d="M286.83,-1177C330.34,-1160.4 386.19,-1139.1 430.45,-1122.21"/>
+<polygon fill="#999999" stroke="#999999" stroke-width="0.7" points="430.9,-1124.1 435.35,-1120.35 429.53,-1120.51 430.9,-1124.1"/>
+</g>
+<g id="statements&#45;e56" class="edge bp&#45;edge f82 t88">
+<path fill="none" stroke="#999999" stroke-width="0.7" d="M863.77,-1166.54C864.02,-1157.23 864.29,-1147.17 864.56,-1137.58"/>
+<polygon fill="#999999" stroke="#999999" stroke-width="0.7" points="866.48,-1137.64 864.71,-1132.09 862.63,-1137.53 866.48,-1137.64"/>
+</g>
+<g id="statements&#45;e58" class="edge bp&#45;edge f84 t90">
+<path fill="none" stroke="#999999" stroke-width="0.7" d="M674.62,-1167.38C694.05,-1135.47 725.16,-1088.98 759.75,-1054.94 777.51,-1037.48 799.91,-1021.39 819.54,-1008.79"/>
+<polygon fill="#999999" stroke="#999999" stroke-width="0.7" points="820.48,-1010.47 824.1,-1005.9 818.42,-1007.22 820.48,-1010.47"/>
+</g>
+<g id="statements&#45;e70" class="edge bp&#45;edge f84 t102">
+<path fill="none" stroke="#999999" stroke-width="0.7" d="M608.64,-1170.47C591.49,-1157.83 571.88,-1143.37 554.34,-1130.43"/>
+<polygon fill="#999999" stroke="#999999" stroke-width="0.7" points="555.87,-1129.17 550.3,-1127.46 553.59,-1132.27 555.87,-1129.17"/>
+</g>
+<g id="statements&#45;e57" class="edge bp&#45;edge f87 t88">
+<path fill="none" stroke="#999999" stroke-width="0.7" d="M1011.29,-1173.42C985.26,-1159.19 954.14,-1142.18 927.37,-1127.55"/>
+<polygon fill="#999999" stroke="#999999" stroke-width="0.7" points="928.4,-1125.92 922.65,-1124.97 926.56,-1129.3 928.4,-1125.92"/>
+</g>
+<g id="statements&#45;e59" class="edge bp&#45;edge f88 t90">
+<path fill="none" stroke="#999999" stroke-width="0.7" d="M865.75,-1054.68C865.75,-1041.85 865.75,-1027.58 865.75,-1015.1"/>
+<polygon fill="#999999" stroke="#999999" stroke-width="0.7" points="867.68,-1015.32 865.75,-1009.82 863.83,-1015.32 867.68,-1015.32"/>
+</g>
+<g id="statements&#45;e72" class="edge bp&#45;edge f88 t103">
+<path fill="none" stroke="#999999" stroke-width="0.7" d="M808.91,-1061.56C782.45,-1047.45 750.87,-1030.61 723.59,-1016.06"/>
+<polygon fill="#999999" stroke="#999999" stroke-width="0.7" points="724.53,-1014.38 718.77,-1013.49 722.72,-1017.78 724.53,-1014.38"/>
+</g>
+<g id="statements&#45;e60" class="edge bp&#45;edge f90 t91">
+<path fill="none" stroke="#999999" stroke-width="0.7" d="M902.92,-956.03C919.65,-943.4 938.19,-926.5 949.75,-907.09 1008.67,-808.16 1023.18,-669.6 1026.69,-599.74"/>
+<polygon fill="#999999" stroke="#999999" stroke-width="0.7" points="1028.61,-599.84 1026.94,-594.26 1024.76,-599.66 1028.61,-599.84"/>
+</g>
+<g id="statements&#45;e61" class="edge bp&#45;edge f90 t93">
+<path fill="none" stroke="#999999" stroke-width="0.7" d="M862.27,-953.42C860.66,-941.18 858.75,-926.54 857.05,-913.62"/>
+<polygon fill="#999999" stroke="#999999" stroke-width="0.7" points="859,-913.69 856.38,-908.49 855.19,-914.19 859,-913.69"/>
+</g>
+<g id="statements&#45;e63" class="edge bp&#45;edge f91 t94">
+<path fill="none" stroke="#999999" stroke-width="0.7" d="M992.63,-519.03C981.19,-507.71 968.41,-495.07 956.65,-483.42"/>
+<polygon fill="#999999" stroke="#999999" stroke-width="0.7" points="958.04,-482.09 952.78,-479.59 955.33,-484.83 958.04,-482.09"/>
+</g>
+<g id="statements&#45;e67" class="edge bp&#45;edge f93 t98">
+<path fill="none" stroke="#999999" stroke-width="0.7" d="M847.93,-852.17C846.3,-843.22 844.45,-832.98 842.65,-823.08"/>
+<polygon fill="#999999" stroke="#999999" stroke-width="0.7" points="844.55,-822.74 841.67,-817.67 840.76,-823.43 844.55,-822.74"/>
+</g>
+<g id="statements&#45;e77" class="edge bp&#45;edge f94 t105">
+<path fill="none" stroke="#999999" stroke-width="0.7" d="M916.75,-404.74C916.75,-391.92 916.75,-377.64 916.75,-365.16"/>
+<polygon fill="#999999" stroke="#999999" stroke-width="0.7" points="918.68,-365.38 916.75,-359.88 914.83,-365.38 918.68,-365.38"/>
+</g>
+<g id="statements&#45;e71" class="edge bp&#45;edge f96 t102">
+<path fill="none" stroke="#999999" stroke-width="0.7" d="M458.53,-1167.46C464.95,-1157.24 471.98,-1146.04 478.58,-1135.53"/>
+<polygon fill="#999999" stroke="#999999" stroke-width="0.7" points="480.13,-1136.69 481.43,-1131.01 476.87,-1134.64 480.13,-1136.69"/>
+</g>
+<g id="statements&#45;e68" class="edge bp&#45;edge f98 t100">
+<path fill="none" stroke="#999999" stroke-width="0.7" d="M828.32,-740.32C826.69,-730.92 824.93,-720.75 823.26,-711.08"/>
+<polygon fill="#999999" stroke="#999999" stroke-width="0.7" points="825.19,-710.94 822.36,-705.85 821.4,-711.6 825.19,-710.94"/>
+</g>
+<g id="statements&#45;e74" class="edge bp&#45;edge f100 t104">
+<path fill="none" stroke="#999999" stroke-width="0.7" d="M812.36,-628.46C811.51,-619.06 810.58,-608.89 809.7,-599.22"/>
+<polygon fill="#999999" stroke="#999999" stroke-width="0.7" points="811.64,-599.31 809.23,-594 807.81,-599.66 811.64,-599.31"/>
+</g>
+<g id="statements&#45;e73" class="edge bp&#45;edge f102 t103">
+<path fill="none" stroke="#999999" stroke-width="0.7" d="M550.84,-1059.21C568.7,-1046.55 589.24,-1031.99 607.64,-1018.95"/>
+<polygon fill="#999999" stroke="#999999" stroke-width="0.7" points="608.53,-1020.68 611.9,-1015.93 606.3,-1017.54 608.53,-1020.68"/>
+</g>
+<g id="statements&#45;e64" class="edge bp&#45;edge f103 t94">
+<path fill="none" stroke="#999999" stroke-width="0.7" d="M661.53,-942.7C663.3,-902.45 665.75,-836.45 665.75,-779.51 665.75,-779.51 665.75,-779.51 665.75,-665.65 665.75,-598.52 647.73,-567.55 691.75,-516.87 721.26,-482.88 766.75,-464.63 809.13,-454.87"/>
+<polygon fill="#999999" stroke="#999999" stroke-width="0.7" points="809.36,-456.79 814.32,-453.72 808.53,-453.03 809.36,-456.79"/>
+</g>
+<g id="statements&#45;e65" class="edge bp&#45;edge f104 t94">
+<path fill="none" stroke="#999999" stroke-width="0.7" d="M841.18,-518.73C852.49,-507.53 865.09,-495.06 876.71,-483.56"/>
+<polygon fill="#999999" stroke="#999999" stroke-width="0.7" points="877.97,-485.02 880.53,-479.79 875.26,-482.29 877.97,-485.02"/>
+</g>
+<g id="statements&#45;e2" class="edge bp&#45;edge f105 t3">
+<path fill="none" stroke="#999999" stroke-width="0.7" d="M939.15,-304.52C950.45,-291.63 964.26,-275.88 976.2,-262.25"/>
+<polygon fill="#999999" stroke="#999999" stroke-width="0.7" points="977.63,-263.54 979.81,-258.14 974.74,-261 977.63,-263.54"/>
+</g>
+<g id="statements&#45;e3" class="edge bp&#45;edge f107 t3">
+<path fill="none" stroke="#999999" stroke-width="0.7" d="M1069.09,-304.52C1057.56,-291.51 1043.45,-275.6 1031.3,-261.89"/>
+<polygon fill="#999999" stroke="#999999" stroke-width="0.7" points="1033.05,-260.97 1027.96,-258.13 1030.17,-263.52 1033.05,-260.97"/>
+</g>
+<g id="statements&#45;e4" class="edge bp&#45;edge f109 t3">
+<path fill="none" stroke="#999999" stroke-width="0.7" d="M1226.48,-309.08C1212.58,-303.8 1197.64,-298.2 1183.75,-293.15 1147.61,-280.02 1107.17,-265.96 1073.79,-254.52"/>
+<polygon fill="#999999" stroke="#999999" stroke-width="0.7" points="1074.47,-252.72 1068.65,-252.76 1073.23,-256.37 1074.47,-252.72"/>
+</g>
+<g id="statements&#45;n2" class="node bp&#45;node st&#45;proved">
+<g id="a_statements&#45;n2"><a xlink:href="#thm:main" xlink:title="Theorem 1.1: Main theorem (proved)">
+<ellipse fill="#c8e9ae" stroke="#60953b" stroke-width="2.4" cx="913.75" cy="-139.18" rx="63.7" ry="27.32"/>
+<text text-anchor="middle" x="913.75" y="-141.83" font-family="Times,serif" font-size="13.00">Thm 1.1</text>
+<text text-anchor="middle" x="913.75" y="-126.83" font-family="Times,serif" font-size="13.00">Main theorem</text>
+</a>
+</g>
+</g>
+<g id="statements&#45;n3" class="node bp&#45;node st&#45;proved">
+<g id="a_statements&#45;n3"><a xlink:href="#thm:regular-drawing" xlink:title="Theorem 1.2: Regular faithful drawing (proved)">
+<ellipse fill="#c8e9ae" stroke="#60953b" stroke-width="2.4" cx="1003.75" cy="-229.83" rx="105.07" ry="27.32"/>
+<text text-anchor="middle" x="1003.75" y="-232.48" font-family="Times,serif" font-size="13.00">Thm 1.2</text>
+<text text-anchor="middle" x="1003.75" y="-217.48" font-family="Times,serif" font-size="13.00">Regular faithful drawing</text>
+</a>
+</g>
+</g>
+<g id="statements&#45;n4" class="node bp&#45;node st&#45;proved">
+<g id="a_statements&#45;n4"><a xlink:href="#cor:lengths" xlink:title="Corollary 1.3: Prescribed edge lengths (proved)">
+<ellipse fill="#c8e9ae" stroke="#60953b" cx="1094.75" cy="-139.18" rx="101.36" ry="27.32"/>
+<text text-anchor="middle" x="1094.75" y="-141.83" font-family="Times,serif" font-size="13.00">Cor 1.3</text>
+<text text-anchor="middle" x="1094.75" y="-126.83" font-family="Times,serif" font-size="13.00">Prescribed edge lengths</text>
+</a>
+</g>
+</g>
+<g id="statements&#45;n7" class="node bp&#45;node st&#45;proved">
+<g id="a_statements&#45;n7"><a xlink:href="#cor:snarks" xlink:title="Corollary 1.5: Cubic graphs of girth at least five; proper snarks (proved)">
+<ellipse fill="#c8e9ae" stroke="#60953b" cx="913.75" cy="-37.93" rx="100.83" ry="37.93"/>
+<text text-anchor="middle" x="913.75" y="-48.08" font-family="Times,serif" font-size="13.00">Cor 1.5</text>
+<text text-anchor="middle" x="913.75" y="-33.08" font-family="Times,serif" font-size="13.00">Cubic graphs of girth at</text>
+<text text-anchor="middle" x="913.75" y="-18.08" font-family="Times,serif" font-size="13.00">least five; proper…</text>
+</a>
+</g>
+</g>
+<g id="statements&#45;n12" class="node bp&#45;node st&#45;proved">
+<g id="a_statements&#45;n12"><a xlink:href="#lem:reduction" xlink:title="Lemma 2.1: Reduction to connected cubic graphs (proved)">
+<ellipse fill="#c8e9ae" stroke="#60953b" cx="724.75" cy="-331.08" rx="100.83" ry="37.93"/>
+<text text-anchor="middle" x="724.75" y="-341.23" font-family="Times,serif" font-size="13.00">Lem 2.1</text>
+<text text-anchor="middle" x="724.75" y="-326.23" font-family="Times,serif" font-size="13.00">Reduction to connected</text>
+<text text-anchor="middle" x="724.75" y="-311.23" font-family="Times,serif" font-size="13.00">cubic graphs</text>
+</a>
+</g>
+</g>
+<g id="statements&#45;n14" class="node bp&#45;node st&#45;proved">
+<g id="a_statements&#45;n14"><a xlink:href="#lem:manifold" xlink:title="Lemma 2.2: Charts at regular points (proved)">
+<ellipse fill="#c8e9ae" stroke="#60953b" stroke-dasharray="5,2" cx="1185.75" cy="-1529.7" rx="99.77" ry="27.32"/>
+<text text-anchor="middle" x="1185.75" y="-1532.35" font-family="Times,serif" font-size="13.00">Lem 2.2</text>
+<text text-anchor="middle" x="1185.75" y="-1517.35" font-family="Times,serif" font-size="13.00">Charts at regular points</text>
+</a>
+</g>
+</g>
+<g id="statements&#45;n17" class="node bp&#45;node st&#45;proved">
+<g id="a_statements&#45;n17"><a xlink:href="#lem:principle" xlink:title="Lemma 2.3: Faithful drawings are dense near a regular separated point (proved)">
+<ellipse fill="#c8e9ae" stroke="#60953b" stroke-dasharray="5,2" cx="1342.75" cy="-778.51" rx="96.05" ry="37.93"/>
+<text text-anchor="middle" x="1342.75" y="-788.66" font-family="Times,serif" font-size="13.00">Lem 2.3</text>
+<text text-anchor="middle" x="1342.75" y="-773.66" font-family="Times,serif" font-size="13.00">Faithful drawings are</text>
+<text text-anchor="middle" x="1342.75" y="-758.66" font-family="Times,serif" font-size="13.00">dense near a regular…</text>
+</a>
+</g>
+</g>
+<g id="statements&#45;n18" class="node bp&#45;node st&#45;proved">
+<g id="a_statements&#45;n18"><a xlink:href="#lem:first-order" xlink:title="Lemma 2.4: First&#45;order test (proved)">
+<ellipse fill="#c8e9ae" stroke="#60953b" cx="1189.75" cy="-666.65" rx="67.42" ry="27.32"/>
+<text text-anchor="middle" x="1189.75" y="-669.3" font-family="Times,serif" font-size="13.00">Lem 2.4</text>
+<text text-anchor="middle" x="1189.75" y="-654.3" font-family="Times,serif" font-size="13.00">First&#45;order test</text>
+</a>
+</g>
+</g>
+<g id="statements&#45;n19" class="node bp&#45;node st&#45;proved">
+<g id="a_statements&#45;n19"><a xlink:href="#lem:second-order" xlink:title="Lemma 2.5: Second&#45;order form (proved)">
+<ellipse fill="#c8e9ae" stroke="#60953b" cx="1113.75" cy="-1316.59" rx="82.8" ry="27.32"/>
+<text text-anchor="middle" x="1113.75" y="-1319.24" font-family="Times,serif" font-size="13.00">Lem 2.5</text>
+<text text-anchor="middle" x="1113.75" y="-1304.24" font-family="Times,serif" font-size="13.00">Second&#45;order form</text>
+</a>
+</g>
+</g>
+<g id="statements&#45;n21" class="node bp&#45;node st&#45;proved">
+<g id="a_statements&#45;n21"><a xlink:href="#lem:A-exists" xlink:title="Lemma 3.1: An independent set with a linear forest as complement (proved)">
+<ellipse fill="#c8e9ae" stroke="#60953b" cx="514.75" cy="-2483.39" rx="103.48" ry="37.93"/>
+<text text-anchor="middle" x="514.75" y="-2493.54" font-family="Times,serif" font-size="13.00">Lem 3.1</text>
+<text text-anchor="middle" x="514.75" y="-2478.54" font-family="Times,serif" font-size="13.00">An independent set with</text>
+<text text-anchor="middle" x="514.75" y="-2463.54" font-family="Times,serif" font-size="13.00">a linear forest as…</text>
+</a>
+</g>
+</g>
+<g id="statements&#45;n27" class="node bp&#45;node st&#45;proved">
+<g id="a_statements&#45;n27"><a xlink:href="#lem:exchange" xlink:title="Lemma 3.2: Exchange (proved)">
+<ellipse fill="#c8e9ae" stroke="#60953b" cx="449.75" cy="-2382.14" rx="48.85" ry="27.32"/>
+<text text-anchor="middle" x="449.75" y="-2384.79" font-family="Times,serif" font-size="13.00">Lem 3.2</text>
+<text text-anchor="middle" x="449.75" y="-2369.79" font-family="Times,serif" font-size="13.00">Exchange</text>
+</a>
+</g>
+</g>
+<g id="statements&#45;n29" class="node bp&#45;node st&#45;proved">
+<g id="a_statements&#45;n29"><a xlink:href="#lem:locks" xlink:title="Lemma 3.3: Locks (proved)">
+<ellipse fill="#c8e9ae" stroke="#60953b" cx="435.75" cy="-2291.5" rx="41.96" ry="27.32"/>
+<text text-anchor="middle" x="435.75" y="-2294.15" font-family="Times,serif" font-size="13.00">Lem 3.3</text>
+<text text-anchor="middle" x="435.75" y="-2279.15" font-family="Times,serif" font-size="13.00">Locks</text>
+</a>
+</g>
+</g>
+<g id="statements&#45;n30" class="node bp&#45;node st&#45;proved">
+<g id="a_statements&#45;n30"><a xlink:href="#lem:propagation" xlink:title="Lemma 3.4: Propagation (proved)">
+<ellipse fill="#c8e9ae" stroke="#60953b" cx="435.75" cy="-2190.24" rx="57.34" ry="27.32"/>
+<text text-anchor="middle" x="435.75" y="-2192.89" font-family="Times,serif" font-size="13.00">Lem 3.4</text>
+<text text-anchor="middle" x="435.75" y="-2177.89" font-family="Times,serif" font-size="13.00">Propagation</text>
+</a>
+</g>
+</g>
+<g id="statements&#45;n34" class="node bp&#45;node st&#45;proved">
+<g id="a_statements&#45;n34"><a xlink:href="#lem:flexes" xlink:title="Lemma 3.5: Flexes of the collapsed configuration (proved)">
+<ellipse fill="#c8e9ae" stroke="#60953b" cx="971.75" cy="-2190.24" rx="98.17" ry="37.93"/>
+<text text-anchor="middle" x="971.75" y="-2200.39" font-family="Times,serif" font-size="13.00">Lem 3.5</text>
+<text text-anchor="middle" x="971.75" y="-2185.39" font-family="Times,serif" font-size="13.00">Flexes of the collapsed</text>
+<text text-anchor="middle" x="971.75" y="-2170.39" font-family="Times,serif" font-size="13.00">configuration</text>
+</a>
+</g>
+</g>
+<g id="statements&#45;n41" class="node bp&#45;node st&#45;proved">
+<g id="a_statements&#45;n41"><a xlink:href="#lem:circuit" xlink:title="Lemma 3.6: Circuits (proved)">
+<ellipse fill="#c8e9ae" stroke="#60953b" cx="904.75" cy="-2078.39" rx="41.96" ry="27.32"/>
+<text text-anchor="middle" x="904.75" y="-2081.04" font-family="Times,serif" font-size="13.00">Lem 3.6</text>
+<text text-anchor="middle" x="904.75" y="-2066.04" font-family="Times,serif" font-size="13.00">Circuits</text>
+</a>
+</g>
+</g>
+<g id="statements&#45;n42" class="node bp&#45;node st&#45;proved">
+<g id="a_statements&#45;n42"><a xlink:href="#thm:regular" xlink:title="Theorem 3.7: The collapsed configuration is regular (proved)">
+<ellipse fill="#c8e9ae" stroke="#60953b" cx="500.75" cy="-1966.53" rx="100.3" ry="37.93"/>
+<text text-anchor="middle" x="500.75" y="-1976.68" font-family="Times,serif" font-size="13.00">Thm 3.7</text>
+<text text-anchor="middle" x="500.75" y="-1961.68" font-family="Times,serif" font-size="13.00">The collapsed</text>
+<text text-anchor="middle" x="500.75" y="-1946.68" font-family="Times,serif" font-size="13.00">configuration is regular</text>
+</a>
+</g>
+</g>
+<g id="statements&#45;n44" class="node bp&#45;node st&#45;proved">
+<g id="a_statements&#45;n44"><a xlink:href="#lem:packet-structure" xlink:title="Lemma 3.9: The sites of a packet (proved)">
+<ellipse fill="#c8e9ae" stroke="#60953b" cx="386.75" cy="-2078.39" rx="88.63" ry="27.32"/>
+<text text-anchor="middle" x="386.75" y="-2081.04" font-family="Times,serif" font-size="13.00">Lem 3.9</text>
+<text text-anchor="middle" x="386.75" y="-2066.04" font-family="Times,serif" font-size="13.00">The sites of a packet</text>
+</a>
+</g>
+</g>
+<g id="statements&#45;n45" class="node bp&#45;node st&#45;proved">
+<g id="a_statements&#45;n45"><a xlink:href="#thm:separation" xlink:title="Theorem 3.10: The velocities of two anchors (proved)">
+<ellipse fill="#c8e9ae" stroke="#60953b" cx="521.75" cy="-1854.67" rx="91.28" ry="37.93"/>
+<text text-anchor="middle" x="521.75" y="-1864.82" font-family="Times,serif" font-size="13.00">Thm 3.10</text>
+<text text-anchor="middle" x="521.75" y="-1849.82" font-family="Times,serif" font-size="13.00">The velocities of two</text>
+<text text-anchor="middle" x="521.75" y="-1834.82" font-family="Times,serif" font-size="13.00">anchors</text>
+</a>
+</g>
+</g>
+<g id="statements&#45;n46" class="node bp&#45;node st&#45;proved">
+<g id="a_statements&#45;n46"><a xlink:href="#thm:outsider" xlink:title="Theorem 3.11: Outsider test (proved)">
+<ellipse fill="#c8e9ae" stroke="#60953b" cx="541.75" cy="-1742.81" rx="59.46" ry="27.32"/>
+<text text-anchor="middle" x="541.75" y="-1745.46" font-family="Times,serif" font-size="13.00">Thm 3.11</text>
+<text text-anchor="middle" x="541.75" y="-1730.46" font-family="Times,serif" font-size="13.00">Outsider test</text>
+</a>
+</g>
+</g>
+<g id="statements&#45;n49" class="node bp&#45;node st&#45;proved">
+<g id="a_statements&#45;n49"><a xlink:href="#lem:reflect" xlink:title="Lemma 3.13: Reflections make the walks compatible (proved)">
+<ellipse fill="#c8e9ae" stroke="#60953b" cx="90.75" cy="-1316.59" rx="90.75" ry="37.93"/>
+<text text-anchor="middle" x="90.75" y="-1326.74" font-family="Times,serif" font-size="13.00">Lem 3.13</text>
+<text text-anchor="middle" x="90.75" y="-1311.74" font-family="Times,serif" font-size="13.00">Reflections make the</text>
+<text text-anchor="middle" x="90.75" y="-1296.74" font-family="Times,serif" font-size="13.00">walks compatible</text>
+</a>
+</g>
+</g>
+<g id="statements&#45;n50" class="node bp&#45;node st&#45;proved">
+<g id="a_statements&#45;n50"><a xlink:href="#lem:sparse" xlink:title="Lemma 3.14: Sparse sets of rigid anchors (proved)">
+<ellipse fill="#c8e9ae" stroke="#60953b" cx="198.75" cy="-2078.39" rx="83.33" ry="37.93"/>
+<text text-anchor="middle" x="198.75" y="-2088.54" font-family="Times,serif" font-size="13.00">Lem 3.14</text>
+<text text-anchor="middle" x="198.75" y="-2073.54" font-family="Times,serif" font-size="13.00">Sparse sets of rigid</text>
+<text text-anchor="middle" x="198.75" y="-2058.54" font-family="Times,serif" font-size="13.00">anchors</text>
+</a>
+</g>
+</g>
+<g id="statements&#45;n52" class="node bp&#45;node st&#45;proved">
+<g id="a_statements&#45;n52"><a xlink:href="#lem:remove-isolate" xlink:title="Lemma 3.15: Removal of an isolate (proved)">
+<ellipse fill="#c8e9ae" stroke="#60953b" cx="372.75" cy="-1742.81" rx="93.4" ry="27.32"/>
+<text text-anchor="middle" x="372.75" y="-1745.46" font-family="Times,serif" font-size="13.00">Lem 3.15</text>
+<text text-anchor="middle" x="372.75" y="-1730.46" font-family="Times,serif" font-size="13.00">Removal of an isolate</text>
+</a>
+</g>
+</g>
+<g id="statements&#45;n53" class="node bp&#45;node st&#45;proved">
+<g id="a_statements&#45;n53"><a xlink:href="#lem:remove-path" xlink:title="Lemma 3.16: Removal of a path component (proved)">
+<ellipse fill="#c8e9ae" stroke="#60953b" cx="313.75" cy="-1630.95" rx="80.14" ry="37.93"/>
+<text text-anchor="middle" x="313.75" y="-1641.1" font-family="Times,serif" font-size="13.00">Lem 3.16</text>
+<text text-anchor="middle" x="313.75" y="-1626.1" font-family="Times,serif" font-size="13.00">Removal of a path</text>
+<text text-anchor="middle" x="313.75" y="-1611.1" font-family="Times,serif" font-size="13.00">component</text>
+</a>
+</g>
+</g>
+<g id="statements&#45;n54" class="node bp&#45;node st&#45;proved">
+<g id="a_statements&#45;n54"><a xlink:href="#thm:locality" xlink:title="Theorem 3.17: Locality (proved)">
+<ellipse fill="#c8e9ae" stroke="#60953b" cx="421.75" cy="-1529.7" rx="47.26" ry="27.32"/>
+<text text-anchor="middle" x="421.75" y="-1532.35" font-family="Times,serif" font-size="13.00">Thm 3.17</text>
+<text text-anchor="middle" x="421.75" y="-1517.35" font-family="Times,serif" font-size="13.00">Locality</text>
+</a>
+</g>
+</g>
+<g id="statements&#45;n55" class="node bp&#45;node st&#45;proved">
+<g id="a_statements&#45;n55"><a xlink:href="#thm:chart" xlink:title="Theorem 3.18: Summary: the chart at the collapsed configuration (proved)">
+<ellipse fill="#c8e9ae" stroke="#60953b" cx="541.75" cy="-1428.45" rx="93.93" ry="37.93"/>
+<text text-anchor="middle" x="541.75" y="-1438.6" font-family="Times,serif" font-size="13.00">Thm 3.18</text>
+<text text-anchor="middle" x="541.75" y="-1423.6" font-family="Times,serif" font-size="13.00">Summary: the chart at</text>
+<text text-anchor="middle" x="541.75" y="-1408.6" font-family="Times,serif" font-size="13.00">the collapsed…</text>
+</a>
+</g>
+</g>
+<g id="statements&#45;n57" class="node bp&#45;node st&#45;proved">
+<g id="a_statements&#45;n57"><a xlink:href="#pk:lem-exchange" xlink:title="Lemma 4.1: Minimality of A (proved)">
+<ellipse fill="#c8e9ae" stroke="#60953b" cx="725.75" cy="-2291.5" rx="71.66" ry="27.32"/>
+<text text-anchor="middle" x="725.75" y="-2294.15" font-family="Times,serif" font-size="13.00">Lem 4.1</text>
+<text text-anchor="middle" x="725.75" y="-2279.15" font-family="Times,serif" font-size="13.00">Minimality of A</text>
+</a>
+</g>
+</g>
+<g id="statements&#45;n59" class="node bp&#45;node st&#45;proved">
+<g id="a_statements&#45;n59"><a xlink:href="#pk:thm-exchange" xlink:title="Theorem 4.2: Removing the terminal packets (proved)">
+<ellipse fill="#c8e9ae" stroke="#60953b" cx="714.75" cy="-1966.53" rx="97.64" ry="37.93"/>
+<text text-anchor="middle" x="714.75" y="-1976.68" font-family="Times,serif" font-size="13.00">Thm 4.2</text>
+<text text-anchor="middle" x="714.75" y="-1961.68" font-family="Times,serif" font-size="13.00">Removing the terminal</text>
+<text text-anchor="middle" x="714.75" y="-1946.68" font-family="Times,serif" font-size="13.00">packets</text>
+</a>
+</g>
+</g>
+<g id="statements&#45;n61" class="node bp&#45;node st&#45;proved">
+<g id="a_statements&#45;n61"><a xlink:href="#pk:lem-third" xlink:title="Lemma 4.3: The two kinds of third anchors (proved)">
+<ellipse fill="#c8e9ae" stroke="#60953b" cx="783.75" cy="-1854.67" rx="95.52" ry="37.93"/>
+<text text-anchor="middle" x="783.75" y="-1864.82" font-family="Times,serif" font-size="13.00">Lem 4.3</text>
+<text text-anchor="middle" x="783.75" y="-1849.82" font-family="Times,serif" font-size="13.00">The two kinds of third</text>
+<text text-anchor="middle" x="783.75" y="-1834.82" font-family="Times,serif" font-size="13.00">anchors</text>
+</a>
+</g>
+</g>
+<g id="statements&#45;n63" class="node bp&#45;node st&#45;proved">
+<g id="a_statements&#45;n63"><a xlink:href="#pk:prop-structure" xlink:title="Proposition 4.4: The structure around the isolate packets (proved)">
+<ellipse fill="#c8e9ae" stroke="#60953b" cx="1100.75" cy="-1742.81" rx="104.01" ry="37.93"/>
+<text text-anchor="middle" x="1100.75" y="-1752.96" font-family="Times,serif" font-size="13.00">Prop 4.4</text>
+<text text-anchor="middle" x="1100.75" y="-1737.96" font-family="Times,serif" font-size="13.00">The structure around the</text>
+<text text-anchor="middle" x="1100.75" y="-1722.96" font-family="Times,serif" font-size="13.00">isolate packets</text>
+</a>
+</g>
+</g>
+<g id="statements&#45;n67" class="node bp&#45;node st&#45;proved">
+<g id="a_statements&#45;n67"><a xlink:href="#tl:lem-flex" xlink:title="Lemma 5.2: Flexes of the two&#45;level configuration (proved)">
+<ellipse fill="#c8e9ae" stroke="#60953b" cx="1229.75" cy="-1630.95" rx="98.17" ry="37.93"/>
+<text text-anchor="middle" x="1229.75" y="-1641.1" font-family="Times,serif" font-size="13.00">Lem 5.2</text>
+<text text-anchor="middle" x="1229.75" y="-1626.1" font-family="Times,serif" font-size="13.00">Flexes of the two&#45;level</text>
+<text text-anchor="middle" x="1229.75" y="-1611.1" font-family="Times,serif" font-size="13.00">configuration</text>
+</a>
+</g>
+</g>
+<g id="statements&#45;n69" class="node bp&#45;node st&#45;proved">
+<g id="a_statements&#45;n69"><a xlink:href="#tl:lem-onto" xlink:title="Lemma 5.3: The radial velocities of the packet sites are independent (proved)">
+<ellipse fill="#c8e9ae" stroke="#60953b" cx="783.75" cy="-1630.95" rx="98.71" ry="37.93"/>
+<text text-anchor="middle" x="783.75" y="-1641.1" font-family="Times,serif" font-size="13.00">Lem 5.3</text>
+<text text-anchor="middle" x="783.75" y="-1626.1" font-family="Times,serif" font-size="13.00">The radial velocities of</text>
+<text text-anchor="middle" x="783.75" y="-1611.1" font-family="Times,serif" font-size="13.00">the packet sites are…</text>
+</a>
+</g>
+</g>
+<g id="statements&#45;n70" class="node bp&#45;node st&#45;proved">
+<g id="a_statements&#45;n70"><a xlink:href="#tl:lem-span" xlink:title="Lemma 5.4: The spaces HC span everything as the shape varies (proved)">
+<ellipse fill="#c8e9ae" stroke="#60953b" cx="1006.75" cy="-1630.95" rx="108.78" ry="37.93"/>
+<text text-anchor="middle" x="1006.75" y="-1641.1" font-family="Times,serif" font-size="13.00">Lem 5.4</text>
+<text text-anchor="middle" x="1006.75" y="-1626.1" font-family="Times,serif" font-size="13.00">The spaces HC span</text>
+<text text-anchor="middle" x="1006.75" y="-1611.1" font-family="Times,serif" font-size="13.00">everything as the shape…</text>
+</a>
+</g>
+</g>
+<g id="statements&#45;n71" class="node bp&#45;node st&#45;proved">
+<g id="a_statements&#45;n71"><a xlink:href="#tl:prop-transfer" xlink:title="Proposition 5.5: Transfer (proved)">
+<ellipse fill="#c8e9ae" stroke="#60953b" cx="783.75" cy="-1529.7" rx="43.02" ry="27.32"/>
+<text text-anchor="middle" x="783.75" y="-1532.35" font-family="Times,serif" font-size="13.00">Prop 5.5</text>
+<text text-anchor="middle" x="783.75" y="-1517.35" font-family="Times,serif" font-size="13.00">Transfer</text>
+</a>
+</g>
+</g>
+<g id="statements&#45;n72" class="node bp&#45;node st&#45;proved">
+<g id="a_statements&#45;n72"><a xlink:href="#tl:lem-near" xlink:title="Lemma 5.6: Pairs at distance 0 or 1 in the two&#45;level configuration (proved)">
+<ellipse fill="#c8e9ae" stroke="#60953b" cx="1440.75" cy="-1630.95" rx="96.58" ry="37.93"/>
+<text text-anchor="middle" x="1440.75" y="-1641.1" font-family="Times,serif" font-size="13.00">Lem 5.6</text>
+<text text-anchor="middle" x="1440.75" y="-1626.1" font-family="Times,serif" font-size="13.00">Pairs at distance 0 or 1</text>
+<text text-anchor="middle" x="1440.75" y="-1611.1" font-family="Times,serif" font-size="13.00">in the two&#45;level…</text>
+</a>
+</g>
+</g>
+<g id="statements&#45;n73" class="node bp&#45;node st&#45;proved">
+<g id="a_statements&#45;n73"><a xlink:href="#tl:lem-forms" xlink:title="Lemma 5.7: First&#45;order forms at a packet (proved)">
+<ellipse fill="#c8e9ae" stroke="#60953b" cx="742.75" cy="-1428.45" rx="91.28" ry="37.93"/>
+<text text-anchor="middle" x="742.75" y="-1438.6" font-family="Times,serif" font-size="13.00">Lem 5.7</text>
+<text text-anchor="middle" x="742.75" y="-1423.6" font-family="Times,serif" font-size="13.00">First&#45;order forms at a</text>
+<text text-anchor="middle" x="742.75" y="-1408.6" font-family="Times,serif" font-size="13.00">packet</text>
+</a>
+</g>
+</g>
+<g id="statements&#45;n74" class="node bp&#45;node st&#45;proved">
+<g id="a_statements&#45;n74"><a xlink:href="#thm:chart-two-level" xlink:title="Theorem 5.8: The chart at the two&#45;level configuration (proved)">
+<ellipse fill="#c8e9ae" stroke="#60953b" cx="653.75" cy="-1316.59" rx="89.69" ry="37.93"/>
+<text text-anchor="middle" x="653.75" y="-1326.74" font-family="Times,serif" font-size="13.00">Thm 5.8</text>
+<text text-anchor="middle" x="653.75" y="-1311.74" font-family="Times,serif" font-size="13.00">The chart at the two&#45;</text>
+<text text-anchor="middle" x="653.75" y="-1296.74" font-family="Times,serif" font-size="13.00">level configuration</text>
+</a>
+</g>
+</g>
+<g id="statements&#45;n80" class="node bp&#45;node st&#45;proved">
+<g id="a_statements&#45;n80"><a xlink:href="#lem:span-criterion" xlink:title="Lemma 6.2: Loads in the span of the terminal rows (proved)">
+<ellipse fill="#c8e9ae" stroke="#60953b" cx="216.75" cy="-1204.73" rx="101.36" ry="37.93"/>
+<text text-anchor="middle" x="216.75" y="-1214.88" font-family="Times,serif" font-size="13.00">Lem 6.2</text>
+<text text-anchor="middle" x="216.75" y="-1199.88" font-family="Times,serif" font-size="13.00">Loads in the span of the</text>
+<text text-anchor="middle" x="216.75" y="-1184.88" font-family="Times,serif" font-size="13.00">terminal rows</text>
+</a>
+</g>
+</g>
+<g id="statements&#45;n82" class="node bp&#45;node st&#45;proved">
+<g id="a_statements&#45;n82"><a xlink:href="#lem:first-order-forms" xlink:title="Lemma 6.3: First&#45;order forms of a pair (proved)">
+<ellipse fill="#c8e9ae" stroke="#60953b" cx="862.75" cy="-1204.73" rx="92.34" ry="37.93"/>
+<text text-anchor="middle" x="862.75" y="-1214.88" font-family="Times,serif" font-size="13.00">Lem 6.3</text>
+<text text-anchor="middle" x="862.75" y="-1199.88" font-family="Times,serif" font-size="13.00">First&#45;order forms of a</text>
+<text text-anchor="middle" x="862.75" y="-1184.88" font-family="Times,serif" font-size="13.00">pair</text>
+</a>
+</g>
+</g>
+<g id="statements&#45;n84" class="node bp&#45;node st&#45;proved">
+<g id="a_statements&#45;n84"><a xlink:href="#lem:pair-list" xlink:title="Lemma 6.4: The coincident and unit pairs of the dense walk (proved)">
+<ellipse fill="#c8e9ae" stroke="#60953b" cx="653.75" cy="-1204.73" rx="100.83" ry="37.93"/>
+<text text-anchor="middle" x="653.75" y="-1214.88" font-family="Times,serif" font-size="13.00">Lem 6.4</text>
+<text text-anchor="middle" x="653.75" y="-1199.88" font-family="Times,serif" font-size="13.00">The coincident and unit</text>
+<text text-anchor="middle" x="653.75" y="-1184.88" font-family="Times,serif" font-size="13.00">pairs of the dense walk</text>
+</a>
+</g>
+</g>
+<g id="statements&#45;n87" class="node bp&#45;node st&#45;proved">
+<g id="a_statements&#45;n87"><a xlink:href="#lem:second-order-functional" xlink:title="Lemma 6.6: Second derivative of a linear functional (proved)">
+<ellipse fill="#c8e9ae" stroke="#60953b" cx="1066.75" cy="-1204.73" rx="96.05" ry="37.93"/>
+<text text-anchor="middle" x="1066.75" y="-1214.88" font-family="Times,serif" font-size="13.00">Lem 6.6</text>
+<text text-anchor="middle" x="1066.75" y="-1199.88" font-family="Times,serif" font-size="13.00">Second derivative of a</text>
+<text text-anchor="middle" x="1066.75" y="-1184.88" font-family="Times,serif" font-size="13.00">linear functional</text>
+</a>
+</g>
+</g>
+<g id="statements&#45;n88" class="node bp&#45;node st&#45;proved">
+<g id="a_statements&#45;n88"><a xlink:href="#prop:second-order-form" xlink:title="Proposition 6.7: The second&#45;order form Φij (proved)">
+<ellipse fill="#c8e9ae" stroke="#60953b" cx="865.75" cy="-1092.87" rx="98.17" ry="37.93"/>
+<text text-anchor="middle" x="865.75" y="-1103.02" font-family="Times,serif" font-size="13.00">Prop 6.7</text>
+<text text-anchor="middle" x="865.75" y="-1088.02" font-family="Times,serif" font-size="13.00">The second&#45;order form</text>
+<text text-anchor="middle" x="865.75" y="-1073.02" font-family="Times,serif" font-size="13.00">Φij</text>
+</a>
+</g>
+</g>
+<g id="statements&#45;n90" class="node bp&#45;node st&#45;proved">
+<g id="a_statements&#45;n90"><a xlink:href="#lem:one-anchor" xlink:title="Lemma 6.8: Moving one anchor (proved)">
+<ellipse fill="#c8e9ae" stroke="#60953b" cx="865.75" cy="-981.02" rx="84.92" ry="27.32"/>
+<text text-anchor="middle" x="865.75" y="-983.67" font-family="Times,serif" font-size="13.00">Lem 6.8</text>
+<text text-anchor="middle" x="865.75" y="-968.67" font-family="Times,serif" font-size="13.00">Moving one anchor</text>
+</a>
+</g>
+</g>
+<g id="statements&#45;n91" class="node bp&#45;node st&#45;proved">
+<g id="a_statements&#45;n91"><a xlink:href="#lem:same-anchor-coincident" xlink:title="Lemma 6.9: Coincident pairs with one anchor at both ends (proved)">
+<ellipse fill="#c8e9ae" stroke="#60953b" cx="1027.75" cy="-554.79" rx="100.83" ry="37.93"/>
+<text text-anchor="middle" x="1027.75" y="-564.94" font-family="Times,serif" font-size="13.00">Lem 6.9</text>
+<text text-anchor="middle" x="1027.75" y="-549.94" font-family="Times,serif" font-size="13.00">Coincident pairs with</text>
+<text text-anchor="middle" x="1027.75" y="-534.94" font-family="Times,serif" font-size="13.00">one anchor at both ends</text>
+</a>
+</g>
+</g>
+<g id="statements&#45;n93" class="node bp&#45;node st&#45;proved">
+<g id="a_statements&#45;n93"><a xlink:href="#lem:two-anchors" xlink:title="Lemma 6.10: Moving two anchors (proved)">
+<ellipse fill="#c8e9ae" stroke="#60953b" cx="852.75" cy="-879.76" rx="89.16" ry="27.32"/>
+<text text-anchor="middle" x="852.75" y="-882.41" font-family="Times,serif" font-size="13.00">Lem 6.10</text>
+<text text-anchor="middle" x="852.75" y="-867.41" font-family="Times,serif" font-size="13.00">Moving two anchors</text>
+</a>
+</g>
+</g>
+<g id="statements&#45;n94" class="node bp&#45;node st&#45;proved">
+<g id="a_statements&#45;n94"><a xlink:href="#ds:main" xlink:title="Theorem 7.1: All pairs at a path component are separated (proved)">
+<ellipse fill="#c8e9ae" stroke="#60953b" cx="916.75" cy="-442.94" rx="105.07" ry="37.93"/>
+<text text-anchor="middle" x="916.75" y="-453.09" font-family="Times,serif" font-size="13.00">Thm 7.1</text>
+<text text-anchor="middle" x="916.75" y="-438.09" font-family="Times,serif" font-size="13.00">All pairs at a path</text>
+<text text-anchor="middle" x="916.75" y="-423.09" font-family="Times,serif" font-size="13.00">component are separated</text>
+</a>
+</g>
+</g>
+<g id="statements&#45;n96" class="node bp&#45;node st&#45;proved">
+<g id="a_statements&#45;n96"><a xlink:href="#ds:radial" xlink:title="Lemma 7.2: Radial loads in the span of the terminal rows (proved)">
+<ellipse fill="#c8e9ae" stroke="#60953b" cx="435.75" cy="-1204.73" rx="101.36" ry="37.93"/>
+<text text-anchor="middle" x="435.75" y="-1214.88" font-family="Times,serif" font-size="13.00">Lem 7.2</text>
+<text text-anchor="middle" x="435.75" y="-1199.88" font-family="Times,serif" font-size="13.00">Radial loads in the span</text>
+<text text-anchor="middle" x="435.75" y="-1184.88" font-family="Times,serif" font-size="13.00">of the terminal rows</text>
+</a>
+</g>
+</g>
+<g id="statements&#45;n98" class="node bp&#45;node st&#45;proved">
+<g id="a_statements&#45;n98"><a xlink:href="#ds:opposite-form" xlink:title="Lemma 7.3: The second&#45;order form of an opposite pair (proved)">
+<ellipse fill="#c8e9ae" stroke="#60953b" cx="834.75" cy="-778.51" rx="108.25" ry="37.93"/>
+<text text-anchor="middle" x="834.75" y="-788.66" font-family="Times,serif" font-size="13.00">Lem 7.3</text>
+<text text-anchor="middle" x="834.75" y="-773.66" font-family="Times,serif" font-size="13.00">The second&#45;order form of</text>
+<text text-anchor="middle" x="834.75" y="-758.66" font-family="Times,serif" font-size="13.00">an opposite pair</text>
+</a>
+</g>
+</g>
+<g id="statements&#45;n100" class="node bp&#45;node st&#45;proved">
+<g id="a_statements&#45;n100"><a xlink:href="#ds:foreign" xlink:title="Proposition 7.4: Degenerate pairs with a participating position that is not own (proved)">
+<ellipse fill="#c8e9ae" stroke="#60953b" cx="815.75" cy="-666.65" rx="101.36" ry="37.93"/>
+<text text-anchor="middle" x="815.75" y="-676.8" font-family="Times,serif" font-size="13.00">Prop 7.4</text>
+<text text-anchor="middle" x="815.75" y="-661.8" font-family="Times,serif" font-size="13.00">Degenerate pairs with a</text>
+<text text-anchor="middle" x="815.75" y="-646.8" font-family="Times,serif" font-size="13.00">participating position…</text>
+</a>
+</g>
+</g>
+<g id="statements&#45;n102" class="node bp&#45;node st&#45;proved">
+<g id="a_statements&#45;n102"><a xlink:href="#ds:six" xlink:title="Lemma 7.5: Degenerate pairs all of whose participating positions are own (proved)">
+<ellipse fill="#c8e9ae" stroke="#60953b" cx="504.75" cy="-1092.87" rx="97.11" ry="37.93"/>
+<text text-anchor="middle" x="504.75" y="-1103.02" font-family="Times,serif" font-size="13.00">Lem 7.5</text>
+<text text-anchor="middle" x="504.75" y="-1088.02" font-family="Times,serif" font-size="13.00">Degenerate pairs all of</text>
+<text text-anchor="middle" x="504.75" y="-1073.02" font-family="Times,serif" font-size="13.00">whose participating…</text>
+</a>
+</g>
+</g>
+<g id="statements&#45;n103" class="node bp&#45;node st&#45;proved">
+<g id="a_statements&#45;n103"><a xlink:href="#ds:own" xlink:title="Proposition 7.6: The form Φij when all participating positions are own (proved)">
+<ellipse fill="#c8e9ae" stroke="#60953b" cx="659.75" cy="-981.02" rx="105.07" ry="37.93"/>
+<text text-anchor="middle" x="659.75" y="-991.17" font-family="Times,serif" font-size="13.00">Prop 7.6</text>
+<text text-anchor="middle" x="659.75" y="-976.17" font-family="Times,serif" font-size="13.00">The form Φij when all</text>
+<text text-anchor="middle" x="659.75" y="-961.17" font-family="Times,serif" font-size="13.00">participating positions…</text>
+</a>
+</g>
+</g>
+<g id="statements&#45;n104" class="node bp&#45;node st&#45;proved">
+<g id="a_statements&#45;n104"><a xlink:href="#ds:opposite" xlink:title="Lemma 7.7: A site against the anchors of an opposite terminal (proved)">
+<ellipse fill="#c8e9ae" stroke="#60953b" cx="805.75" cy="-554.79" rx="105.6" ry="37.93"/>
+<text text-anchor="middle" x="805.75" y="-564.94" font-family="Times,serif" font-size="13.00">Lem 7.7</text>
+<text text-anchor="middle" x="805.75" y="-549.94" font-family="Times,serif" font-size="13.00">A site against the</text>
+<text text-anchor="middle" x="805.75" y="-534.94" font-family="Times,serif" font-size="13.00">anchors of an opposite…</text>
+</a>
+</g>
+</g>
+<g id="statements&#45;n105" class="node bp&#45;node st&#45;proved">
+<g id="a_statements&#45;n105"><a xlink:href="#thm:cubic" xlink:title="Theorem 8.1: The general case (proved)">
+<ellipse fill="#c8e9ae" stroke="#60953b" stroke-dasharray="5,2" cx="916.75" cy="-331.08" rx="74.84" ry="27.32"/>
+<text text-anchor="middle" x="916.75" y="-333.73" font-family="Times,serif" font-size="13.00">Thm 8.1</text>
+<text text-anchor="middle" x="916.75" y="-318.73" font-family="Times,serif" font-size="13.00">The general case</text>
+</a>
+</g>
+</g>
+<g id="statements&#45;n107" class="node bp&#45;node st&#45;proved">
+<g id="a_statements&#45;n107"><a xlink:href="#exc:petersen" xlink:title="Proposition 9.1: The Petersen graph (proved)">
+<ellipse fill="#c8e9ae" stroke="#60953b" cx="1091.75" cy="-331.08" rx="84.39" ry="27.32"/>
+<text text-anchor="middle" x="1091.75" y="-333.73" font-family="Times,serif" font-size="13.00">Prop 9.1</text>
+<text text-anchor="middle" x="1091.75" y="-318.73" font-family="Times,serif" font-size="13.00">The Petersen graph</text>
+</a>
+</g>
+</g>
+<g id="statements&#45;n109" class="node bp&#45;node st&#45;proved">
+<g id="a_statements&#45;n109"><a xlink:href="#exc:heawood" xlink:title="Proposition 9.2: The Heawood graph (proved)">
+<ellipse fill="#c8e9ae" stroke="#60953b" cx="1280.75" cy="-331.08" rx="88.63" ry="27.32"/>
+<text text-anchor="middle" x="1280.75" y="-333.73" font-family="Times,serif" font-size="13.00">Prop 9.2</text>
+<text text-anchor="middle" x="1280.75" y="-318.73" font-family="Times,serif" font-size="13.00">The Heawood graph</text>
+</a>
+</g>
+</g>
+<g id="statements&#45;n112" class="node bp&#45;node st&#45;proved">
+<g id="a_statements&#45;n112"><a xlink:href="#prop:packet-example" xlink:title="Proposition 10.3: A minimum set with an isolate packet (proved)">
+<ellipse fill="#c8e9ae" stroke="#60953b" cx="249.75" cy="-1966.53" rx="98.17" ry="37.93"/>
+<text text-anchor="middle" x="249.75" y="-1976.68" font-family="Times,serif" font-size="13.00">Prop 10.3</text>
+<text text-anchor="middle" x="249.75" y="-1961.68" font-family="Times,serif" font-size="13.00">A minimum set with an</text>
+<text text-anchor="middle" x="249.75" y="-1946.68" font-family="Times,serif" font-size="13.00">isolate packet</text>
+</a>
+</g>
+</g>
+</g>
+</svg>
