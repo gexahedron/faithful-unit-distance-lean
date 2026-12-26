@@ -11,7 +11,7 @@ public import Mathlib.Tactic.Linarith
 
 In an acyclic graph, an antisymmetric function on the darts has a potential on the component of
 any root: summing along the unique path from the root. This is used to integrate the equations
-(3.4) along the path components of `G - A` (Lemma 3.5).
+(6) along the path components of `G - A` (Lemma 3.5).
 -/
 
 namespace FaithfulUnitDistance

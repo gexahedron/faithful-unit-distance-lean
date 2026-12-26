@@ -5,7 +5,7 @@ public import FaithfulUnitDistance.Anchors.Exchange
 @[expose] public section
 
 /-!
-# The structure of a packet (Lemma 3.10 of the paper)
+# The structure of a packet (Lemma 3.9 of the paper)
 
 We follow the proof of the paper. First no anchor of a packet `Q` is a relay: otherwise
 propagation (Lemma 3.4) from that relay with all incidences active stays inside `Q` and has no
@@ -166,7 +166,7 @@ theorem not_isolate_and_terminal (hG : IsCubicGirthFive G) (hA : IsMinimumSet G 
 
 end IsPacket
 
-/-- **Lemma 3.10.** Either the six sites of a packet are isolates, or they are terminals and
+/-- **Lemma 3.9.** Either the six sites of a packet are isolates, or they are terminals and
 `t_ab`, `t_cd` are mates whenever `Q = {a, b, c, d}`. -/
 theorem IsPacket.structure (hG : IsCubicGirthFive G) (hA : IsMinimumSet G A) {Q : Finset V}
     (hQ : IsPacket G A Q) :

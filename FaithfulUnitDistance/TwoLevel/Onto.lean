@@ -176,7 +176,7 @@ theorem IsActive.mem_Acirc (hG : IsCubicGirthFive G) (hA : IsMinimumSet G A) {a 
   · exact mem_Acirc_of_mem_N hG (Tcirc.not_isPacketSite ht) hat
   · exact third_mem_Acirc' hG hA hs
 
-/-- **(3.8) for Lemma 5.3.** At an active anchor all three incidences are active: every
+/-- **(9) for Lemma 5.3.** At an active anchor all three incidences are active: every
 neighbour is an element of `T°` that is active at it, or the packet site whose third anchor it
 is, with `γ ≠ 0`. -/
 theorem OntoDep.tri (hG : IsCubicGirthFive G) (hA : IsMinimumSet G A) (h : OntoDep W x c γ)

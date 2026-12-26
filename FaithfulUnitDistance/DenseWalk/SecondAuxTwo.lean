@@ -27,8 +27,8 @@ The paper writes the mixed part as `-(4/3) c Re(v̄ v'(𝓛 - i√3 𝒦) + v v'
 `sumA` and `sumB`, elements of `ℤ[ω]`. Their value depends only on, for each `h`, the number
 `k_h` of elements of `O` below `s_h` and on whether `s_h` is adjacent to the element of `O` just
 below or just above it (`local_state`). The finitely many cases are checked by evaluation in the
-kernel (`check_all`, `decide +kernel`, Eisenstein integers encoded as pairs of integers, no
-`native_decide`), and transported to `ℂ` by the evaluation map `ev`. This replaces the paper's
+kernel (`check_all`, `decide +kernel`, Eisenstein integers encoded as pairs of integers),
+and transported to `ℂ` by the evaluation map `ev`. This replaces the paper's
 computation with `e(I)`, `e(I')` and with sixth roots of unity; the check needs only the
 consistency of adjacency (two different `s_h` are not adjacent to the same element of `O` on the
 same side).

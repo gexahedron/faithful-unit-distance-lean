@@ -12,8 +12,8 @@ public import Mathlib.LinearAlgebra.Dimension.Constructions
 /-!
 # Dependences (Section 3.3 of the paper)
 
-The two bullet points after (3.6): a load vanishes on `K(T')` iff it is the load of a family of
-coefficients satisfying the first condition of (3.6); the rows of `T'` are independent iff the only
+The two bullet points after (8): a load vanishes on `K(T')` iff it is the load of a family of
+coefficients satisfying the first condition of (8); the rows of `T'` are independent iff the only
 dependence is zero. The second is our definition `RowsIndep`; we relate it to dimensions.
 
 Both facts are finite-dimensional linear algebra. `K(T')` is cut out by finitely many linear forms
@@ -463,7 +463,7 @@ theorem rowsIndep_iff_linearIndependent (u : V → ℂ) (T' : Finset V)
           linarith
         rw [this]; ring
       rw [Finset.sum_congr rfl this]
-      -- swap the sums and use the second condition of (3.6)
+      -- swap the sums and use the second condition of (8)
       have hswap : ∑ t ∈ T', ∑ a ∈ N G A t, c t a * ⟪u t, U a⟫_ℝ =
           ∑ a ∈ A, ∑ t ∈ T'.filter (fun t => a ∈ N G A t), c t a * ⟪u t, U a⟫_ℝ := by
         apply Finset.sum_comm'

@@ -20,7 +20,7 @@ are bundled in `IsCubicGirthFive`.
 * `N G A t` is the set of anchor neighbours of `t`.
 * `IsRigid`, `IsSource`, `IsRelay`, `IsOutgoing`, `IsEntry` as in the paper.
 * `IsPacket G A Q`: a set of four anchors, every two with a common neighbour, the six common
-  neighbours distinct (Definition 3.9).
+  neighbours distinct (Definition 3.8).
 -/
 
 namespace FaithfulUnitDistance

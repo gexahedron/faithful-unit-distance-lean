@@ -14,7 +14,7 @@ public import Mathlib.Combinatorics.SimpleGraph.DegreeSum
 /-!
 # Flexes of the collapsed configuration (Lemma 3.5 of the paper)
 
-We follow the proof of the paper. The flex equations (3.3), (3.4) are computed from the edge forms
+We follow the proof of the paper. The flex equations (5), (6) are computed from the edge forms
 at `p₀`; given `U ∈ K` the values `X_s` are determined, and the values `Y_s` are integrated along
 the path components of `G - A` (`IsAcyclic.exists_potential`). The dimension count
 `2|V| - |E| = 2|A| - ρ + c` uses `2|E| = 3|V|`, the count `4|A| = |V| + 2c` of Section 3.1 and
@@ -120,7 +120,7 @@ theorem HexWalk.edge_form (W : HexWalk G A) (φ : Phase G A) {s s' : V}
   · rw [hd, W.sigma_of_ω hu, edge_identity_ω]; ring
   · rw [hd, W.sigma_of_conj h.2.1 hu, edge_identity_conj]; ring
 
-/-- **Lemma 3.5**, equations (3.3) and (3.4): with `X_s = u_s · q_s`, `Y_s = J u_s · q_s`,
+/-- **Lemma 3.5**, equations (5) and (6): with `X_s = u_s · q_s`, `Y_s = J u_s · q_s`,
 `q` is a flex iff `X_s = u_s · U_a` for every edge `sa` and
 `X_s + X_{s'} = σ √3 (Y_s - Y_{s'})` for consecutive sites. -/
 theorem HexWalk.mem_flexSpace_iff (hG : IsCubicGirthFive G) (hA : IsAnchorSet G A)

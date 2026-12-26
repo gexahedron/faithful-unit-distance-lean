@@ -30,3 +30,4 @@ open FaithfulUnitDistance
 -- Section 10: isolate packets occur.
 #print axioms Examples.packet_example
 #print axioms Examples.marker_example
+#print axioms Audit.faithful_unitDistEmbedding

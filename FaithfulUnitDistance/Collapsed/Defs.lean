@@ -20,14 +20,14 @@ The plane is `ℂ`; `J` is multiplication by `I` and the rotation by `60°` is m
   components: `Phase G A` is `ℝ`-valued on the components of `G - A`, and `W.dir φ s` is the
   rotated direction. Isolates are components too, so their directions are `exp(iφ) * u s`.
 * `W.Nonparallel`: the two terminals of each path component have non-parallel directions
-  (condition (3.2)).
+  (condition (4)).
 * `W.p0 φ`: the collapsed configuration — anchors at `0`, the site `s` at `W.dir φ s`.
 * `Kspace G A u T'`: the space `K(T')` of anchor velocities `U` (functions `V → ℂ` vanishing at the
   sites) with `u_t · (U_a - U_b) = 0` for `t ∈ T'`, `a, b ∈ N_t`.
 * `pairing A W U = Σ_{a ∈ A} W_a · U_a`, `VanishesOn A W K`.
 * `IsDep`, `RowsIndep`: dependences of the rows of `T'` and their independence.
 * The pair graph `Π` (`PiEdge`), the shift sign of mates (`IsPosShift`), twin diamonds and
-  compatible walks (Definition 3.13).
+  compatible walks (Definition 3.12).
 
 Deviation from the paper: the phase space is lifted from the torus to `ℝ^components`, and
 "generic" means "outside the zero set of a real-analytic function that is not identically zero"
@@ -60,7 +60,7 @@ namespace HexWalk
 variable {G A}
 variable (W : HexWalk G A)
 
-/-- Condition (3.2): mates have non-parallel directions. -/
+/-- Condition (4): mates have non-parallel directions. -/
 def Nonparallel : Prop :=
   ∀ t t', AreMates G A t t' → W.u t' ≠ W.u t ∧ W.u t' ≠ -W.u t
 
@@ -118,7 +118,7 @@ def VanishesOn (W : V → ℂ) (K : Submodule ℝ (V → ℂ)) : Prop := ∀ U �
 /-- The load `w[a]`. -/
 noncomputable def single (a : V) (w : ℂ) : V → ℂ := Pi.single a w
 
-/-- A dependence of the rows belonging to `T'` (equation (3.6)), with coefficients `c t a` for
+/-- A dependence of the rows belonging to `T'` (equation (8)), with coefficients `c t a` for
 `t ∈ T'`, `a ∈ N_t`; values off these incidences are ignored. -/
 def IsDep (u : V → ℂ) (T' : Finset V) (c : V → V → ℝ) : Prop :=
   (∀ t ∈ T', ∑ a ∈ N G A t, c t a = 0) ∧
@@ -137,7 +137,7 @@ def PiEdge (t a b : V) : Prop := IsTerminal G A t ∧ a ≠ b ∧ N G A t = {a, 
 /-- The shift from the line of `u e` to the line of `u f` is `+60°` (modulo `180°`). -/
 def IsPosShift (u : V → ℂ) (e f : V) : Prop := u f = ω * u e ∨ u f = -(ω * u e)
 
-/-- A twin diamond `{u, v, y, z}` (Definition 3.13): `e = uy`, `e' = uz`, `f`, `f'` the two
+/-- A twin diamond `{u, v, y, z}` (Definition 3.12): `e = uy`, `e' = uz`, `f`, `f'` the two
 `Π`-edges at `v` towards `y, z`, `{e, f}` and `{e', f'}` mates, `yz` an edge of `Π`, `uv` not. -/
 structure IsTwinDiamond (u v y z e e' f f' : V) : Prop where
   anchors : u ∈ A ∧ v ∈ A ∧ y ∈ A ∧ z ∈ A
@@ -153,7 +153,7 @@ namespace HexWalk
 
 variable {G A}
 
-/-- Compatible walks (Definition 3.13): condition (3.2) and opposite shifts at every twin
+/-- Compatible walks (Definition 3.12): condition (4) and opposite shifts at every twin
 diamond. -/
 def Compatible (W : HexWalk G A) : Prop :=
   W.Nonparallel ∧ ∀ u v y z e e' f f', IsTwinDiamond G A u v y z e e' f f' →

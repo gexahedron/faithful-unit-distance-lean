@@ -12,7 +12,7 @@ public import Mathlib.Combinatorics.SimpleGraph.UnitDistance.Basic
 # Statements of *Faithful unit-distance drawings of subcubic graphs of girth at least five*
 
 This file contains only definitions and the statements of the paper's results as propositions.
-They are proved in `FaithfulUnitDistance.Claims`.
+They are proved in `FaithfulUnitDistance.Main.Theorems`.
 
 All graphs are finite and simple (`SimpleGraph` on a `Fintype`). The plane is
 `EuclideanSpace ℝ (Fin 2)`.

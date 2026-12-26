@@ -10,7 +10,7 @@ public import Mathlib.Algebra.Group.Fin.Basic
 @[expose] public section
 
 /-!
-# The product identity (3.7) is not an identity in the phases
+# The product identity (10) is not an identity in the phases
 
 An abstract form of the second half of the proof of Lemma 3.6. Labels `l` have a parameter
 coordinate `π l` and a constant angle `θ l`; the direction of `l` at the parameters `x` is
@@ -19,7 +19,7 @@ labels with the same coordinate are *mates* (at most one mate per label) and the
 `δ` with `sin δ ≠ 0` and `sin 2δ ≠ 0` (for hexagon walks `δ ≡ ±60°`, `±120°`).
 
 `circF e g x = ∏ sin²(left pairs) - ∏ sin²(right pairs)` is the difference of the two sides
-of (3.7); it is analytic, and for admissible `e, g` (the combinatorial consequences of (i), (ii)
+of (10); it is analytic, and for admissible `e, g` (the combinatorial consequences of (i), (ii)
 of Lemma 3.6) it is not identically zero.
 
 Deviation from the paper. The paper's step (1) restricts to a connected component `Ξ` of the zero
@@ -44,7 +44,7 @@ variable {ι L : Type*}
 noncomputable def angSin (π : L → ι) (θ : L → ℝ) (l m : L) (x : ι → ℝ) : ℝ :=
   Real.sin (x (π m) + θ m - (x (π l) + θ l))
 
-/-- The difference of the two sides of (3.7). -/
+/-- The difference of the two sides of (10). -/
 noncomputable def circF (π : L → ι) (θ : L → ℝ) {k : ℕ} (e g : Fin (k + 3) → L)
     (x : ι → ℝ) : ℝ :=
   ∏ i, angSin π θ (e (i - 1)) (g i) x ^ 2 - ∏ i, angSin π θ (e i) (g i) x ^ 2
@@ -260,7 +260,7 @@ theorem step_pair [Fintype ι] [DecidableEq ι] (π : L → ι) (θ : L → ℝ)
 
 /-! ## The non-identity -/
 
-/-- **Lemma 3.6**, second half: for admissible labels, (3.7) is not an identity. -/
+/-- **Lemma 3.6**, second half: for admissible labels, (10) is not an identity. -/
 theorem exists_circF_ne [Fintype ι] [DecidableEq ι] [DecidableEq L] (π : L → ι) (θ : L → ℝ)
     (hmate : ∀ l a b, a ≠ l → π a = π l → b ≠ l → π b = π l → a = b)
     (hδ : ∀ l l', l ≠ l' → π l = π l' →

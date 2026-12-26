@@ -14,10 +14,10 @@ direction `u_t` of an element `t ∈ T` (`src = .inl t`); distinct labels have d
 label of the second kind has a phase of its own (`src = .inr j`, direction `exp(i ψ_j)`). The
 parameters are the phases of the components and the extra phases `ψ`.
 
-Proof. The first half (the product identity (3.7)) is the paper's computation, done with the
+Proof. The first half (the product identity (10)) is the paper's computation, done with the
 cross product `cross z w = Im(z̄ w)`: at `x_i` the relation `Σ c • dir = 0` crossed with the
 direction of `g_i` gives `c_{e_{i-1},x_i} sin(θ_{e_{i-1}} - θ_{g_i}) = ± c_{e_i,x_i} sin(θ_{e_i} - θ_{g_i})`.
-The second half, that (3.7) is not an identity, is `exists_circF_ne` in `CoreCircuit`; see the
+The second half, that (10) is not an identity, is `exists_circF_ne` in `CoreCircuit`; see the
 deviation noted there (an explicit affine subspace replaces the paper's component `Ξ` of the
 zero set). Since the labels and the circuit range over a finite set, the exceptional set is a
 finite union of proper analytic subsets (`Generic.finset_forall`).
@@ -157,7 +157,7 @@ theorem circuit (hG : IsCubicGirthFive G) (hA : IsMinimumSet G A) (W : HexWalk G
   have hne : circF coord θ es gs x ≠ 0 :=
     hx ⟨⟨k, hk⟩, es, gs⟩ (Finset.mem_filter.2 ⟨Finset.mem_univ _, hadm⟩)
   apply hne
-  -- the product identity (3.7)
+  -- the product identity (10)
   obtain ⟨E, hE⟩ : ∃ E : Λ.L → ℂ, ∀ l, E l = Complex.exp (↑(x (coord l) + θ l) * Complex.I) :=
     ⟨_, fun l => rfl⟩
   have hDE : ∀ l, Λ.dir W (fun C => x (.inl C)) (fun j => x (.inr j)) l = E l :=

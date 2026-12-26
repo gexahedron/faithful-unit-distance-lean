@@ -546,7 +546,7 @@ theorem isPetersen_or_isHeawood_of_isTerminalPacket (hG : IsCubicGirthFive G)
     sne hbQ hcQ hcQ hdQ hbc hcd (Or.inl ⟨hbc, hbd⟩) hbtbc hctbc hctcd hdtcd
   have n15 : tbd ≠ tcd :=
     sne hbQ hdQ hcQ hdQ hbd hcd (Or.inl ⟨hbc, hbd⟩) hbtbd hdtbd hctcd hdtcd
-  -- the mates (Lemma 3.10)
+  -- the mates (Lemma 3.9)
   have hmate : ∀ p ∈ Q, ∀ q ∈ Q, ∀ r ∈ Q, ∀ s ∈ Q, p ≠ q → p ≠ r → p ≠ s → q ≠ r → q ≠ s →
       r ≠ s → ∀ t t', G.Adj p t → G.Adj q t → G.Adj r t' → G.Adj s t' → AreMates G A t t' := by
     rcases hQp.structure hG hA with hiso | ⟨-, hm⟩

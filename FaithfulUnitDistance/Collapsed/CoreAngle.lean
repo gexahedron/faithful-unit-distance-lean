@@ -11,7 +11,7 @@ public import Mathlib.Analysis.SpecialFunctions.Complex.Arg
 
 The direction of a site is `exp(i (φ_C + arg u_s))`; the cross product of two unit vectors is the
 sine of the angle between them. As a consequence, the directions of the elements of `T` are
-pairwise non-parallel for generic phases: mates are never parallel by (3.3), and elements of
+pairwise non-parallel for generic phases: mates are never parallel by (4), and elements of
 different components have independent phases.
 -/
 

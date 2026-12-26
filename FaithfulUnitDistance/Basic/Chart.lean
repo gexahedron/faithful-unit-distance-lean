@@ -37,7 +37,7 @@ public import Mathlib.Data.Fintype.BigOperators
   faithful regular placements exist arbitrarily close to `p₀`.
 * Lemma 2.4 (`separated_of_first_order_unit`, `separated_of_first_order_coincident`).
 * Lemma 2.5 (`exists_multipliers`, `separated_of_second_order`).
-* Lemma 6.4 (`second_derivative_of_multipliers`).
+* Lemma 6.6 (`second_derivative_of_multipliers`).
 
 ## The Lean route
 
@@ -594,7 +594,7 @@ lemma rigidityMap_second_deriv {γ : ℝ → V → ℂ} (hγ : ContDiffAt ℝ 2 
       -‖deriv γ 0 u - deriv γ 0 v‖ ^ 2
     linarith
 
-/-- **Lemma 6.4** (second-order functional). If `ℓ = ∑ μ_e (p₀ u - p₀ v) · (q u - q v)` and `γ` is
+/-- **Lemma 6.6** (second-order functional). If `ℓ = ∑ μ_e (p₀ u - p₀ v) · (q u - q v)` and `γ` is
 a `C²` curve in `M_G` through `p₀`, then `(ℓ ∘ γ)''(0) = -∑ μ_e |γ'(0)_u - γ'(0)_v|²`. -/
 theorem second_derivative_of_multipliers {μ : G.edgeSet → ℝ} {ℓ : (V → ℂ) →ₗ[ℝ] ℝ}
     (hℓ : ∀ q, ℓ q = ∑ e, μ e * rigidityMap G p₀ q e) {γ : ℝ → V → ℂ}
@@ -635,7 +635,7 @@ theorem separated_of_second_order (hp : p₀ ∈ unitSet G) (hreg : IsRegular G 
 
 /-- Second-order test for coincident pairs: if `p₀ x = p₀ y` and a linear form `ℓ` of `q x - q y`,
 written through multipliers, has non-zero second derivative along a flex, the pair is separated.
-(Used for the coincident pairs of Proposition 6.6.) -/
+(Used for the coincident pairs of Proposition 6.7.) -/
 theorem separated_of_second_order_coincident (hp : p₀ ∈ unitSet G) (hreg : IsRegular G p₀)
     {x y : V} (hd : p₀ x = p₀ y) (w : ℂ) {μ : G.edgeSet → ℝ}
     (hμ : ∀ q, ⟪w, q x - q y⟫_ℝ = ∑ e, μ e * rigidityMap G p₀ q e)

@@ -11,7 +11,7 @@ public import Mathlib.Data.Set.Card
 
 The girth condition (`IsCubicGirthFive.not_triangle`, `common_neighbour_unique`), the counts of
 `N_t` (`card_N_add_degree`: `|N_s| + deg_{G-A} s = 3` for a site `s`, and `card_N_of_isTerminal`
-etc.), (3.1) `|N_t ∩ N_t'| ≤ 1` (`card_N_inter_le_one`), the count `4|A| = |V| + 2c`
+etc.), (3) `|N_t ∩ N_t'| ≤ 1` (`card_N_inter_le_one`), the count `4|A| = |V| + 2c`
 (`four_card_eq`), unique mates (`existsUnique_mate`) and the existence of minimum sets
 (`exists_isMinimumSet`).
 
@@ -103,7 +103,7 @@ theorem card_N_of_isInner (hG : IsCubicGirthFive G) {t : V} (ht : IsInner G A t)
   have := ht.2
   omega
 
-/-- **(3.1)** `|N_t ∩ N_{t'}| ≤ 1` for distinct `t, t'`. -/
+/-- **(3)** `|N_t ∩ N_{t'}| ≤ 1` for distinct `t, t'`. -/
 theorem card_N_inter_le_one (hG : IsCubicGirthFive G) {t t' : V} (h : t ≠ t') :
     (N G A t ∩ N G A t').card ≤ 1 := by
   rw [Finset.card_le_one]

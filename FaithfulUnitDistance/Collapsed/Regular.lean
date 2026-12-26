@@ -14,7 +14,7 @@ public import FaithfulUnitDistance.Anchors.Exchange
 The proof follows the paper. Generic phases avoid the exceptional sets of Lemma 3.6
 (`circuit`, applied to the label system whose labels are the elements of `T`) and make the
 directions of distinct elements of `T` non-parallel (`HexWalk.generic_cross_ne`). For such phases
-a non-zero dependence has, by (3.8) (`three_le_card_active`), only rigid active anchors at which
+a non-zero dependence has, by (9) (`three_le_card_active`), only rigid active anchors at which
 all three incidences are active; a full isolate contradicts Lemma 3.4 through Lemma 3.3 (c), and
 otherwise every active label is an edge label and the active labels contain a cycle
 (`exists_label_cycle`), which Lemma 3.6 excludes.
@@ -30,7 +30,7 @@ open SimpleGraph Finset
 variable {V : Type*} [Fintype V] [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj]
   {A : Finset V}
 
-/-- **(3.8), linear algebra.** If real multiples of pairwise non-parallel non-zero vectors cancel
+/-- **(9), linear algebra.** If real multiples of pairwise non-parallel non-zero vectors cancel
 and one coefficient is non-zero, then at least three coefficients are non-zero. -/
 theorem three_le_card_active {ι : Type*} [DecidableEq ι] (S : Finset ι) (d : ι → ℂ) (w : ι → ℝ)
     (hd : ∀ s ∈ S, d s ≠ 0) (hpar : ∀ s ∈ S, ∀ s' ∈ S, s ≠ s' → cross (d s) (d s') ≠ 0)
@@ -93,7 +93,7 @@ theorem rowsIndep_of_labels (hG : IsCubicGirthFive G) (hA : IsMinimumSet G A) (u
   have hNsub : ∀ t a, a ∈ N G A t → G.Adj t a ∧ a ∈ A := fun t a h => mem_N_iff.1 h
   have hdeg3 : ∀ x, (G.neighborFinset x).card = 3 := fun x => by
     rw [SimpleGraph.card_neighborFinset_eq_degree]; exact hG.cubic x
-  -- (3.8): an active anchor is rigid and all its incidences are active
+  -- (9): an active anchor is rigid and all its incidences are active
   have htri : ∀ x, (∃ t ∈ Tset G A, x ∈ N G A t ∧ c t x ≠ 0) →
       ∀ w, G.Adj x w → w ∈ Tset G A ∧ x ∈ N G A w ∧ c w x ≠ 0 := by
     rintro x ⟨t, ht, hxt, hcx⟩
