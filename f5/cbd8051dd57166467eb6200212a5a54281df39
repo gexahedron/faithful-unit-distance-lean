@@ -1,0 +1,37 @@
+FaithfulUnitDistance.lean
+  s_919c2046fadd89::t_f1be68c55fb79c 7-8
+FaithfulUnitDistance/Intro/Remarks.lean
+  s_919c2046fadd89::t_27623b34fb5500 1-288
+FaithfulUnitDistance/Main/Cubic.lean
+  s_919c2046fadd89::t_dc90889311f848 12-16,27-40
+FaithfulUnitDistance/Main/Reduction.lean
+  s_919c2046fadd89::t_e528ccfc5f3f33 1-489
+FaithfulUnitDistance/Main/Theorems.lean
+  s_919c2046fadd89::t_b8892481169113 4-5,12-19,24-36,40-49,53-56,58,60-61,63,65-66
+FaithfulUnitDistance/Packets/Common.lean
+  s_919c2046fadd89::t_1ec7dc65de52bd 1-178
+FaithfulUnitDistance/Packets/Exchange.lean
+  s_919c2046fadd89::t_df25cf27eccf2b 3-4,9-46,49-50,53-98,100-771,777-786
+FaithfulUnitDistance/Packets/Minimality.lean
+  s_919c2046fadd89::t_ef893b46ecbb6a 1-118
+FaithfulUnitDistance/Packets/Structure.lean
+  s_919c2046fadd89::t_15aba6f90e00b7 1-512
+FaithfulUnitDistance/Packets/Third.lean
+  s_919c2046fadd89::t_fece730785954f 1-412
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "f5cbd8051dd57166467eb6200212a5a54281df39",
+  "prompts": {},
+  "sessions": {
+    "s_919c2046fadd89": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "19e4d5fc-dead-4dd4-ad4a-c0daa5c9d85f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "nikolay-ulyanov <nikolay.ulyanov@deliveryhero.com>"
+    }
+  }
+}
