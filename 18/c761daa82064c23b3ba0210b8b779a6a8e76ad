@@ -1,0 +1,23 @@
+FaithfulUnitDistance/DenseWalk/OppAux.lean
+  s_7b0b3aaaab140e::t_1cac84226faefb 1-437
+FaithfulUnitDistance/DenseWalk/OppAuxModel.lean
+  s_7b0b3aaaab140e::t_0df6e14c8c1dd7 1-311
+FaithfulUnitDistance/DenseWalk/Opposite.lean
+  s_7b0b3aaaab140e::t_81756df9276b3b 3,14-36,43,108-237,242-278,285-320,326-477,485-635,644-875,881-1035,1043-1420,1431-1549,1560-1684,1711-1804,1812-1834
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "18c761daa82064c23b3ba0210b8b779a6a8e76ad",
+  "prompts": {},
+  "sessions": {
+    "s_7b0b3aaaab140e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_7b0b3aaaab140e",
+        "model": "unknown"
+      },
+      "human_author": "nikolay-ulyanov <nikolay.ulyanov@deliveryhero.com>"
+    }
+  }
+}
