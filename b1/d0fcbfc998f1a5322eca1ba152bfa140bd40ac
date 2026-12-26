@@ -1,0 +1,35 @@
+FaithfulUnitDistance/DenseWalk/Analytic.lean
+  s_1d357be6b369b1::t_b931c307b9525a 19-29,42-43,50-51
+FaithfulUnitDistance/DenseWalk/AnalyticAux.lean
+  s_1d357be6b369b1::t_340311080f3f44 1-218
+FaithfulUnitDistance/DenseWalk/Main.lean
+  s_1d357be6b369b1::t_c8a48c0d608c75 9-41,54-284,289-343,348-364,370-564,572-589
+FaithfulUnitDistance/DenseWalk/Pairs.lean
+  s_1d357be6b369b1::t_ff7a6fd031f620 4,20-33,97-186,194-227,234-236,247-265,274-323,343-346,351-379,385-388,394-406,412-430,436-451,457-475,481-492,499-516,525-566,590-595,614-639,651-682
+FaithfulUnitDistance/DenseWalk/PairsAux.lean
+  s_1d357be6b369b1::t_2addaf1a93be62 1-462
+FaithfulUnitDistance/DenseWalk/Paths.lean
+  s_1d357be6b369b1::t_96402d40365dd3 5,11-23,28,33-83,88-115
+FaithfulUnitDistance/DenseWalk/SitesAnchors.lean
+  s_1d357be6b369b1::t_d4a6676a550927 4,10-39,52-188,197-489,501-580
+FaithfulUnitDistance/DenseWalk/SpanAux.lean
+  s_1d357be6b369b1::t_34661868a157ce 1-207
+FaithfulUnitDistance/DenseWalk/SpanCriterion.lean
+  s_1d357be6b369b1::t_22a31f34a3870b 3,13-22,35-112,118-128,136-214,220-223,228-231,238-318,324,329-358,362-391,397-407,413-423,430-438
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "b1d0fcbfc998f1a5322eca1ba152bfa140bd40ac",
+  "prompts": {},
+  "sessions": {
+    "s_1d357be6b369b1": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2b142-7c4a-72e2-8707-313754c77fa1",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "nikolay-ulyanov <nikolay.ulyanov@deliveryhero.com>"
+    }
+  }
+}
