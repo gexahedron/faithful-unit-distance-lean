@@ -1,0 +1,65 @@
+FaithfulUnitDistance/Statement.lean
+  s_919c2046fadd89::t_ae2c20ef2c0615 1-88
+  s_919c2046fadd89::t_c5d2896a605b0f 89-130
+FaithfulUnitDistance/Basic/Flex.lean
+  s_919c2046fadd89::t_eac0567e30c575 1-86
+  s_919c2046fadd89::t_bfd62fb0f91210 87-93
+FaithfulUnitDistance/Basic/Chart.lean
+  s_919c2046fadd89::t_5ea186e671c903 1-123
+FaithfulUnitDistance/Anchors/Defs.lean
+  s_919c2046fadd89::t_bc76c6baf39dd6 1-127
+.gitignore
+  s_919c2046fadd89::t_cb39cd86e2ed28 1-7
+FaithfulUnitDistance.lean
+  s_919c2046fadd89::t_5699392257278e 1-6
+FaithfulUnitDistance/Anchors/Basic.lean
+  s_919c2046fadd89::t_5c97bd8dd0359d 1-83
+FaithfulUnitDistance/Anchors/Exchange.lean
+  s_919c2046fadd89::t_fc2e40b897ef74 1-107
+FaithfulUnitDistance/Anchors/Existence.lean
+  s_919c2046fadd89::t_4f7f18ad42d3d4 1-27
+FaithfulUnitDistance/Anchors/PacketStructure.lean
+  s_919c2046fadd89::t_be7aabe26c8d62 1-38
+FaithfulUnitDistance/Basic/Generic.lean
+  s_919c2046fadd89::t_a598e46ffc83f4 1-82
+FaithfulUnitDistance/Basic/Plane.lean
+  s_919c2046fadd89::t_e9b15ea755d65c 1-59
+FaithfulUnitDistance/Exceptional/Heawood.lean
+  s_919c2046fadd89::t_dce348b9797386 1-20
+FaithfulUnitDistance/Exceptional/Petersen.lean
+  s_919c2046fadd89::t_e43f1ae66aa9ab 1-20
+FaithfulUnitDistance/General/Main.lean
+  s_919c2046fadd89::t_3fe2bea4874d00 1-27
+FaithfulUnitDistance/Graphs/Named.lean
+  s_919c2046fadd89::t_2a5c8d4a673586 1-44
+FaithfulUnitDistance/Main/Cubic.lean
+  s_919c2046fadd89::t_86f5365114c443 1-24
+FaithfulUnitDistance/Main/Theorems.lean
+  s_919c2046fadd89::t_3b67e219d797aa 1-36
+FaithfulUnitDistance/Packets/Defs.lean
+  s_919c2046fadd89::t_036932f32b7a72 1-24
+FaithfulUnitDistance/Packets/Exchange.lean
+  s_919c2046fadd89::t_43ca6cdf737630 1-22
+lake-manifest.json
+  s_919c2046fadd89::t_8340467238aa09 1-117
+lakefile.toml
+  s_919c2046fadd89::t_aa17d9da8ac63c 1-12
+lean-toolchain
+  s_919c2046fadd89::t_85f925d1c274a2 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "eb3d494625b4feb9dfb9bbfd3018bfb4d428c598",
+  "prompts": {},
+  "sessions": {
+    "s_919c2046fadd89": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "19e4d5fc-dead-4dd4-ad4a-c0daa5c9d85f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "nikolay-ulyanov <nikolay.ulyanov@deliveryhero.com>"
+    }
+  }
+}
