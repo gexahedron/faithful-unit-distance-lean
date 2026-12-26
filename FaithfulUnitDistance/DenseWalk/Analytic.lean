@@ -16,6 +16,17 @@ near `p₀` on `M_G` does not vanish near `p₀` on `M_G`.
 
 This statement belongs with Lemma 2.2 (`FaithfulUnitDistance.Basic.Chart`); it is stated here
 because Sections 6–7 need it and `Chart.lean` is owned by another lane.
+
+## Lean route
+
+Both statements are proved in `FaithfulUnitDistance.DenseWalk.AnalyticAux`
+(`chart_not_eventually_mul_eq_zero`, `curve_not_eventually_eq`). For the first, the analytic chart
+`Ψ` of Lemma 2.2 (`exists_chart`) carries a small ball of the flex space onto a neighbourhood of
+`p₀` in `M_G`; `f ∘ Ψ` and `g ∘ Ψ` are analytic on a ball and not identically zero on any smaller
+ball, so by the identity theorem on the connected ball (`exists_forall_ne_zero`) they have a common
+non-zero point arbitrarily close to `0`, contradicting `f g = 0` near `p₀`. The second statement is
+the elementary fact that a function constant near `0` has vanishing first and second derivatives
+at `0`.
 -/
 
 namespace FaithfulUnitDistance
@@ -28,15 +39,15 @@ variable {V : Type*} [Fintype V] [DecidableEq V] {G : SimpleGraph V} [DecidableR
 theorem not_eventually_mul_eq_zero {p₀ : V → ℂ} (hp : p₀ ∈ unitSet G) (hreg : IsRegular G p₀)
     {f g : (V → ℂ) → ℝ} (hf : AnalyticOnNhd ℝ f Set.univ) (hg : AnalyticOnNhd ℝ g Set.univ)
     (hf0 : ¬ ∀ᶠ p in 𝓝[unitSet G] p₀, f p = 0) (hg0 : ¬ ∀ᶠ p in 𝓝[unitSet G] p₀, g p = 0) :
-    ¬ ∀ᶠ p in 𝓝[unitSet G] p₀, f p * g p = 0 := by
-  sorry
+    ¬ ∀ᶠ p in 𝓝[unitSet G] p₀, f p * g p = 0 :=
+  chart_not_eventually_mul_eq_zero hp hreg hf hg hf0 hg0
 
 /-- A function on `M_G` is not constant near `p₀` if its composition with some `C²` curve in
 `M_G` through `p₀` has a non-zero first or second derivative at `0`. -/
 theorem not_eventually_eq_of_deriv {p₀ : V → ℂ} {f : (V → ℂ) → ℝ} {γ : ℝ → V → ℂ}
     (hγ : ContDiffAt ℝ 2 γ 0) (hγ0 : γ 0 = p₀) (hγM : ∀ᶠ t in 𝓝 0, γ t ∈ unitSet G)
     (hd : deriv (fun t => f (γ t)) 0 ≠ 0 ∨ deriv (deriv (fun t => f (γ t))) 0 ≠ 0) :
-    ¬ ∀ᶠ p in 𝓝[unitSet G] p₀, f p = f p₀ := by
-  sorry
+    ¬ ∀ᶠ p in 𝓝[unitSet G] p₀, f p = f p₀ :=
+  curve_not_eventually_eq hγ hγ0 hγM hd
 
 end FaithfulUnitDistance
