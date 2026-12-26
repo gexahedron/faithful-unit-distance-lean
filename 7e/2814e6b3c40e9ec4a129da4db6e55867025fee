@@ -1,0 +1,50 @@
+blueprint/README.md
+  s_919c2046fadd89::t_1ca4700de3f473 4-7,12,17-18,33,36,40-51,57,59-66,71,73-74,78-80,82-88
+  s_919c2046fadd89::t_b53b2a8980a39c 1-3,8-11,13-16,19-32,34-35,37-39,52-56,58,67-70,72,75-77,81,89-97
+  s_919c2046fadd89::t_977efd4a215ba7 98-99
+README.md
+  s_919c2046fadd89::t_271d95411ab5b3 1-60
+  s_919c2046fadd89::t_6192321cf955e8 61-70
+blueprint/template.html
+  s_919c2046fadd89::t_4557196801b15b 1-489
+  s_919c2046fadd89::t_f6b2ddfc29aa06 490-512
+blueprint/build.py
+  s_919c2046fadd89::t_e89f4a1185439d 1-1357,1375,1378,1381,1383,1387,1392
+  s_919c2046fadd89::t_83b116901fbd03 1358-1374,1376-1377,1379-1380,1382,1384-1386,1388-1391,1393-1548
+LICENSE
+  s_919c2046fadd89::t_20d013a23b8159 1-201
+blueprint/.gitignore
+  s_919c2046fadd89::t_3380ecadf30536 1
+blueprint/dependency_graph.dot
+  s_919c2046fadd89::t_914554e8596ffe 1-321
+blueprint/dependency_graph.svg
+  s_919c2046fadd89::t_a4e65b6a5caeb1 1-1801
+blueprint/dependency_graph_statements.svg
+  s_919c2046fadd89::t_534898df3b8f1e 1-795
+blueprint/index.html
+  s_919c2046fadd89::t_b3d41e30fc6ed6 1-3359
+blueprint/milestones.json
+  s_919c2046fadd89::t_992072a6f9bfab 1-9224
+blueprint/statements.json
+  s_919c2046fadd89::t_04d212e21a6675 1-3632
+paper/faithful_unit_distance.tex
+  s_919c2046fadd89::t_9cb62e897c5299 1-3847
+.github/workflows/lean.yml
+  s_919c2046fadd89::t_031a6919c26891 1-26
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "7e2814e6b3c40e9ec4a129da4db6e55867025fee",
+  "prompts": {},
+  "sessions": {
+    "s_919c2046fadd89": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "19e4d5fc-dead-4dd4-ad4a-c0daa5c9d85f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "nikolay-ulyanov <nikolay.ulyanov@deliveryhero.com>"
+    }
+  }
+}
