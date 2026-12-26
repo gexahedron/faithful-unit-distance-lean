@@ -16,8 +16,8 @@ public import FaithfulUnitDistance.DenseWalk.OwnAux8
 * `own` follows the paper's proof of Proposition 7.6, assembled in `OwnAux`–`OwnAux8`:
   - `exists_flex` (OwnAux): flexes with prescribed phase-`0` velocities `U` of saturated anchors
     (`q = Rot(φ) U` on `A_o`) and prescribed `Y₀ = η`; `X_flex`, `T_flex`, `T0'_flex`, `Tm'_flex`
-    express `X_l`, `T_l`, `T₀'`, `Tₘ'` through `U`; `Y_succ` is the recursion (ds:Y).
-  - `Phi_local`, `Phi_Omega` (OwnAux, OwnAux2): the form (ds:Phi) when only `Ω` carries motion,
+    express `X_l`, `T_l`, `T₀'`, `Tₘ'` through `U`; `Y_succ` is the recursion (46).
+  - `Phi_local`, `Phi_Omega` (OwnAux, OwnAux2): the form (47) when only `Ω` carries motion,
     written with the polynomial `Gform` on the six offsets and the recursion `Yv`.
   - `Xw`, `Tw`, `Gform_off` (OwnAux3): the values `X_{p+k}`, `T_{p+k}` for velocities
     `u_p (wr k + wi k i)`, through the integer tables `hexA`, `hexB` of `ζ^k = A_k + B_k ζ`.
@@ -25,8 +25,8 @@ public import FaithfulUnitDistance.DenseWalk.OwnAux8
     `r = Im ζ` with `r² = 3/4` (`trace_0134'`, `trace_1245'`, `trace_0235'`, `G_row2`, `G_row2'`,
     `G_row3`, `G_caseII`, `Yp_caseII`, `Ym_caseII`, `XX_caseII`), proved by `norm_num`.
   - Case (I) (OwnAux4–OwnAux6): `caseI_pos` (the anchors of `C` occupy only their terminal and
-    `Ω`, by `card_inner_le_two`), `caseI_Phi_eq` ((ds:Phi) for every motion of `C`), `caseI`
-    (trace of the two equal motions `w = 1, i`, (ds:trace)) and `caseI_rows` (rows two and three of
+    `Ω`, by `card_inner_le_two`), `caseI_Phi_eq` ((47) for every motion of `C`), `caseI`
+    (trace of the two equal motions `w = 1, i`, (48)) and `caseI_rows` (rows two and three of
     the table; the direction `u_t` is `u_p ζ^k`, `k < 6`, by `u0_rel`, and `α = 0` or `β = 0`
     because `W_y = W_{y'} = 0`).
   - Case (II) (OwnAux7): the paper's reflection to `σ = 1` is replaced by working with
@@ -49,7 +49,7 @@ open scoped InnerProductSpace ComplexConjugate
 variable {V : Type*} [Fintype V] [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj]
   {ι : Type*} [Fintype ι] (S : DenseSetting G ι)
 
-/-- The velocities of saturated anchors (lines 3071–3074): a velocity vector supported on
+/-- The velocities of saturated anchors (proof of Proposition 7.6): a velocity vector supported on
 saturated anchors of `A_P` belongs to `K` as soon as the rows `ρ₀`, `ρₘ` vanish on it, because
 all neighbours of a saturated anchor are in `P`. (From `extend_load`.) -/
 theorem mem_K_of_saturated {x : ι → ℝ} (hx : S.LoadExtAt x) {ξ : V → ℂ}

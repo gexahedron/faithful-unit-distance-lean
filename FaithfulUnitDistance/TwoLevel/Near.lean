@@ -368,8 +368,8 @@ theorem p0_eq_collapsed_of_noPacket (W : HexWalk G A) (x : Param G A → ℝ) :
   · rw [collapsed_p0_of_not_mem W hv,
       p0_of_isOutside W x ⟨hv, not_isPacketSite_of_noPacket hnp v⟩]
 
-/-- Without packets, `K° = K` (`K(T)` of Section 3), so (C1)–(C5) are the statements of
-Theorem 3.18 for `T' = T`. -/
+/-- Without packets, `K° = K` (`K(T)` of Section 3), so (C1)–(C4) and the last sentence of (C5)
+are the statements of Theorem 3.18 for `T' = T`. -/
 theorem Kcirc_eq_of_noPacket (W : HexWalk G A) (x : Param G A → ℝ) :
     Kcirc W x = Kspace G A (W.dir (phase x)) (Tset G A) := by
   ext U

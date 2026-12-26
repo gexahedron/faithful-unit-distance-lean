@@ -9,7 +9,7 @@ public import FaithfulUnitDistance.DenseWalk.SpanAux
 
 Loads are functions `V → ℂ`; `span(ρ₀, ρₘ)` is taken at phase `0` (`rowSpan`). At the parameters
 `x` everything is rotated by `rot (x φ)`, and membership in the span does not depend on `x`
-(lines 2227–2228 of the source).
+(the paragraph before Lemma 6.2).
 
 Lean route. Loads are evaluated through the coordinates `termRow u a a' v = ind a a' v • u`
 (`DenseWalk.SpanAux`), so a combination `α ρ₀ + β ρₘ` has the value

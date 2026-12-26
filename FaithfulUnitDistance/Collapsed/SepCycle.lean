@@ -20,7 +20,7 @@ active, all with labels whose anchors satisfy condition (ii) of Lemma 3.6, a set
 labels (labels with exactly two active anchors, both in `S`) satisfies `|E| + 1 ≤ |S|`.
 
 **Deviation from the paper.** The paper exhibits, in each case of the proofs of Theorems 3.10 and
-3.12, a cycle in a graph of edge labels and applies Lemma 3.6 to it. Here Lemma 3.6 is used once
+3.11, a cycle in a graph of edge labels and applies Lemma 3.6 to it. Here Lemma 3.6 is used once
 and for all to show that the graph of edge labels on a set of trivalent anchors has fewer edges
 than vertices (`labelGraph`; otherwise Mathlib's `exists_isCycle_of_card_le` gives a cycle,
 which is turned into a circuit of Lemma 3.6), and the proofs count edges instead of naming

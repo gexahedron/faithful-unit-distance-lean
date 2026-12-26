@@ -7,8 +7,8 @@ public import FaithfulUnitDistance.DenseWalk.Setting
 /-!
 # Zero sets in a chart, and germs along curves (helpers for Section 7)
 
-These are the analytic facts used in the proofs of Lemma 7.7 and Theorem 7.1 (lines 919–923 and
-3269–3272 of the source). They are stated in `DenseWalk.Analytic`; the proofs are here so that
+These are the analytic facts used in the proofs of Lemma 7.7 and Theorem 7.1 (the paragraph after Lemma 2.2, and
+the end of Section 7.4). They are stated in `DenseWalk.Analytic`; the proofs are here so that
 `DenseWalk.SitesAnchors` (Lemma 7.7), which comes before `DenseWalk.Analytic` in the import chain,
 can use them.
 
@@ -40,7 +40,7 @@ open scoped InnerProductSpace
 variable {V : Type*} [Fintype V] [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj]
 
 /-- At a regular point of `M_G`, the germs of analytic functions on `M_G` have no zero divisors
-(lines 919–923 of the source). -/
+(the paragraph after Lemma 2.2). -/
 theorem chart_not_eventually_mul_eq_zero {p₀ : V → ℂ} (hp : p₀ ∈ unitSet G)
     (hreg : IsRegular G p₀) {f g : (V → ℂ) → ℝ} (hf : AnalyticOnNhd ℝ f Set.univ)
     (hg : AnalyticOnNhd ℝ g Set.univ) (hf0 : ¬ ∀ᶠ p in 𝓝[unitSet G] p₀, f p = 0)
@@ -191,7 +191,7 @@ theorem two_unit_circles_real {x₁ y₁ x₂ y₂ p₁ q₁ p₂ q₂ : ℝ} (h
     obtain ⟨h1, h2⟩ := (add_eq_zero_iff_of_nonneg (sq_nonneg _) (sq_nonneg _)).1 h
     exact ⟨pow_eq_zero_iff two_ne_zero |>.1 h1, pow_eq_zero_iff two_ne_zero |>.1 h2⟩
 
-/-- **Two unit circles** (lines 3264–3268): if `z₁` and `z₂` are both at distance one from two
+/-- **Two unit circles** (Section 7.4, proof of Theorem 7.1): if `z₁` and `z₂` are both at distance one from two
 distinct centres `c₁ ≠ c₂`, then `z₁ = z₂` or `z₁ + z₂ = c₁ + c₂` (the two intersection points of
 the circles are interchanged by the point reflection in the midpoint of the centres). -/
 theorem two_unit_circles {c₁ c₂ z₁ z₂ : ℂ} (hc : c₁ ≠ c₂) (h₁₁ : ‖z₁ - c₁‖ = 1)

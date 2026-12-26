@@ -8,7 +8,7 @@ public import FaithfulUnitDistance.DenseWalk.OwnAux4
 # Proposition 7.6, case (I)
 
 `caseI`: in case (I) of Lemma 7.5 the form `Φ_ij` is not identically zero on the flexes. The
-equal motions `eqMotion` of the two anchors of `C` give the trace (ds:trace); for
+equal motions `eqMotion` of the two anchors of `C` give the trace (48); for
 `Ω_C = {0, 2, 3, 5}` outside the special types, the motions `twoMotion` of rows two and three of the
 table in the proof (`caseI_rows`).
 -/

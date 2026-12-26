@@ -8,7 +8,7 @@ public import FaithfulUnitDistance.DenseWalk.OwnAux
 # Proposition 7.6: the form on six positions of one sign
 
 Along `Ω` all steps have one sign `s`; with `r = Im ζ = s √3 / 2` the recursion of `Y_l` reads
-`Y_{l+1} = Y_l - (2r/3)(X_l + X_{l+1})` (`Y_Omega`). The polynomial `Gform` is the part of (ds:Phi)
+`Y_{l+1} = Y_l - (2r/3)(X_l + X_{l+1})` (`Y_Omega`). The polynomial `Gform` is the part of (47)
 that lives on `Ω`; `Phi_Omega` expresses `Φ_ij` through it. The values of `X_l`, `T_l` for an
 anchor velocity `u_p w` at the offset `k` are `X_hex`, `T_hex`, in terms of the integer tables
 `hexA`, `hexB` of `SixAux`.
@@ -31,7 +31,7 @@ noncomputable def Yv (X : ℕ → ℝ) (r y₀ : ℝ) : ℕ → ℝ
   | 0 => y₀
   | k + 1 => Yv X r y₀ k - 2 * r / 3 * (X k + X (k + 1))
 
-/-- The part of (ds:Phi) on `Ω` (without the weight `c`). -/
+/-- The part of (47) on `Ω` (without the weight `c`). -/
 noncomputable def Gform (X T : ℕ → ℝ) (r y₀ : ℝ) : ℝ :=
   ∑ k ∈ range 6, (X k ^ 2 / 3 + 2 * Yv X r y₀ k * T k - T k ^ 2) -
     8 / 3 * ∑ k ∈ range 5, X k * X (k + 1)

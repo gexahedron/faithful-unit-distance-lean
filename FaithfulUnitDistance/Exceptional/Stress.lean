@@ -11,7 +11,7 @@ public import Mathlib.LinearAlgebra.Pi
 
 A *self-stress* of a placement `p` of a graph is a family `(ω_e)` of real numbers on the edges
 such that `∑_w ω_{vw} (p_v - p_w) = 0` at every vertex `v`, the sum running over the neighbours `w`
-of `v` (equation `(exc:stress)` of the paper). Since
+of `v` (equation (50) of the paper). Since
 `∑_{uv ∈ E} ω_{uv} (p_u - p_v) · (q_u - q_v) = ∑_v q_v · ∑_w ω_{vw} (p_v - p_w)`, a placement is
 regular if and only if its only self-stress is zero. Section 9 uses the direction "only the zero
 self-stress ⇒ regular", which is `isRegular_of_selfStress`.

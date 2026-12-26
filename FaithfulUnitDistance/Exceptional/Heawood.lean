@@ -23,9 +23,9 @@ The vertices are `ℤ/14` (Mathlib's `SimpleGraph.heawoodGraph`); the paper name
 ## The proof, and deviations from the paper
 
 * *The initial placement* `P0` is the paper's (= Tan's `udMap`, `P0_eq_udMap`); all edges have
-  length one (`P0_mem_unitSet`), which uses `(exc:identities)`: `X² + B² = 1`, `D² + A² = 1`.
+  length one (`P0_mem_unitSet`), which uses (52): `X² + B² = 1`, `D² + A² = 1`.
 * *Pairs at distance one*: exactly three pairs of non-adjacent vertices are at distance one, the
-  pairs `{r, r⁻}`, `{ℓ⁻, u}`, `{ℓ, u⁻}` of `(exc:bad)` (`P0_dist_one_iff`). The paper's column
+  pairs `{r, r⁻}`, `{ℓ⁻, u}`, `{ℓ, u⁻}` of (53) (`P0_dist_one_iff`). The paper's column
   argument is replaced by a direct check of all pairs in coordinates, using `2a³ + 3a - 1 = 0`
   and `0.3129 < a < 0.313`.
 * *Regularity* (`P0_isRegular`) follows the paper's computation at `p`, `r`, `u` (giving
@@ -108,7 +108,7 @@ noncomputable def X : ℝ := (1 + a) / 2
 /-- `D = (1 + 3a)/2`. -/
 noncomputable def D : ℝ := (1 + 3 * a) / 2
 
-/-- `0 < h < 5/18` and `(exc:identities)`: `1 - X < X < D < 1`, `X² + B² = 1`, `D² + A² = 1`. -/
+/-- `0 < h < 5/18` and (52): `1 - X < X < D < 1`, `X² + B² = 1`, `D² + A² = 1`. -/
 theorem identities :
     0 < η ∧ η < 5 / 18 ∧ 1 - X < X ∧ X < D ∧ D < 1 ∧ X ^ 2 + B ^ 2 = 1 ∧ D ^ 2 + A ^ 2 = 1 := by
   obtain ⟨h1, h2⟩ := a_bounds
@@ -152,7 +152,7 @@ theorem P0_mem_unitSet : P0 ∈ unitSet heawoodGraph := by
     | (simp only [P0, X, η, Complex.sub_re, Complex.sub_im]
        linarith)
 
-/-- The three pairs `{r, r⁻}`, `{ℓ⁻, u}`, `{ℓ, u⁻}` of `(exc:bad)`. -/
+/-- The three pairs `{r, r⁻}`, `{ℓ⁻, u}`, `{ℓ, u⁻}` of (53). -/
 def IsBad (x y : Fin 14) : Prop := s(x, y) = s(2, 11) ∨ s(x, y) = s(10, 13) ∨ s(x, y) = s(0, 3)
 
 instance : DecidableRel IsBad := fun x y => by unfold IsBad; infer_instance
@@ -453,7 +453,7 @@ theorem Q_mem_flexSpace : Q ∈ flexSpace heawoodGraph P0 := by
        linarith)
 
 set_option maxHeartbeats 4000000 in
-/-- The motion separates the three pairs of `(exc:bad)` to first order:
+/-- The motion separates the three pairs of (53) to first order:
 `(r - r⁻) · (ṙ - ṙ⁻) = 2` and `(u - ℓ⁻) · (u̇ - ℓ̇⁻) = (ℓ - u⁻) · (ℓ̇ - u̇⁻) = 2B`. -/
 theorem inner_bad : ∀ x y, IsBad x y → ⟪P0 x - P0 y, Q x - Q y⟫_ℝ ≠ 0 := by
   have h0 := a_poly
@@ -493,7 +493,7 @@ theorem exists_near : ∀ U ∈ 𝓝 P0, ∃ p ∈ U, p ∈ unitSet heawoodGraph
     IsFaithfulC heawoodGraph p ∧ IsRegular heawoodGraph p :=
   principle P0_mem_unitSet P0_isRegular P0_separated
 
-/-- **Proposition 9.2** (`exc:heawood`): the Heawood graph has a faithful unit-distance drawing
+/-- **Proposition 9.2**: the Heawood graph has a faithful unit-distance drawing
 that is a regular placement. -/
 theorem heawood_drawing : ∃ p : Fin 14 → ℂ, p ∈ unitSet heawoodGraph ∧
     IsFaithfulC heawoodGraph p ∧ IsRegular heawoodGraph p := by

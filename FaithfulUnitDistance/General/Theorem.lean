@@ -319,7 +319,7 @@ theorem twoLevel_regular_separated (hG : IsCubicGirthFive G) (hA : IsMinimumSet 
 
 end TwoLevel
 
-/-- **Theorem 8.1** (`thm:cubic`). Let `G` be a connected cubic graph of girth at least five that
+/-- **Theorem 8.1**. Let `G` be a connected cubic graph of girth at least five that
 is neither the Petersen graph nor the Heawood graph. Then `G` has a minimum set `A` without
 terminal packets (Theorem 4.2), and the path components of `G - A` can be given the dense walk or
 its reflection so that the walks are compatible. For every such choice `W` and for generic

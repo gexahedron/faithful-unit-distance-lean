@@ -19,7 +19,7 @@ be given the dense walk (Definition 6.1) or its reflection so that the walks are
   `s₀ s₁ ⋯ sₘ` of its path component.
 * `exists_dense_hexWalk`: the dense walk on every path component, with base direction `1` at the
   chosen first site, and the direction `1` at the isolates; it satisfies (4) (`Nonparallel`), by
-  (23) (`eq:terminals-nonparallel`).
+  (23).
 * `exists_compatible_denseOnPaths`: Lemma 3.13 (`exists_compatible_reflect`) reflects some of the
   walks so that the choice is compatible; a reflected component carries the reflected dense walk
   (`ε = -1`).

@@ -33,7 +33,7 @@ in the remark after Theorem 5.8.
 ## Deviations from the paper
 
 * In (C3) the further parameters are coordinates `ϑ ∈ ℝ^κ` (`κ : Type`, the parameter type of
-  Theorem 3.18 (a)); the load depends on the phase of `P` and on `ϑ` only. Dependence on the
+  Theorem 3.17 (a)); the load depends on the phase of `P` and on `ϑ` only. Dependence on the
   directions `z_C` is covered by taking for `ϑ` copies of the angles `ψ_C`.
 * (C2), (C3), (C4) use the items (C2), (C3), (C4) of Theorem 3.18 (`chart_separation`,
   `chart_locality_a`, `chart_outsider`), applied to `T' = T°` (closed under mates and without

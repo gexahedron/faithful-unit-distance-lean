@@ -12,7 +12,7 @@ public import FaithfulUnitDistance.DenseWalk.Six
   `X_l`, `T_l`, `T₀'`, `Tₘ'` of such a flex in terms of the anchor velocities at phase `0`
   (`X_flex`, `T_flex`, `T0'_flex`, `Tm'_flex`); the recursion of `Y_l` along `P` (`Y_succ`).
 * The form `Φ_ij` when only the positions of `Ω` carry anchor motion (`Phi_local`), the first step
-  of (ds:Phi) in the proof of Proposition 7.6.
+  of (47) in the proof of Proposition 7.6.
 -/
 
 namespace FaithfulUnitDistance

@@ -7,7 +7,7 @@ public import FaithfulUnitDistance.DenseWalk.OwnAux5
 /-!
 # Proposition 7.6, case (I): the equal motions and the conclusion
 
-`caseI`: the trace (ds:trace) of the equal motions `U_y = U_{y'} = u_p w` (`w = 1, i`) of the
+`caseI`: the trace (48) of the equal motions `U_y = U_{y'} = u_p w` (`w = 1, i`) of the
 anchors of `C` is `-4/3 c` or `-8/3` unless `Ω_C = {0, 2, 3, 5}` outside the special types, where
 `caseI_rows` applies. The special types (U5), (T1) are encoded by the hypothesis
 `κ = 1 ∧ c = 1 ∧ j = p + 5 ∧ u_i = u_p`.

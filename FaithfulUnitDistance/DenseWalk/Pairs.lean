@@ -16,7 +16,7 @@ public import FaithfulUnitDistance.DenseWalk.PairsAux
 * `pairLoad i j`: the load (26) at phase `0`; `Participates`, `partSet`.
 * `pair_identity` (29), Lemma 6.3 (`firstOrder_unit`, `firstOrder_coincident`).
 * Uniform pairs, pairs across the turn, the types of Lemma 6.4 and the lemma itself.
-* Definition 6.5 (`IsDegenerate`), antipodal pairs and triples (lines 2388–2402).
+* Definition 6.5 (`IsDegenerate`), antipodal pairs and triples (the paragraph after Definition 6.5).
 
 Lean route. The paper's proof of Lemma 6.4 computes the rotation angle from `u_i` to `u_j`. Here
 every direction is `u_l = base · ω^{e_l}` with an exponent `e_l ∈ ℕ` (`walkExp`, a step with sign
@@ -594,7 +594,7 @@ theorem IsDegenerate.exists_degenPair {i j : ℕ} (hij : i + 2 ≤ j) (hj : j �
   · obtain ⟨α, β, hab⟩ := (S.mem_rowSpan_iff _).1 hW
     exact ⟨α, β, hij, hj, Or.inr hc, hab.symm, fun _ => hr⟩
 
-/-! ### Antipodal pairs and triples (lines 2388–2402) -/
+/-! ### Antipodal pairs and triples (the paragraph after Definition 6.5) -/
 
 /-- The positions of `O` form an antipodal pair: two positions with opposite vectors. -/
 def FormsAntipodal (O : Finset ℕ) : Prop :=
@@ -638,7 +638,7 @@ theorem antipodal_or_triple_of_sum_eq_zero (O : Finset ℕ) (hO : O.Nonempty) (h
       exact ⟨l₁, l₂, l₃, h12, h23, rfl, by rw [rot_neg_two_thirds]; exact k1,
         by rw [rot_neg_two_thirds]; exact k2⟩
 
-/-- Lines 2399–2402: if all steps between `l₁` and `l₃` have the sign `σ`, consecutive elements
+/-- After Definition 6.5: if all steps between `l₁` and `l₃` have the sign `σ`, consecutive elements
 of a forward triple (`e = σ`) differ by `2` modulo `6`, and by at least `8` if they are occupied by
 the same anchor; for a reverse triple (`e = -σ`) they differ by `4` modulo `6`. -/
 theorem triple_gaps {O : Finset ℕ} {e : ℝ} (he : e = 1 ∨ e = -1) {l₁ l₂ l₃ : ℕ} (h12 : l₁ < l₂)

@@ -583,7 +583,7 @@ theorem placement_isRegular : IsRegular petersenGraph placement := by
   simp only [labelEquiv_apply, placement_label, point_eq_pt] at this
   exact this
 
-/-- **Proposition 9.1** (`exc:petersen`): the paper's drawing, transported to the vertices of
+/-- **Proposition 9.1**: the paper's drawing, transported to the vertices of
 `petersenGraph`, is a faithful unit-distance drawing and a regular placement. -/
 theorem petersen_drawing :
     placement ∈ unitSet petersenGraph ∧ IsFaithfulC petersenGraph placement ∧

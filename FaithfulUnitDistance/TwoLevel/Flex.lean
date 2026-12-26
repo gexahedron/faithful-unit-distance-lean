@@ -7,7 +7,7 @@ public import FaithfulUnitDistance.TwoLevel.Analytic
 /-!
 # Flexes of the two-level configuration (Lemma 5.2 of the paper)
 
-**Lemma 5.2** (`tl:lem-flex`). Write `q_a = U_a` for `a ∈ A°`, `X_s = u_s · q_s`, `Y_s = J u_s · q_s`
+**Lemma 5.2**. Write `q_a = U_a` for `a ∈ A°`, `X_s = u_s · q_s`, `Y_s = J u_s · q_s`
 for a site `s` outside the packets and `X_e = z_C · q_{t_e}`, `Y_e = J z_C · q_{t_e}` for a packet
 site. Then `q` is a flex at `p₀` iff
 * (i) the spoke equations (5) and the path equations (6) hold for the edges meeting no packet,

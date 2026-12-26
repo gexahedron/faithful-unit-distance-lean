@@ -236,7 +236,7 @@ theorem oppPart_between {i j : ℕ} (h : S.OppPair i j) {l l' : ℕ} (hl : l ∈
 theorem oppPartSet_subset {i j : ℕ} : S.oppPartSet i j ⊆ Ioo i j := by
   intro k hk; rw [mem_oppPartSet] at hk; exact Finset.mem_Ioo.2 ⟨hk.1, hk.2.1⟩
 
-/-- A degenerate opposite pair has both positions own (line 2842). -/
+/-- A degenerate opposite pair has both positions own (the definition after (42)). -/
 theorem DegenOpp.isOwn {i j : ℕ} {α β : ℝ} (h : S.DegenOpp i j α β) :
     S.IsOwn i ∧ S.IsOwn j := by
   have hm := S.one_le_m

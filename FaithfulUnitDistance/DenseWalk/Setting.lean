@@ -9,8 +9,8 @@ public import FaithfulUnitDistance.Basic.Chart
 # The setting of Sections 6 and 7: a path component carrying the dense walk
 
 Sections 6 and 7 of the paper study one path component `P = s₀ s₁ ⋯ sₘ` (`m ≥ 1`) of `G - A` at
-the two-level configuration `p₀` of Section 5, and use Theorem 5.8 (`thm:chart-two-level`) only in
-the form stated in the paragraph before Lemma 6.2 (lines 2221–2232 of the source). The structure
+the two-level configuration `p₀` of Section 5, and use Theorem 5.8 only in
+the form stated in the paragraph before Lemma 6.2. The structure
 `DenseSetting G ι` records exactly that form, together with the combinatorial description of `P`.
 
 * The parameters are `x : ι → ℝ` (the torus of Section 5 lifted to `ℝ^ι`); "for generic
@@ -27,7 +27,7 @@ The analytic content of Theorem 5.8 enters through four fields:
 * `regular` and `extend` — (C1): `p₀` is regular, and every `U ∈ K` extends to a flex in which the
   tangential velocity `Y₀` of `s₀` is arbitrary;
 * `locality` — (C3) for loads `W_v = rot φ · w_v` with `w` independent of the parameters;
-* `extend_load` — (C5), in the form used in the proof of Proposition 7.6 (lines 3072–3074): a load
+* `extend_load` — (C5), in the form used in the proof of Proposition 7.6: a load
   `ξ` supported on `A°` may be added to `U ∈ K` as soon as `p₀(t) · (ξ_y - ξ_z) = 0` for every
   `t ∈ T` and all `y, z ∈ N_t` (the corners, which are not in `A°`, carry `ξ = 0`).
 The field `T_phase` says that the direction `u_t = p₀(t)` of an element `t ∈ T` outside `P` is a
@@ -60,7 +60,7 @@ variable {V : Type*} [Fintype V] [DecidableEq V]
 
 /-- **The setting of Sections 6 and 7.** A path component `P = s₀ ⋯ sₘ`, `m ≥ 1`, of `G - A` that
 carries the dense walk or its reflection, at the two-level configuration, with the properties of
-Theorem 5.8 in the form in which Sections 6 and 7 use them (lines 2192–2232 of the source). -/
+Theorem 5.8 in the form in which Sections 6 and 7 use them (the beginning of Section 6). -/
 structure DenseSetting (G : SimpleGraph V) [DecidableRel G.Adj] (ι : Type*) [Fintype ι] where
   /-- The minimum set of anchors. -/
   A : Finset V

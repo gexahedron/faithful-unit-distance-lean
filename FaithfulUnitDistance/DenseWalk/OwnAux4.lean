@@ -12,7 +12,7 @@ public import FaithfulUnitDistance.DenseWalk.OwnAux3
 * `anc_eq_of_two`: an anchor of a terminal with two inner positions is saturated and has no
   further inner position.
 * `caseI_pos`, `caseI_Phi_eq`: in case (I) of Lemma 7.5 the anchors of `C` are visible only at
-  `Ω` and at their terminal, and `Φ_ij` is given by (ds:Phi) for every motion of `C`.
+  `Ω` and at their terminal, and `Φ_ij` is given by (47) for every motion of `C`.
 -/
 
 namespace FaithfulUnitDistance
@@ -202,7 +202,7 @@ theorem XT_zero_of {x : ι → ℝ} {q : V → ℂ} (hq : q ∈ flexSpace G (S.p
     (h : U (S.anc l) = 0) : S.X x q l = 0 ∧ S.T x q l = 0 := by
   rw [S.X_flex_anc hq hqU hl, S.T_flex hqU hl, h]; simp
 
-/-- **(ds:Phi)** in case (I): the form for any motion of the anchors of `C`. -/
+/-- **(47)** in case (I): the form for any motion of the anchors of `C`. -/
 theorem caseI_Phi_eq (hd : Disjoint ({S.a, S.a'} : Finset V) {S.b, S.b'}) {x : ι → ℝ}
     {q : V → ℂ} (hq : q ∈ flexSpace G (S.p0 x)) {U : V → ℂ}
     (hqU : ∀ v ∈ S.Ao, q v = rot (x S.φ) * U v) {C : Finset V}

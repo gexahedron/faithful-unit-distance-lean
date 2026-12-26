@@ -5,12 +5,12 @@ public import FaithfulUnitDistance.DenseWalk.SitesAnchors
 @[expose] public section
 
 /-!
-# Zero sets in a chart (lines 919–923 of the source), as used in the proof of Theorem 7.1
+# Zero sets in a chart (the paragraph after Lemma 2.2), as used in the proof of Theorem 7.1
 
 "Since `B` is connected, an analytic function on `B` that vanishes on a non-empty open subset
 vanishes identically. Hence the zero set of an analytic function that is not identically zero is
 closed and nowhere dense in `B`, and so is a finite union of such sets." The last step of the proof
-of Theorem 7.1 (sites against anchors, lines 3271–3272) uses this for two or three functions. In
+of Theorem 7.1 (sites against anchors, Section 7.4) uses this for two or three functions. In
 terms of germs at `p₀` in `M_G`: the product of two analytic functions neither of which vanishes
 near `p₀` on `M_G` does not vanish near `p₀` on `M_G`.
 
