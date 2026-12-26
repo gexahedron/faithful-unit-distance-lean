@@ -1,0 +1,19 @@
+FaithfulUnitDistance/DenseWalk/Basic.lean
+  s_919c2046fadd89::t_84dc586008c5dd 12-35,43-106,115-116,119,122,125,128-131,133-140,146-167,171-186,190-196,198-200,202-203,205-206,210-211,214,217-238,244-297,301-309,313-314,319-326,329-335,340-350,356-373,378-385,390-488,492-497,503-525,533-536,541-543,549-569,574-588,595-598,604-625,633-655
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "2d25fac08a90770712183214077fa5959f025933",
+  "prompts": {},
+  "sessions": {
+    "s_919c2046fadd89": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "19e4d5fc-dead-4dd4-ad4a-c0daa5c9d85f",
+        "model": "unknown"
+      },
+      "human_author": "nikolay-ulyanov <nikolay.ulyanov@deliveryhero.com>"
+    }
+  }
+}
