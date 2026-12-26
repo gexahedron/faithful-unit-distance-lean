@@ -1,0 +1,49 @@
+FaithfulUnitDistance/Collapsed/Outsider.lean
+  s_919c2046fadd89::t_92c42032dc2664 4,9-16,26,32-33,35,41-42
+FaithfulUnitDistance/Collapsed/SepBasic.lean
+  s_919c2046fadd89::t_04f888d620d4b4 1-444
+FaithfulUnitDistance/Collapsed/SepCore1.lean
+  s_919c2046fadd89::t_075040434f928a 1-509
+FaithfulUnitDistance/Collapsed/SepCore2.lean
+  s_919c2046fadd89::t_a1b4f9e556e7bc 1-557
+FaithfulUnitDistance/Collapsed/SepCore3.lean
+  s_919c2046fadd89::t_4d5d5e548944b3 1-471
+FaithfulUnitDistance/Collapsed/SepCore4.lean
+  s_919c2046fadd89::t_331aee02cfe1b0 1-201
+FaithfulUnitDistance/Collapsed/SepCore5.lean
+  s_919c2046fadd89::t_2344273136ce45 1-331
+FaithfulUnitDistance/Collapsed/SepCycle.lean
+  s_919c2046fadd89::t_ca27db66b63cd7 1-286
+FaithfulUnitDistance/Collapsed/SepGeneric.lean
+  s_919c2046fadd89::t_decb75f275c05f 1-167
+FaithfulUnitDistance/Collapsed/SepLabels.lean
+  s_919c2046fadd89::t_df7d5d030223a6 1-308
+FaithfulUnitDistance/Collapsed/SepOutLabels.lean
+  s_919c2046fadd89::t_b0b1b1a4a8804f 1-595
+FaithfulUnitDistance/Collapsed/SepOutStops.lean
+  s_919c2046fadd89::t_d764129cf20694 1-560
+FaithfulUnitDistance/Collapsed/SepOutWrap.lean
+  s_919c2046fadd89::t_3beab09c6cb843 1-126
+FaithfulUnitDistance/Collapsed/SepPacket.lean
+  s_919c2046fadd89::t_2348b1a535b60c 1-273
+FaithfulUnitDistance/Collapsed/SepWrap.lean
+  s_919c2046fadd89::t_3fd9f481758431 1-157
+FaithfulUnitDistance/Collapsed/Separation.lean
+  s_919c2046fadd89::t_eb46e8a1c1a340 5,10-22,32,36-37,39,44-45
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "7e09d37d7c08b2f718bbe6cbf2a79372455b1e66",
+  "prompts": {},
+  "sessions": {
+    "s_919c2046fadd89": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "19e4d5fc-dead-4dd4-ad4a-c0daa5c9d85f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "nikolay-ulyanov <nikolay.ulyanov@deliveryhero.com>"
+    }
+  }
+}
