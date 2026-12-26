@@ -6,3 +6,6 @@ public import FaithfulUnitDistance.Anchors.Existence
 public import FaithfulUnitDistance.Packets.Exchange
 public import FaithfulUnitDistance.Intro.Remarks
 public import FaithfulUnitDistance.Packets.Structure
+public import FaithfulUnitDistance.DenseWalk.Paths
+public import FaithfulUnitDistance.TwoLevel.Supports
+public import FaithfulUnitDistance.Examples.MarkerExample

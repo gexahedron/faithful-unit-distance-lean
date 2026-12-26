@@ -69,10 +69,6 @@ theorem eq_of_card_one {s : Finset V} (hs : s.card = 1) {a u : V} (ha : a ∈ s)
   simp only [mem_singleton] at ha hu
   rw [ha, hu]
 
-/-- Membership in `N`. -/
-theorem mem_N {A : Finset V} {t x : V} : x ∈ N G A t ↔ G.Adj t x ∧ x ∈ A := by
-  simp [N]
-
 /-- **Corners are adjacent only to sites.** A corner `u` of a packet is adjacent only to the sites
 of the packet: every neighbour of `u` is a common neighbour of `u` and another corner. -/
 theorem IsPacket.exists_corner_of_adj (hG : IsCubicGirthFive G) {B Q : Finset V}
@@ -121,11 +117,6 @@ theorem exists_two_adj_of_isCycle {H : SimpleGraph V} {u v : V} {c : H.Walk u u}
   rw [Subgraph.mem_neighborSet] at h₁ h₂
   exact ⟨w₁, w₂, hne, h₁.adj_sub, h₂.adj_sub, (c.mem_verts_toSubgraph).mp h₁.snd_mem,
     (c.mem_verts_toSubgraph).mp h₂.snd_mem⟩
-
-/-- Adjacent vertices of `G - A` lie in the same component. -/
-theorem comp_eq_of_adj {A : Finset V} {u v : V} (h : (forestGraph G A).Adj u v) :
-    comp G A u = comp G A v :=
-  ConnectedComponent.eq.mpr h.reachable
 
 /-- A set of vertices closed under adjacency and containing a vertex of a connected graph is
 everything. -/
