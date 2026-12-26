@@ -1,0 +1,41 @@
+FaithfulUnitDistance/DenseWalk/Foreign.lean
+  s_919c2046fadd89::t_1adea3c928f50e 9-25,38-120,134-297,307-525,532-597
+FaithfulUnitDistance/DenseWalk/Own.lean
+  s_919c2046fadd89::t_cc34e9dd68e949 3,9-39,59-94,103-104
+FaithfulUnitDistance/DenseWalk/OwnAux.lean
+  s_919c2046fadd89::t_65cffc1c32fb1d 1-222
+FaithfulUnitDistance/DenseWalk/OwnAux2.lean
+  s_919c2046fadd89::t_09d9a253b0b800 1-169
+FaithfulUnitDistance/DenseWalk/OwnAux3.lean
+  s_919c2046fadd89::t_581b61821a7a20 1-189
+FaithfulUnitDistance/DenseWalk/OwnAux4.lean
+  s_919c2046fadd89::t_d3c141f1396980 1-270
+FaithfulUnitDistance/DenseWalk/OwnAux5.lean
+  s_919c2046fadd89::t_f7a7f518d3fe25 1-412
+FaithfulUnitDistance/DenseWalk/OwnAux6.lean
+  s_919c2046fadd89::t_dece70b7395c49 1-178
+FaithfulUnitDistance/DenseWalk/OwnAux7.lean
+  s_919c2046fadd89::t_8a67f543430e24 1-334
+FaithfulUnitDistance/DenseWalk/OwnAux8.lean
+  s_919c2046fadd89::t_7489033336a105 1-204
+FaithfulUnitDistance/DenseWalk/Six.lean
+  s_919c2046fadd89::t_ef4e957e49ba6b 3,12-31,49-53,61-63,106-1596,1611-1620
+FaithfulUnitDistance/DenseWalk/SixAux.lean
+  s_919c2046fadd89::t_3bf2862ce5e6a8 1-307
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "0d2578aec7943a86778e591b9cf214735d9cebf0",
+  "prompts": {},
+  "sessions": {
+    "s_919c2046fadd89": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "19e4d5fc-dead-4dd4-ad4a-c0daa5c9d85f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "nikolay-ulyanov <nikolay.ulyanov@deliveryhero.com>"
+    }
+  }
+}
