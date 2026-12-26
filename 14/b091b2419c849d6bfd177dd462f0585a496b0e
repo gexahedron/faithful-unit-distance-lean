@@ -1,0 +1,41 @@
+FaithfulUnitDistance.lean
+  s_919c2046fadd89::t_6a4cd2decccbd4 13
+FaithfulUnitDistance/DenseWalk/Instance.lean
+  s_919c2046fadd89::t_a2cd678c895af1 27
+FaithfulUnitDistance/TwoLevel/Analytic.lean
+  s_919c2046fadd89::t_853342f7eee265 1-390
+FaithfulUnitDistance/TwoLevel/Chart.lean
+  s_919c2046fadd89::t_008a7c5d3ca967 1-500
+FaithfulUnitDistance/TwoLevel/Defs.lean
+  s_919c2046fadd89::t_16ad4d0e69e815 1-583
+FaithfulUnitDistance/TwoLevel/Flex.lean
+  s_919c2046fadd89::t_7aa274e259511e 1-745
+FaithfulUnitDistance/TwoLevel/Forms.lean
+  s_919c2046fadd89::t_8043b9a4f1467a 1-171
+FaithfulUnitDistance/TwoLevel/HSpace.lean
+  s_919c2046fadd89::t_964853c94ed6a2 1-498
+FaithfulUnitDistance/TwoLevel/Near.lean
+  s_919c2046fadd89::t_d1ea6e09f39d68 1-383
+FaithfulUnitDistance/TwoLevel/Onto.lean
+  s_919c2046fadd89::t_8108a294ce11af 1-823
+FaithfulUnitDistance/TwoLevel/Supports.lean
+  s_919c2046fadd89::t_6382fd7a7a9a26 5,15-20,30-343,349-351
+FaithfulUnitDistance/TwoLevel/Transfer.lean
+  s_919c2046fadd89::t_77ee5531200b9a 1-853
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "14b091b2419c849d6bfd177dd462f0585a496b0e",
+  "prompts": {},
+  "sessions": {
+    "s_919c2046fadd89": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "19e4d5fc-dead-4dd4-ad4a-c0daa5c9d85f",
+        "model": "unknown"
+      },
+      "human_author": "nikolay-ulyanov <nikolay.ulyanov@deliveryhero.com>"
+    }
+  }
+}
