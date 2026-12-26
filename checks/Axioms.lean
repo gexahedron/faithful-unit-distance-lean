@@ -1,4 +1,7 @@
-import FaithfulUnitDistance
+module
+
+public import FaithfulUnitDistance
+meta import FaithfulUnitDistance
 
 /-!
 # Axiom check

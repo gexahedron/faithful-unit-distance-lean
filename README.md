@@ -48,6 +48,19 @@ lake env lean checks/Axioms.lean
 
 [checks/Axioms.lean](checks/Axioms.lean) prints the axioms of the main theorems, the remarks of the introduction, the drawings of the Petersen and Heawood graphs, and the examples of Section 10. The [CI workflow](.github/workflows/lean.yml) builds the project, rejects `sorry`, `admit`, `native_decide` and new axioms, and runs this check.
 
+## Check the paper statements
+
+[Challenge.lean](Challenge.lean) gives independent statements using only Mathlib imports.
+[Solution.lean](Solution.lean) connects them to the proved theorems. The
+[configuration](comparator.json) lists the declarations checked by Comparator.
+[formalization.yaml](formalization.yaml) records the source, scope and authorship of the formalization.
+
+On Linux with Bubblewrap installed, run the comparison from a clean checkout after obtaining the Mathlib cache.
+
+```sh
+lake comparator --config comparator.json
+```
+
 ## How the formalization differs from the paper
 
 The formal proof follows the paper. The places where it takes another route are listed in the module docstrings, under "Lean route". The main ones are these.

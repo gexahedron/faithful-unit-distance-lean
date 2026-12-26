@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "FaithfulUnitDistance.Palomar.theorem_1_1",
+    "FaithfulUnitDistance.Palomar.theorem_1_2",
+    "FaithfulUnitDistance.Palomar.corollary_1_3",
+    "FaithfulUnitDistance.Palomar.corollary_1_5",
+    "FaithfulUnitDistance.Palomar.corollary_1_5_proper_snark"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
