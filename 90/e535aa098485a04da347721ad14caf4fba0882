@@ -1,0 +1,37 @@
+FaithfulUnitDistance.lean
+  s_919c2046fadd89::t_fa55314c0a013c 12
+FaithfulUnitDistance/Collapsed/Chart.lean
+  s_919c2046fadd89::t_7a07d10848126a 1-444
+FaithfulUnitDistance/Collapsed/LocBasic.lean
+  s_919c2046fadd89::t_1d077f9c96abc1 1-852
+FaithfulUnitDistance/Collapsed/LocIsolate.lean
+  s_919c2046fadd89::t_b15a378a08617d 1-657
+FaithfulUnitDistance/Collapsed/LocLocality.lean
+  s_919c2046fadd89::t_518e7f437ed7eb 1-561
+FaithfulUnitDistance/Collapsed/LocPath.lean
+  s_919c2046fadd89::t_d3c047ad29b083 1-708
+FaithfulUnitDistance/Collapsed/LocPathRemove.lean
+  s_919c2046fadd89::t_1f5e3255712691 1-565
+FaithfulUnitDistance/Collapsed/LocShift.lean
+  s_919c2046fadd89::t_b90a6cf92bb894 1-472
+FaithfulUnitDistance/Collapsed/LocSparse.lean
+  s_919c2046fadd89::t_82569b70a85e02 1-403
+FaithfulUnitDistance/Collapsed/Locality.lean
+  s_919c2046fadd89::t_812b68314c1261 4,9-16,30,33-34,36,50-51,53,58-59,61,71-72
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "90e535aa098485a04da347721ad14caf4fba0882",
+  "prompts": {},
+  "sessions": {
+    "s_919c2046fadd89": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "19e4d5fc-dead-4dd4-ad4a-c0daa5c9d85f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "nikolay-ulyanov <nikolay.ulyanov@deliveryhero.com>"
+    }
+  }
+}
