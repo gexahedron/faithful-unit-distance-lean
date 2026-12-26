@@ -1,0 +1,25 @@
+FaithfulUnitDistance/Exceptional/Heawood.lean
+  s_919c2046fadd89::t_7e34afdca6c4fd 5-8,14-47,52-504,508-509
+FaithfulUnitDistance/Exceptional/Petersen.lean
+  s_919c2046fadd89::t_60f14471a756c1 5-9,15-43,48-594,598-599
+FaithfulUnitDistance/Exceptional/Stress.lean
+  s_919c2046fadd89::t_a1f13717c09346 1-178
+checks/Axioms.lean
+  s_919c2046fadd89::t_b6aa526e01a8d5 1-30
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "e3a68dc64485bbe9abdaa56c7199f50b503c3fef",
+  "prompts": {},
+  "sessions": {
+    "s_919c2046fadd89": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "19e4d5fc-dead-4dd4-ad4a-c0daa5c9d85f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "nikolay-ulyanov <nikolay.ulyanov@deliveryhero.com>"
+    }
+  }
+}
